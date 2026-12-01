@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EssereInRegola v29 - 04/11/2026 - sanzione e link alla norma su tutte le 61 voci, regola del Veneto -->
+<!-- EssereInRegola v30 - 01/12/2026 - obbligo SIISL, procedura acrilammide, recensioni online, storico delle ispezioni -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -437,6 +437,16 @@ body{background:var(--bg)}
 .boll-avviso b{display:block;font-size:15px;font-weight:900;color:var(--ambra-d);letter-spacing:-.01em}
 .boll-avviso .ba-txt span{display:block;font-size:12.5px;font-weight:600;color:var(--ambra-d);opacity:.85;margin-top:2px}
 .boll-avviso .fre{color:var(--ambra);font-size:19px;flex-shrink:0}
+.isp-row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:9px}
+.isp-row .ir-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.isp-row .ir-data{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--ink2)}
+.isp-esito{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 8px;border-radius:20px}
+.isp-esito.ok{background:#e3efe6;color:#1d4634}
+.isp-esito.pre{background:#fbf0d8;color:#8a6412}
+.isp-esito.san{background:#f7e2de;color:#8c2a1f}
+.isp-row .ir-enti{font-size:15px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+.isp-row .ir-note{font-size:13.5px;color:var(--ink2);line-height:1.45;white-space:pre-wrap}
+.isp-row .ir-az{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
 .boll-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:12px}
 .boll-card.nuovo{border-color:var(--ambra);border-left:4px solid var(--ambra)}
 .boll-card.fuori{opacity:.62}
@@ -643,10 +653,10 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v29';
+const APP_VER='v30';
 const ENTI=[
  {id:'nas',sigla:'NAS · ULSS',nome:'Igienico-sanitario',
-  nota:'Controlli ufficiali: Reg. UE 2017/625. Sanzioni HACCP: D.Lgs 193/2007 (1.000\u20136.000 \u20AC); rintracciabilit\u00E0: D.Lgs 190/2006; etichettatura/allergeni: D.Lgs 231/2017.',
+  nota:'Controlli ufficiali: Reg. UE 2017/625. Sanzioni HACCP: D.Lgs 193/2007 (1.000\u20136.000 \u20AC); rintracciabilit\u00E0: D.Lgs 190/2006; etichettatura/allergeni: D.Lgs 231/2017. NOVIT\u00C0: Accordo Stato-Regioni 10/09/2026 rep. 134/CSR (GU del 15/10/2026), nuove linee guida sui controlli ufficiali che sostituiscono quelle del 2013. Non aggiunge obblighi per te, ma la frequenza delle ispezioni ora tiene conto dello storico dei controlli e delle non conformit\u00E0 passate, le ispezioni sono di norma senza preavviso e il controllo va documentato per iscritto: chiedi sempre copia del verbale e tienila nello storico.',
   items:[
   {id:'haccp',t:'Manuale HACCP / piano di autocontrollo',n:'Reg. CE 852/2004 art. 5 \u00B7 D.Lgs 193/2007',s:'È il libretto che dice come tieni pulito e sicuro il cibo nel tuo locale: le temperature, i controlli, cosa fai se qualcosa va storto. Lo prepara il consulente HACCP e deve riflettere quello che fai davvero, non un modello copiato. È il primo documento che ti chiedono i NAS.',z:"Manuale HACCP assente: da 1.000 a 6.000 €. Stessa cifra se il manuale c’è ma non lo applichi, oppure lo applichi male. Se la ULSS ti dà un termine per metterti in regola e non lo rispetti, scatta un’altra sanzione da 1.000 a 6.000 €.",rz:"D.Lgs 193/2007 art. 6 cc. 6, 7 e 8",l:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2007-11-06;193",ll:"D.Lgs 193/2007"},
   {id:'scia-sanitaria',t:'Registrazione sanitaria (SCIA / notifica ai fini registrazione)',n:'Reg. CE 852/2004 art. 6 \u00B7 DGR regionale',s:'È la pratica con cui hai comunicato al Comune e alla ULSS che apri e cosa fai. Senza quella il locale per l’ASL non esiste. Se hai cambiato attività, aggiunto l’asporto o fatto lavori, va aggiornata.',z:"Aprire senza la notifica per la registrazione sanitaria: da 1.500 a 9.000 €. Se la registrazione c’è ma non l’hai aggiornata, per esempio dopo un cambio di attività o di locali: da 500 a 3.000 €.",rz:"D.Lgs 193/2007 art. 6 c. 3",l:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2007-11-06;193",ll:"D.Lgs 193/2007"},
@@ -658,6 +668,7 @@ const ENTI=[
   {id:'allergeni',t:'Libro ingredienti / gestione allergeni',n:'Reg. UE 1169/2011 \u00B7 D.Lgs 231/2017',s:'L’elenco degli ingredienti piatto per piatto, con evidenziati i 14 allergeni. Va dato al cliente che lo chiede: sul menu, su un raccoglitore o su un cartello che dice dove chiederlo. Non basta dirlo a voce.',z:"Informazioni sugli allergeni non date al cliente: da 3.000 a 24.000 €. Date in modo sbagliato, per esempio solo a voce: da 1.000 a 8.000 €. Se l’errore è solo di forma: da 500 a 4.000 €.",rz:"D.Lgs 231/2017 art. 23 cc. 2 e 3",l:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2017-12-15;231",ll:"D.Lgs 231/2017"},
   {id:'schede-tecniche',t:'Schede tecniche prodotti',n:'Reg. CE 178/2002 \u00B7 Reg. UE 1169/2011',s:'I fogli che il fornitore ti dà per ogni prodotto confezionato, con ingredienti, allergeni e conservazione. Sono la base su cui costruisci il libro ingredienti: senza, la lista allergeni è campata in aria.',z:"Non esiste una sanzione apposta per chi non ha le schede tecniche. Il rischio concreto è sbagliare la lista degli allergeni: da 3.000 a 24.000 € se le informazioni mancano, da 1.000 a 8.000 € se sono sbagliate.",rz:"Nessuna specifica · D.Lgs 231/2017 art. 23",l:"https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32011R1169",ll:"Reg. UE 1169/2011"},
   {id:'acqua',t:'Analisi potabilit\u00E0 acqua (se applicabile)',n:'D.Lgs 18/2023',s:'Le analisi che dicono che l’acqua che esce dai tuoi rubinetti è potabile. Riguarda anche chi è attaccato all’acquedotto: dal contatore in poi l’impianto è tuo e la responsabilità pure.',z:"Usare in cucina acqua non conforme, mettendo a rischio la sicurezza dei cibi: da 5.000 a 30.000 €. Se il manuale HACCP prevede le analisi e non le fai: da 1.000 a 6.000 €. Dal 12/01/2029 servirà anche la valutazione del rischio dell’impianto interno: se manca, da 500 a 5.000 €.",rz:"D.Lgs 18/2023 art. 23 · D.Lgs 193/2007 art. 6 c. 8",l:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-02-23;18",ll:"D.Lgs 18/2023"},
+  {id:'acrilammide',t:'Procedura mitigazione acrilammide e gestione oli di frittura',n:'Reg. UE 2017/2158 \u2014 applicabile dall\u201911/04/2018, vale anche per la ristorazione al dettaglio: le misure di mitigazione vanno applicate e dimostrate (All. II parte B). La ristorazione \u00E8 esentata dal campionamento e dalle analisi sistematiche \u00B7 Parere CNSA \"Metodi di cottura e sicurezza alimentare\", Ministero della Salute 10/11/2026',s:'La pagina del manuale HACCP che dice come gestisci frittura, griglia e forno per non creare acrilammide e IPA: temperatura dell\u2019olio, quando lo cambi, come eviti le bruciature. Il regolamento del 2018 te lo chiede gi\u00E0 oggi, ma quasi nessuno ce l\u2019ha scritto. Il parere del CNSA di novembre 2026 raccomanda alle ULSS di controllare proprio questo, quindi conviene arrivarci preparati. Le indicazioni sono semplici: olio di frittura sotto i 175 \u00B0C, patate fresche non in frigo troppo freddo, sulla griglia niente contatto diretto con la fiamma e niente grassi che cadono sulle braci, in forno nessun bordo nero. La regola che ripetono \u00E8 doratura appropriata, non bruciatura.',z:"Il regolamento non prevede una sanzione propria. In Italia la contestazione passa dal manuale HACCP: se il piano di autocontrollo prevede la procedura e non la applichi o non la documenti, la sanzione \u00E8 da 1.000 a 6.000 \u20AC. Se la procedura nel manuale non c\u2019\u00E8 affatto, il rilievo \u00E8 sul manuale incompleto.",rz:"D.Lgs 193/2007 art. 6 c. 8 \u00B7 Reg. UE 2017/2158",l:"https://eur-lex.europa.eu/eli/reg/2017/2158/oj?locale=it",ll:"Reg. UE 2017/2158"},
   {id:'congelati',t:'Gestione congelati / abbattimento (cartello prodotti surgelati)',n:'Reg. CE 852/2004 \u00B7 Reg. CE 853/2004 \u00B7 D.Lgs 110/1992',s:'Due cose insieme: il cartello che avvisa il cliente quando un prodotto è surgelato o congelato da te, e le registrazioni di quando e a che temperatura hai abbattuto. Omettere l’informazione al cliente è una contestazione frequente.'}],z:"Servire prodotti congelati o surgelati senza scriverlo sul menu può portare a una denuncia penale per tentata frode in commercio: per la Cassazione basta tenerli in cucina senza segnalarli. Se il manuale HACCP prevede le registrazioni dell’abbattimento e non le tieni: da 1.000 a 6.000 €.",rz:"Codice Penale artt. 56 e 515 · D.Lgs 193/2007 art. 6 c. 8",l:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398",ll:"Codice Penale"},
  {id:'vvf',sigla:'VV.F.',nome:'Vigili del Fuoco',
   nota:'Bar e ristoranti di norma NON sono soggetti al DPR 151/2011, salvo apparecchi a fiamma oltre 116 kW complessivi (att. 74), depositi GPL o pubblico spettacolo. Restano obbligatori i decreti del settembre 2021. Circolare VVF 674 del 15/01/2026: musica e karaoke non cambiano la natura del locale finch\u00E9 restano accessori alla somministrazione; il piano di emergenza serve oltre 50 presenze contemporanee.',
@@ -673,7 +684,7 @@ const ENTI=[
   {id:'piano-emergenza',t:'Piano di emergenza ed evacuazione + planimetrie',n:'DM 2/09/2021 art. 2 c. 2 \u2014 obbligo se \u226510 lavoratori, OPPURE pi\u00F9 di 50 presenze contemporanee, OPPURE attivit\u00E0 soggetta ai controlli VV.F. Sotto soglia restano comunque le misure antincendio da scrivere nel DVR (c. 4)',s:'Il foglio che dice chi fa cosa se scoppia un incendio, dove si esce e dove ci si ritrova, con le piantine appese. Non serve a tutti: l’app calcola se rientri in base a quanti lavorano e quante persone ci stanno dentro.',z:"Se sei obbligato ad avere il piano di emergenza e non ce l’hai: arresto da 2 a 4 mesi oppure ammenda da 1.708,61 a 7.403,96 €. Chi si mette in regola entro il termine dato dall’ispettore paga 1.850,99 €.",rz:"D.Lgs 81/2008 artt. 43, 46 e 55 c. 5 lett. c",l:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2008-04-09;81",ll:"D.Lgs 81/2008"},
   {id:'addetti-antincendio',t:'Attestati addetti antincendio (e aggiornamenti)',n:'DM 2/09/2021 \u00B7 D.Lgs 81/2008 art. 37 c. 9',s:'Gli attestati di chi è stato formato per usare gli estintori e gestire l’emergenza. Serve almeno una persona formata per turno, altrimenti in certi orari il locale è scoperto. Gli aggiornamenti scadono: tieni d’occhio le date.'}],z:"Addetti antincendio non formati: arresto da 2 a 4 mesi oppure ammenda da 1.708,61 a 7.403,96 €, che raddoppia oltre 5 lavoratori coinvolti, si triplica oltre 10. Addetti non nominati: arresto da 2 a 4 mesi oppure ammenda da 1.067,88 a 5.695,36 €.",rz:"D.Lgs 81/2008 artt. 37, 43 e 55",l:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2008-04-09;81",ll:"D.Lgs 81/2008"},
  {id:'itl',sigla:'ITL \u00B7 INPS \u00B7 INAIL',nome:'Ispettorato del Lavoro',
-  nota:'Lavoro nero: maxisanzione D.L. 12/2002 art. 3 (da 1.950 \u20AC a oltre 46.000 \u20AC per lavoratore) + possibile sospensione attivit\u00E0 (D.Lgs 81/2008 art. 14).',
+  nota:'Lavoro nero: maxisanzione D.L. 12/2002 art. 3 (da 1.950 \u20AC a oltre 46.000 \u20AC per lavoratore) + possibile sospensione attivit\u00E0 (D.Lgs 81/2008 art. 14). NOVIT\u00C0 DAL 1/12/2026: se assumi con un bonus contributivo devi prima pubblicare la posizione sul SIISL, altrimenti perdi il bonus (DM 134/2026 art. 3). In commissione Bilancio sono stati presentati emendamenti per rinviare al 1/06/2027: al 1/12/2026 NON sono approvati e l\u2019obbligo \u00E8 in vigore.',
   items:[
   {id:'unilav',t:'Comunicazioni di assunzione (UNILAV) e contratti',n:'D.L. 510/1996 art. 9-bis \u00B7 D.Lgs 152/1997',s:'La comunicazione di assunzione che va mandata al Centro per l’Impiego entro il giorno prima che la persona inizi, più il contratto firmato. È la prima cosa che guarda l’ispettore: senza, è lavoro nero anche se la persona ha iniziato quella mattina.',z:"Se la comunicazione di assunzione manca e la persona sta già lavorando, scatta la maxisanzione per lavoro nero: per ogni lavoratore da 1.950 a 11.700 € fino a 30 giorni, da 3.900 a 23.400 € da 31 a 60 giorni, da 7.800 a 46.800 € oltre 60 giorni. Gli importi salgono del 20% per stranieri senza permesso di soggiorno o minori in età non lavorativa. Se la comunicazione è solo in ritardo, senza lavoro nero, da 100 a 500 € per lavoratore. Se manca l’informativa scritta sulle condizioni del contratto, si aggiungono da 250 a 1.500 € per lavoratore.",rz:"D.L. 12/2002 art. 3 (importi aumentati dal D.L. 19/2024) · D.Lgs 276/2003 art. 19",l:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2002-02-22;12",ll:"D.L. 12/2002 (maxisanzione)"},
   {id:'lul',t:'Libro Unico del Lavoro (LUL)',n:'D.L. 112/2008 art. 39',s:'Il registro delle buste paga e delle ore, lo tiene il consulente del lavoro. Durante un controllo te lo chiedono per confrontare le ore scritte con chi trovano effettivamente a lavorare.',z:"Libro unico assente o tenuto male: da 500 a 2.500 €. Se non lo mostri all’ispettore quando lo chiede: da 200 a 2.000 €. Ore o paghe scritte non vere: da 150 a 1.500 €, che salgono a 500-3.000 € oltre 5 lavoratori o 6 mesi, a 1.000-6.000 € oltre 10 lavoratori o 12 mesi. Mancata conservazione per il tempo previsto: da 100 a 600 €.",rz:"D.L. 112/2008 art. 39 cc. 6 e 7",l:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2008-06-25;112",ll:"D.L. 112/2008"},
@@ -688,6 +699,7 @@ const ENTI=[
   {id:'idoneita',t:'Idoneit\u00E0 sanitarie (visite mediche)',n:'D.Lgs 81/2008 art. 41',s:'I certificati che il medico competente rilascia dopo ogni visita, uno per dipendente. Dicono se la persona è idonea e con quali eventuali limitazioni.',z:"Dipendenti non mandati alla visita nei tempi previsti: ammenda da 2.847,69 a 5.695,36 €, che raddoppia oltre 5 lavoratori, si triplica oltre 10. Se fai lavorare qualcuno senza il giudizio di idoneità, si aggiunge una sanzione da 1.423,83 a 6.407,28 €.",rz:"D.Lgs 81/2008 art. 55 c. 5 lett. e e g",l:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2008-04-09;81",ll:"D.Lgs 81/2008"},
   {id:'durc',t:'DURC in corso di validit\u00E0',n:'D.M. 30/01/2015',s:'Il certificato che dice che sei in regola con i contributi di INPS e INAIL. Dura quattro mesi, quindi scade spesso. Te lo chiedono anche banche e pubblica amministrazione per bonus e pratiche.',z:"Non esiste una multa per chi non ha il DURC: le sanzioni riguardano i contributi non pagati, non il certificato. Senza DURC regolare però perdi gli sgravi contributivi sulle assunzioni, i bonus, i contributi pubblici, la possibilità di lavorare con la pubblica amministrazione.",rz:"Nessuna sanzione specifica · L. 296/2006 art. 1 c. 1175",l:"https://www.lavoro.gov.it/documenti-e-norme/normative/Documents/2015/Decreto-Interministeriale-30-gennaio-2015.pdf",ll:"D.M. 30/01/2015"},
   {id:'orari',t:'Orari di lavoro / turni e riposi',n:'D.Lgs 66/2003',s:'I turni, le ore fatte e i riposi. Servono a dimostrare che rispetti i limiti di orario e il riposo settimanale. Nella ristorazione è il punto su cui si concentrano più contestazioni.',z:"Oltre le 48 ore medie settimanali o senza riposo settimanale: da 240 a 1.800 €, che salgono a 960-3.600 € oltre 5 lavoratori, a 2.400-12.000 € oltre 10. Senza le 11 ore di riposo fra un turno e l’altro: da 120 a 360 €, fino a 2.160-3.600 € nei casi più ampi. Ferie non godute: da 120 a 720 €, fino a 960-5.400 € nei casi più gravi.",rz:"D.Lgs 66/2003 art. 18-bis (importi maggiorati dalla L. 145/2018)",l:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-04-08;66",ll:"D.Lgs 66/2003"},
+  {id:'siisl',t:'Pubblicazione SIISL per le assunzioni agevolate (id vacancy)',n:'DM Ministero del Lavoro n. 134 del 05/10/2026 art. 3 \u00B7 art. 14 cc. 1-4 D.L. 159/2025 conv. L. 198/2025 \u00B7 messaggio INPS n. 3661 del 10/11/2026 \u2014 OPERATIVO DAL 1/12/2026: con un incentivo contributivo la posizione va pubblicata sul SIISL prima dell\u2019assunzione o lo stesso giorno. Nessuna soglia di dipendenti',s:'Da dicembre 2026, se assumi usando un bonus contributivo, prima devi pubblicare il posto sul portale SIISL. Il sistema ti d\u00E0 un codice di 18 cifre, l\u2019id vacancy: va collegato alla comunicazione di assunzione e riportato nel flusso UNIEMENS dal consulente. Tieni qui la schermata della vacancy pubblicata, col codice leggibile. ATTENZIONE a una cosa che frega molti: la delega al consulente del lavoro copre le comunicazioni di assunzione ma NON la pubblicazione delle offerte, quindi la vacancy spesso devi inserirla tu. Chiariscilo prima della prossima assunzione, non dopo. Non riguarda l\u2019apprendistato, n\u00E9 le trasformazioni a tempo indeterminato, n\u00E9 le assunzioni senza incentivi.',z:"Non c\u2019\u00E8 una multa. La conseguenza \u00E8 sul bonus: se non pubblichi, l\u2019esonero non \u00E8 fruibile; se pubblichi in ritardo lo prendi solo dal mese della pubblicazione e i mesi prima sono persi. Il controllo \u00E8 automatico e scatta gi\u00E0 nella validazione dell\u2019UNIEMENS del mese di assunzione.",rz:"DM 134/2026 art. 3 \u00B7 messaggio INPS 3661 del 10/11/2026",l:"https://www.lavoro.gov.it/documenti-e-norme/normativa/dm-134-del-05102026",ll:"DM 134 del 05/10/2026 (Ministero del Lavoro)"},
   {id:'videosorveglianza',t:'Autorizzazione videosorveglianza (ITL o accordo sindacale)',n:'L. 300/1970 art. 4 (Statuto dei Lavoratori)',s:'Se hai telecamere che possono inquadrare chi lavora, non basta il cartello: serve l’accordo sindacale oppure l’autorizzazione dell’Ispettorato. Installarle senza è una delle cose che costano di più.'}],z:"Telecamere che possono riprendere i dipendenti senza accordo sindacale o autorizzazione dell’Ispettorato: è un reato, con arresto da 15 giorni a 1 anno oppure ammenda da 154 a 1.549 €. Il reato c’è anche se le telecamere sono spente. In più il Garante privacy può applicare le sue sanzioni.",rz:"L. 300/1970 artt. 4 e 38 · D.Lgs 196/2003 art. 171",l:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1970-05-20;300",ll:"L. 300/1970"},
  {id:'plq',sigla:'QUESTURA \u00B7 P.L.',nome:'Questura e Polizia Locale',
   nota:'La somministrazione senza titolo comporta sanzioni e chiusura (L. 287/1991 art. 10 \u00B7 TULPS). DEHORS: il Consiglio dei ministri del 28/10/2026 ha approvato in esame preliminare uno schema di decreto legislativo (art. 26 L. 193/2024) che semplifica tavolini, sedie e ombrelloni nelle aree vincolate e sostituisce il permesso di costruire con la SCIA per le strutture chiuse. NON \u00E8 ancora in vigore: entrata prevista il 1/01/2027. Il titolo per l\u2019occupazione di suolo pubblico resta sempre obbligatorio.',
@@ -723,6 +735,7 @@ const ENTI=[
   {id:'privacy',t:'Informative privacy GDPR + cartelli videosorveglianza',n:'Reg. UE 2016/679 \u00B7 Provv. Garante 8/04/2010',s:'Le informative privacy per clienti e dipendenti, e i cartelli per le telecamere messi prima del raggio di ripresa. Se hai il wi-fi per i clienti o una newsletter, servono anche lì.',z:"Informative mancanti o telecamere senza cartello: il Garante decide l’importo caso per caso, in base alla gravità e alle dimensioni dell’impresa. Non c’è un minimo fisso; il massimo di legge è 20 milioni di euro oppure il 4% del fatturato mondiale, se più alto.",rz:"Reg. UE 2016/679 art. 83 · D.Lgs 196/2003 art. 166",l:"https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32016R0679",ll:"Reg. UE 2016/679 (GDPR)"},
   {id:'tariffe',t:'Esposizione tariffe e diritti del consumatore',n:'D.Lgs 206/2005 (Codice del Consumo)',s:'I prezzi esposti in modo chiaro e completo, coperto e servizio compresi. È la parte da Codice del Consumo: il cliente deve sapere cosa paga prima di ordinare, non alla fine.',z:"Prezzi non esposti o menu senza prezzi: la sanzione la fissa la legge regionale. Se il cliente scopre costi nascosti solo al conto, come un coperto non indicato, l’Antitrust può contestare una pratica commerciale scorretta: da 5.000 a 10.000.000 €.",rz:"D.Lgs 206/2005 artt. 21-22 e 27",l:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206",ll:"Codice del Consumo",r:"Prezzi e supplementi, coperto compreso, vanno esposti al banco e al tavolo, oppure indicati nel menu a disposizione dei clienti (L.R. 29/2007 art. 30). Sanzione: da 258 a 1.550 € (art. 32 c. 4).",rl:"https://www.regione.veneto.it/web/attivita-produttive/normativa-somministrazione"},
   {id:'claim-ambientali',t:'Claim ambientali su menu, listino, sito e social \u2014 prove e certificazioni',n:'D.Lgs 20/02/2026 n. 30 (GU 56 del 9/03/2026), che recepisce la Direttiva UE 2024/825 e modifica il Codice del Consumo \u2014 si applica dal 27/09/2026. Parole come green, ecologico e sostenibile, e anche foglioline, icone di riciclo e grafica ambientale, vanno dimostrate con documenti. Vigila l\u2019AGCM',s:'Se sul menu, sul sito o sui social scrivi green, eco o sostenibile, o ci metti foglioline e simboli di riciclo, devi avere i documenti che lo dimostrano. Altrimenti si toglie. Vigila l’Antitrust.',z:"Un’affermazione ecologica senza prove è una pratica commerciale scorretta: l’Antitrust può ordinarti di toglierla, applicando una sanzione da 5.000 a 10.000.000 € in base a gravità, durata, dimensioni dell’impresa. Le nuove regole valgono dal 27/09/2026.",rz:"D.Lgs 206/2005 art. 27 c. 9 · D.Lgs 30/2026",l:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-02-20;30",ll:"D.Lgs 30/2026"},
+  {id:'recensioni',t:'Recensioni online \u2014 richieste di rimozione e divieto di incentivi',n:'L. 11/03/2026 n. 34 artt. 18-23 (Capo IV \"Lotta alle false recensioni\"), in vigore dal 07/04/2026 \u00B7 Linee guida AGCM 13/10/2026 n. 32067 \u00B7 art. 16 par. 2 Reg. UE 2022/2065 (DSA) \u2014 l\u2019art. 18 riguarda espressamente le imprese della ristorazione in Italia',s:'Questa \u00E8 pi\u00F9 una tutela che un obbligo. La legge dice che una recensione \u00E8 lecita solo se la scrive chi \u00E8 stato davvero nel locale, se arriva entro 30 giorni dalla visita e se non \u00E8 stata ottenuta con sconti, omaggi o altri vantaggi. E dopo due anni dalla pubblicazione non \u00E8 pi\u00F9 lecita perch\u00E9 non \u00E8 pi\u00F9 attuale. In tutti questi casi tu, come legale rappresentante, puoi chiedere alla piattaforma di toglierla: la richiesta va fatta con gli strumenti di segnalazione della piattaforma, indicando il link preciso e il motivo. Rispondere in pubblico non sostituisce la segnalazione. Lo scontrino lavora per te: la recensione con la prova della documentazione fiscale si presume autentica. Quello che NON puoi fare: comprare recensioni, anche tramite agenzia, e legarle a sconti o caff\u00E8 gratis. Qui tieni le segnalazioni che hai mandato e le risposte delle piattaforme. Non si applica alle recensioni gi\u00E0 pubblicate prima del 07/04/2026.',z:"Chi compra o cede recensioni risponde davanti all\u2019AGCM, che usa i poteri dell\u2019art. 27 del Codice del Consumo, ferma la responsabilit\u00E0 penale. Gli importi non sono fissati nella legge e non li ho verificati su fonte ufficiale: non fidarti delle cifre che girano online.",rz:"L. 34/2026 art. 20 c. 2 \u00B7 D.Lgs 206/2005 art. 27",l:"https://www.gazzettaufficiale.it/atto/serie_generale/caricaDettaglioAtto/originario?atto.dataPubblicazioneGazzetta=2026-03-23&atto.codiceRedazionale=26G00050&elenco30giorni=false",ll:"Legge 34/2026 (Gazzetta Ufficiale)"},
   {id:'imballaggi-compostabili',t:'Conformit\u00E0 degli imballaggi monouso compostabili (documenti del fornitore)',n:'L. 5/10/2026 n. 173, di conversione del D.L. 143/2026 (GU del 6/10/2026) \u00B7 art. 226-quinquies D.Lgs 152/2006 \u00B7 Reg. UE 2025/40 (PPWR) art. 25 e All. V \u00B7 UNI EN 13432 \u2014 il divieto scatta dal 1/01/2030 e non riguarda l\u2019asporto. Oggi basta farsi dare dal fornitore la documentazione di conformit\u00E0',s:'Per i monouso che usi in sala serve la documentazione di conformità del fornitore. Non c’è niente da fare di corsa: il divieto europeo scatta nel 2030 e chi ha i documenti è tutelato.'}],z:"Oggi nessuna sanzione. Dal 01/01/2030 usare in sala monouso di plastica non compostabili costerà da 2.500 a 25.000 €. Non viene multato chi dimostra di averli comprati con la documentazione di conformità del fornitore.",rz:"D.Lgs 152/2006 art. 261 c. 4-quinquies (D.L. 143/2026)",l:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2026-08-07;143",ll:"D.L. 143/2026"}
 ];
 /* ===== v25: profilo del locale e motore delle regole ===== */
@@ -765,6 +778,7 @@ const PROF_BLOCCHI=[
   {k:'minori',t:'Ci sono apprendisti o lavoratori under 18?',tipo:'sino'},
   {k:'gravidanza',t:'Ci sono lavoratrici in gravidanza o che allattano?',tipo:'sino'},
   {k:'stranieri',t:'Ci sono lavoratori extra-UE?',tipo:'sino'},
+  {k:'bonus_assunz',t:'Assumi (o pensi di assumere) usando bonus o sgravi contributivi?',aiuto:'Parlo dei bonus veri: Bonus Giovani, Bonus Donne, Bonus ZES, esonero under 30, assunzione di chi prende la NASpI o l\u2019Assegno di inclusione, assunzione di persone con disabilit\u00E0. L\u2019apprendistato NON conta, e nemmeno la decontribuzione Sud. Se rispondi s\u00EC ti faccio comparire la voce sulla pubblicazione nel SIISL, obbligatoria dal 1/12/2026.',tipo:'sino'},
   {k:'videosorv',t:'Hai telecamere di videosorveglianza?',tipo:'sino'}
  ]},
  {id:'attivita',titolo:'Cosa fai nel locale',sub:'È la parte che cambia più spesso: rivedila ogni sei mesi.',dom:[
@@ -811,6 +825,13 @@ const REGOLE={
  'nas:schede-tecniche':{ril:()=>true},
  'nas:acqua':{ril:()=>true,
   si:'Anche solo con l’acquedotto, dal contatore al rubinetto il gestore sei tu (D.Lgs 18/2023) e la ristorazione è edificio prioritario: il monitoraggio dell’impianto interno va dentro l’HACCP. Con pozzo o trattamenti interni servono le analisi complete.'},
+ 'nas:acrilammide':{ril:p=>{
+   if(N(p.frittura)===true)return true;
+   if(N(p.prod_propria)===true)return true;
+   if(N(p.frittura)===false&&N(p.prod_propria)===false)return null;
+   return true;},
+  si:'Friggi o produci in proprio: il Reg. UE 2017/2158 ti chiede di applicare e saper dimostrare le misure di mitigazione dell\u2019acrilammide. Basta una pagina nel manuale HACCP su temperatura dell\u2019olio, quando lo cambi e controllo della doratura. Sei esentato dalle analisi, non dalla procedura.',
+  forse:'Vale per chi frigge, griglia o inforna. Se in cucina non c\u2019\u00E8 nessuna cottura ad alta temperatura, segna la voce come non applicabile.'},
  'nas:congelati':{ril:p=>{
    if(N(p.pesce_crudo)===true)return true;
    if(N(p.surgelati)===true)return true;
@@ -896,6 +917,14 @@ const REGOLE={
   si:'Hai lavoratori: il DURC deve essere in corso di validità (120 giorni dalla verifica).',
   forse:'Anche senza dipendenti il DURC esiste sulla posizione INPS del titolare o dei soci, e te lo chiedono per bonus, contributi e pratiche con la pubblica amministrazione.'},
  'itl:orari':{ril:p=>lavSi(p),no:'Nessun lavoratore.'},
+ 'itl:siisl':{ril:p=>{
+   if(N(p.bonus_assunz)===true)return true;
+   if(N(p.bonus_assunz)===false)return false;
+   if(lavSi(p)===false)return false;
+   return null;},
+  si:'Operativo dal 1\u00B0 dicembre 2026: la posizione va pubblicata sul SIISL prima dell\u2019assunzione o lo stesso giorno, altrimenti il bonus non \u00E8 fruibile. Tieni la schermata con l\u2019id vacancy di 18 cifre. Verifica subito chi pubblica: la delega al consulente del lavoro non copre le offerte di lavoro.',
+  no:'Non usi bonus contributivi in assunzione: nessun obbligo di pubblicazione sul SIISL.',
+  forse:'Dipende solo da una cosa: se assumi con un bonus contributivo. Rispondi alla domanda nel profilo del locale e te lo dico con certezza. Apprendistato e decontribuzione Sud restano fuori.'},
  'itl:videosorveglianza':{ril:p=>{
    if(N(p.videosorv)===true)return true;
    if(N(p.videosorv)===false)return false;
@@ -1003,6 +1032,8 @@ const REGOLE={
  'gen:tariffe':{ril:()=>true},
  'gen:claim-ambientali':{ril:()=>true,
   si:'Riguarda tutti, perch\u00E9 tutti comunicano con i clienti. Se su menu, listino, sito o social non c\u2019\u00E8 nessun messaggio ambientale, non devi fare niente: segna la voce come non applicabile. Se invece c\u2019\u00E8, tieni qui le certificazioni e le schede che lo dimostrano, oppure togli la scritta.'},
+ 'gen:recensioni':{ril:()=>true,
+  si:'Riguarda espressamente la ristorazione (art. 18 L. 34/2026). Per te \u00E8 soprattutto una tutela: puoi chiedere alla piattaforma di togliere le recensioni di chi non \u00E8 mai venuto, quelle scritte oltre 30 giorni dopo la visita, quelle ottenute con sconti o omaggi e quelle pubblicate da pi\u00F9 di due anni. L\u2019unica cosa da non fare \u00E8 comprare recensioni o legarle a un vantaggio per il cliente. Niente documenti obbligatori: qui tieni le segnalazioni mandate e le risposte.'},
  'gen:imballaggi-compostabili':{ril:()=>true,
   si:'Nessuna scadenza vicina: il divieto parte dal 1/01/2030 e l\u2019asporto ne resta fuori. Serve solo farsi dare dal fornitore la documentazione di conformit\u00E0 degli imballaggi monouso: la legge tutela l\u2019esercente che ce l\u2019ha.'}
 };
@@ -1124,12 +1155,13 @@ const dbClear=s=>new Promise(r=>{const q=tx(s,'readwrite').clear();q.onsuccess=(
 /* ---------- stato ---------- */
 let S={locali:['Il mio locale'],locale:0,pin:'',screen:'home',ente:null,query:'',docs:[],logs:[],punti:[],aree:[],operatori:[],opCorrente:null,
   societa:[{}],
-  loghi:[null],scadenze:[],discOk:false,lockMin:5,role:null,lastActive:Date.now(),prodotti:[],etStorico:[],etTab:'prodotti',lastBackup:null,bkDismissed:0,storMese:'',benvenutoFatto:false,listini:null,apiKey:'',profili:[],boll:[],bollLetti:[],bollData:'',bollAgg:''};
+  loghi:[null],scadenze:[],discOk:false,lockMin:5,role:null,lastActive:Date.now(),prodotti:[],etStorico:[],etTab:'prodotti',lastBackup:null,bkDismissed:0,storMese:'',benvenutoFatto:false,listini:null,apiKey:'',profili:[],boll:[],bollLetti:[],bollData:'',bollAgg:'2026-12-01'};
 async function loadState(){
   const st=await dbGet('settings','app');
   if(st){S.locali=st.locali||S.locali;S.pin=st.pin||'';S.punti=st.punti||[];S.aree=st.aree||[];if(st.societa)S.societa=st.societa;if(st.loghi)S.loghi=st.loghi;if(st.scadenze)S.scadenze=st.scadenze;S.discOk=!!st.discOk;S.lockMin=(st.lockMin!==undefined?st.lockMin:5);S.prodotti=st.prodotti||[];S.etStorico=st.etStorico||[];S.operatori=st.operatori||[];S.lastBackup=st.lastBackup||null;S.benvenutoFatto=!!st.benvenutoFatto;S.apiKey=st.apiKey||'';S.profili=st.profili||[];S.boll=st.boll||[];S.bollLetti=st.bollLetti||[];S.bollData=st.bollData||'';S.bollAgg=st.bollAgg||'';
     // migrazione: vecchio codice operatore unico -> un operatore generico sul primo locale
     if(st.opPin&&!S.operatori.length)S.operatori=[{id:uid(),nome:'Operatore',cognome:'',sigla:'OP',pin:st.opPin,locale:0}];}
+  mergeBoll();
   while(S.societa.length<S.locali.length)S.societa.push({});
   while(S.loghi.length<S.locali.length)S.loghi.push(null);
   const stL=await dbGet('settings','listini');
@@ -1213,6 +1245,7 @@ function render(){
   else if(S.screen==='listino')app.innerHTML=vListino();
   else if(S.screen==='profilo')app.innerHTML=vProfilo();
   else if(S.screen==='bollettino')app.innerHTML=vBollettino();
+  else if(S.screen==='ispezioni')app.innerHTML=vIspezioni();
   else if(S.screen==='settings')app.innerHTML=vSettings();
   bindNav();
 }
@@ -1295,6 +1328,53 @@ function avvisoBrowser(){
 
 
 /* ---------- il bollettino normativo ---------- */
+/* --- v30: bollettini di dicembre 2026 inclusi nell'app.
+   Restano qui anche senza rete; norme.json del sito, quando c'e',
+   aggiunge i successivi senza duplicare questi (merge per id). --- */
+const BOLL_BASE=[
+ {id:'b2026-12-01-siisl',data:'2026-12-01',cond:'lavoratori',
+  titolo:'Se assumi con un bonus, prima devi pubblicare il posto sul SIISL',
+  riguarda:'Riguarda chi assume usando un bonus contributivo. Nessuna soglia di dipendenti. Non riguarda l’apprendistato, le trasformazioni a tempo indeterminato e le assunzioni senza incentivi.',
+  testo:'Dal 1° dicembre 2026 è finita la fase sperimentale. Se assumi e vuoi usare un incentivo contributivo (Bonus Giovani, Bonus Donne, Bonus ZES, esonero under 30, NASpI, Assegno di inclusione, disabili ex L. 68/1999, over 50) devi pubblicare la posizione sul portale SIISL prima dell’assunzione o lo stesso giorno, prendere l’id vacancy di 18 cifre, collegarlo alla comunicazione di assunzione e farlo riportare nell’UNIEMENS. Non ci sono multe, ma se non pubblichi il bonus non è fruibile, e se pubblichi in ritardo lo prendi solo dal mese della pubblicazione. Il controllo è automatico. Restano fuori apprendistato e decontribuzione Sud, da non confondere col Bonus ZES che invece è dentro. In commissione Bilancio ci sono emendamenti per rinviare al 1° giugno 2027: NON sono approvati, l’obbligo oggi c’è.',
+  fare:'Prima della prossima assunzione agevolata: credenziali SIISL pronte e chiarito chi pubblica. La delega al consulente del lavoro copre le comunicazioni di assunzione ma NON le offerte di lavoro, quindi la vacancy spesso devi inserirla tu. Poi archivia la schermata con l’id vacancy accanto all’UNILAV.',
+  norma:'DM Ministero del Lavoro n. 134 del 05/10/2026 art. 3 · art. 14 cc. 1-4 D.L. 159/2025 conv. L. 198/2025 · messaggio INPS n. 3661 del 10/11/2026',
+  voce:'itl:siisl'},
+ {id:'b2026-12-01-controlli',data:'2026-12-01',
+  titolo:'Cambia come l’ULSS programma e verbalizza i controlli',
+  riguarda:'Riguarda tutti gli esercizi alimentari, ma non ti chiede nessun documento nuovo.',
+  testo:'Nuove linee guida sui controlli ufficiali, approvate con Accordo Stato-Regioni e pubblicate in Gazzetta Ufficiale il 15 ottobre 2026: sostituiscono quelle del 2013. Parlano alle autorità, non alle imprese, quindi per te non nascono obblighi. Cambia il modo: la frequenza delle ispezioni tiene conto del rischio del singolo locale, dello storico dei controlli già fatti e delle non conformità trovate in passato; l’affidabilità del tuo autocontrollo entra nella valutazione ma non riduce automaticamente la frequenza; ci saranno controlli mirati a individuare frodi e violazioni intenzionali; le ispezioni sono di norma senza preavviso; il controllo va documentato per iscritto e l’impresa ha diritto a ottenerne copia su richiesta.',
+  fare:'A ogni ispezione chiedi copia del verbale e registrala nello Storico delle ispezioni dell’app. Lo storico dei controlli ora pesa sulla programmazione di quelli futuri: averlo in ordine conviene.',
+  norma:'Accordo Stato-Regioni 10/09/2026 rep. atti n. 134/CSR · GU del 15/10/2026 · Reg. UE 2017/625 · D.Lgs 27/2021',
+  voce:'nas:haccp'},
+ {id:'b2026-12-01-recensioni',data:'2026-12-01',
+  titolo:'Puoi far togliere le recensioni vecchie, false o pagate',
+  riguarda:'Riguarda espressamente le imprese della ristorazione in Italia. È più una tutela che un obbligo.',
+  testo:'La legge annuale PMI ha un capo dedicato alle false recensioni, in vigore dal 7 aprile 2026, e in ottobre l’AGCM ha pubblicato le linee guida per ristorazione e turismo. Una recensione è lecita solo se la scrive chi ha davvero usato il servizio, se arriva entro 30 giorni dalla visita e se non è frutto di sconti, omaggi o altri vantaggi; dopo due anni dalla pubblicazione non è più lecita per mancanza di attualità, ma non si cancella da sola. In tutti questi casi il legale rappresentante o un suo delegato può chiedere alla piattaforma di rimuoverla, indicando il link preciso e il motivo. Rispondere in pubblico non sostituisce la segnalazione. La recensione accompagnata dalla prova dello scontrino si presume autentica. Vietato invece comprare o cedere recensioni, anche tramite agenzia, occultare i giudizi negativi e spingere i clienti a modificare le valutazioni già pubblicate. Non si applica alle recensioni già pubblicate prima del 7 aprile 2026.',
+  fare:'Due cose: smettere subito, se qualcuno in azienda sta incentivando le recensioni anche in buona fede; e rileggere le recensioni peggiori per vedere se qualcuna ricade nei casi sopra, e in quel caso segnalarla alla piattaforma.',
+  norma:'L. 11/03/2026 n. 34 artt. 18-23 · Linee guida AGCM 13/10/2026 n. 32067 · art. 16 par. 2 Reg. UE 2022/2065 (DSA)',
+  voce:'gen:recensioni'},
+ {id:'b2026-12-01-cotture',data:'2026-12-01',
+  titolo:'Frittura e doratura: il Ministero spinge i controlli su questo',
+  riguarda:'Riguarda chi frigge, griglia o inforna, quindi praticamente ogni cucina.',
+  testo:'Il 10 novembre 2026 il Ministero della Salute ha pubblicato il parere del CNSA sui metodi di cottura: acrilammide, idrocarburi policiclici aromatici e doratura. Il parere in sé non crea obblighi, è una raccomandazione tecnica, e le indicazioni sono buon senso messo per iscritto: olio di frittura alla temperatura più bassa possibile e sostituito valutando schiuma, fumo, odore e scurimento; patate fresche non tenute in frigo troppo freddo, lavate e sbollentate; sulla griglia nessun contatto diretto con la fiamma e nessun grasso che cade sulle braci; in forno nessun bordo nero; limitare i cicli ripetuti di rigenerazione. La cosa importante è un’altra: il parere raccomanda alle autorità di estendere i controlli ufficiali anche alla ristorazione su questi parametri, e un obbligo esiste già dal 2018. Il Reg. UE 2017/2158 chiede anche alla ristorazione al dettaglio di applicare e saper dimostrare le misure di mitigazione dell’acrilammide: sei esentato dalle analisi, non dalla procedura.',
+  fare:'Controlla se nel manuale HACCP c’è una procedura sulla gestione degli oli di frittura e sul controllo della doratura. Se non c’è, fatti aggiungere la pagina dal consulente HACCP: è la differenza fra rispondere «è qui» e prendersi un rilievo.',
+  norma:'Parere CNSA «Metodi di cottura e sicurezza alimentare», Ministero della Salute 10/11/2026 · Reg. UE 2017/2158 (obbligo già in vigore)',
+  voce:'nas:acrilammide'},
+ {id:'b2026-12-01-dehors',data:'2026-12-01',cond:'dehors',
+  titolo:'Dehors: il decreto non è ancora passato, e la delega scade il 31 dicembre',
+  riguarda:'Riguarda solo chi ha tavolini su suolo pubblico.',
+  testo:'Niente di nuovo a novembre: ho controllato i comunicati di tutte e cinque le sedute del Consiglio dei ministri del mese e il decreto legislativo sui dehors non è passato in esame definitivo, né è stato pubblicato in Gazzetta Ufficiale. Resta lo schema approvato in esame preliminare il 28 ottobre 2026, che semplificherebbe tavolini, sedie e ombrelloni nelle aree vincolate e sostituirebbe il permesso di costruire con la SCIA per le strutture chiuse, con silenzio-assenso della Soprintendenza a 45 giorni. Il titolo per l’occupazione di suolo pubblico resterebbe comunque obbligatorio. Il punto da tenere d’occhio: il termine per esercitare la delega scade il 31 dicembre 2026, quindi o il decreto passa nelle sedute di dicembre o la delega decade.',
+  fare:'Niente adesso. Il tuo titolo per il dehors resta valido. Lo ricontrollo nel bollettino di gennaio.',
+  norma:'Schema di D.Lgs. attuativo dell’art. 26 L. 193/2024, esame preliminare CdM del 28/10/2026 — non in vigore',
+  voce:'plq:suolo-pubblico'}
+];
+function mergeBoll(){
+  const base=BOLL_BASE.slice();
+  const ids=new Set(base.map(b=>b.id));
+  (S.boll||[]).forEach(b=>{if(!ids.has(b.id)){base.push(b);ids.add(b.id);}});
+  base.sort((a,b)=>String(b.data).localeCompare(String(a.data)));
+  S.boll=base;
+}
 function bollNuovi(){
   if(!S.boll||!S.boll.length)return [];
   const letti=S.bollLetti||[];
@@ -1327,13 +1407,13 @@ function segnaTuttiLetti(){
 async function caricaBollettino(){
   try{
     const oggi=new Date().toISOString().slice(0,10);
-    if(S.bollData===oggi && S.boll && S.boll.length) return;
+    if(S.bollData===oggi && S.boll && S.boll.length>BOLL_BASE.length) return;
     if(location.protocol.indexOf('http')!==0) return;
     const r=await fetch('norme.json?d='+oggi,{cache:'no-store'});
     if(!r.ok) return;
     const d=await r.json();
     if(d && d.bollettini){
-      S.boll=d.bollettini; S.bollData=oggi; S.bollAgg=d.aggiornato||'';
+      S.boll=d.bollettini; S.bollData=oggi; S.bollAgg=d.aggiornato||''; mergeBoll();
       saveSettings(); render();
     }
   }catch(e){}
@@ -1448,7 +1528,13 @@ function vHome(){
     if(urgent.length>4)html+=`<button class="riga-av" onclick="go('scadenze')"><span class="ra-txt"><b>Vedi tutte le ${urgent.length} scadenze</b></span><span class="fre">&#8250;</span></button>`;
   }
 
+  const nIsp=ispLocale().length;
   html+=`<div class="titolo">Norme e aggiornamenti</div>
+    <button class="riga-av" onclick="go('ispezioni')">
+      <span class="pal v">${ICO.registri}</span>
+      <span class="ra-txt"><b>Storico delle ispezioni</b>
+      <span>${nIsp?nIsp+(nIsp===1?' controllo registrato':' controlli registrati'):'Registra i controlli che hai subito e tieni i verbali'}</span></span>
+      <span class="fre">&#8250;</span></button>
     <button class="riga-av" onclick="go('bollettino')">
       <span class="pal ${nn?'a':'v'}">${ICO.campana}</span>
       <span class="ra-txt"><b>Novit\u00E0 sulle norme</b>
@@ -1621,7 +1707,9 @@ function startControlloMulti(eids){
     <h2>${esc(sigle)}</h2><div class="ch-loc">${esc(S.locali[S.locale])} &middot; ${new Date().toLocaleDateString('it-IT')}</div>
     ${so.ragione?`<div class="ch-loc" style="font-size:12.5px;opacity:.85">${esc(so.ragione)}${so.piva?' &middot; P.IVA '+esc(so.piva):''}${so.indirizzo?'<br>'+esc(so.indirizzo):''}</div>`:''}
   </div>
-  <div class="controllo-body">${corpo}</div>`;
+  <div class="controllo-body">${corpo}
+    <button class="sm-btn green" style="width:100%;margin-top:8px;padding:14px" onclick="document.getElementById('controlloScreen').remove();openIspModal(null,${JSON.stringify(eids)})">Registra questo controllo nello storico</button>
+  </div>`;
   document.body.appendChild(div);
 }
 function startControllo(eid){
@@ -1644,6 +1732,7 @@ function startControllo(eid){
         ${eid==='nas'&&(it.id==='temperature'||it.id==='pulizie')?`<button class="link-btn" onclick="document.getElementById('controlloScreen').remove();go('registri')">Apri il registro digitale compilabile</button>`:''}</div>`;}).join('')}
     ${extra.length?`<div class="sec-label">Altri documenti</div>${extra.map(docRow).join('')}`:''}
     <button class="sm-btn green" style="width:100%;margin-top:8px;padding:14px" onclick="stampaControllo('${eid}')">Stampa o salva PDF della checklist</button>
+    <button class="sm-btn" style="width:100%;margin-top:8px;padding:14px" onclick="document.getElementById('controlloScreen').remove();openIspModal(null,['${eid}'])">Registra questo controllo nello storico</button>
   </div>`;
   document.body.appendChild(div);
 }
@@ -2423,7 +2512,7 @@ function vRegistri(){
   const punti=S.punti.filter(p=>p.locale===S.locale);
   const aree=S.aree.filter(a=>a.locale===S.locale);
   const t0=new Date();t0.setHours(0,0,0,0);
-  const logsLoc=S.logs.filter(l=>l.locale===S.locale);
+  const logsLoc=S.logs.filter(l=>l.locale===S.locale&&l.tipo!=='isp');
   const oggi=logsLoc.filter(l=>l.ts>=t0.getTime());
   const kMese=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
   const mesiSet=new Set(logsLoc.map(l=>kMese(new Date(l.ts))));mesiSet.add(kMese(new Date()));
@@ -2752,6 +2841,136 @@ function slotConfirmHTML(preSlot,d){
     <span class="sc-tx">Sar\u00E0 collegato a:<b>${esc(slotLabel(preSlot))}</b></span></div>
     <button class="link-btn" style="margin:-4px 0 14px" onclick="document.getElementById('slotPickerGroup').style.display='block';this.style.display='none'">+ Collega anche ad altre voci (facoltativo)</button>`;
 }
+/* ============================================================
+   v30: STORICO DELLE ISPEZIONI
+   L'Accordo Stato-Regioni 134/CSR del 10/09/2026 lega la frequenza
+   dei controlli allo storico delle ispezioni e delle non conformita'.
+   Qui si registra ogni controllo subito, con la copia del verbale.
+   Sta in IndexedDB come gli altri dati: solo su questo dispositivo.
+   ============================================================ */
+const ISP_ESITI={ok:['Nessun rilievo','ok'],pre:['Prescrizioni','pre'],san:['Sanzione','san']};
+const ispLocale=()=>S.logs.filter(l=>l.tipo==='isp'&&l.locale===S.locale).sort((a,b)=>String(b.data||'').localeCompare(String(a.data||''))||b.ts-a.ts);
+function ispSigle(l){
+  const e=(l.enti||[]).map(id=>{const x=ENTE(id);return x?x.sigla:id});
+  return e.length?e.join(' · '):'Controllo';
+}
+function openIspModal(id=null,preEnti=null){
+  const l=id?S.logs.find(x=>x.id===id):null;
+  modalFile=null;
+  const sel=new Set(l?(l.enti||[]):(preEnti||[]));
+  const oggi=new Date().toISOString().slice(0,10);
+  $('#layer').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">
+    <h3>${l?'Modifica ispezione':'Registra un’ispezione'}</h3>
+    <p style="font-size:13px;color:var(--ink2);font-weight:600;margin:-8px 0 14px">Tieni traccia di ogni controllo subito. Dal 2026 la frequenza delle ispezioni tiene conto dello storico, quindi avere i verbali in ordine conviene.</p>
+    <div class="f-group"><label>Data del controllo</label>
+      <input type="date" id="ispData" value="${l&&l.data?l.data:oggi}"></div>
+    <div class="f-group"><label>Chi ha controllato</label>
+      <div id="ispEnti">${ENTI.map(e=>`<button class="pick-ent${sel.has(e.id)?' on':''}" data-eid="${e.id}" onclick="this.classList.toggle('on')">
+        <span class="pe-chk">&#10003;</span>
+        <span class="pe-nm"><b>${esc(e.sigla)}</b><span>${esc(e.nome)}</span></span>
+      </button>`).join('')}</div></div>
+    <div class="f-group"><label>Com’è andata</label>
+      <select id="ispEsito">${Object.keys(ISP_ESITI).map(k=>`<option value="${k}" ${(l?l.esito:'ok')===k?'selected':''}>${ISP_ESITI[k][0]}</option>`).join('')}</select></div>
+    <div class="f-group"><label>Cosa hanno guardato e cosa hanno detto</label>
+      <textarea id="ispNote" rows="4" placeholder="Es. Hanno chiesto manuale HACCP, registro temperature e attestati alimentaristi. Prescrizione: aggiornare il registro pulizie entro 30 giorni." style="width:100%;border:1.5px solid var(--line2);border-radius:8px;padding:11px;font-size:15px;font-family:inherit;background:#fff;resize:vertical">${l?esc(l.note||''):''}</textarea></div>
+    <div class="f-group"><label>Copia del verbale (foto o PDF) — facoltativa ma consigliata</label>
+      <input type="file" id="ispFile" accept="application/pdf,image/*" style="display:none" onchange="pickFile(this)">
+      <button class="file-drop ${l&&l.fileName?'has-file':''}" id="fileDrop" style="width:100%" onclick="document.getElementById('ispFile').click()">
+        ${l&&l.fileName?esc(l.fileName)+' — tocca per sostituire':'Tocca per fotografare il verbale o scegliere un PDF'}</button>
+    </div>
+    <div class="m-actions">
+      ${l?`<button class="btn danger" onclick="delIsp(${l.id})">Elimina</button>`:''}
+      <button class="btn ghost" onclick="closeModal()">Annulla</button>
+      <button class="btn primary" onclick="saveIsp(${l?l.id:'null'})">Salva</button>
+    </div>
+   </div></div>`;
+}
+async function saveIsp(id){
+  const enti=[...document.querySelectorAll('#ispEnti .pick-ent.on')].map(b=>b.dataset.eid);
+  if(!enti.length)return toast('Seleziona almeno un ente');
+  const old=id?S.logs.find(x=>x.id===id):null;
+  const rec={
+    ...(old||{}),
+    tipo:'isp',locale:S.locale,enti,
+    data:$('#ispData').value||new Date().toISOString().slice(0,10),
+    esito:$('#ispEsito').value,
+    note:$('#ispNote').value.trim(),
+    fileName:modalFile?modalFile.name:(old?old.fileName||'':''),
+    blob:modalFile||(old?old.blob||null:null),
+    ts:old?old.ts:Date.now(),updated:Date.now()
+  };
+  if(id)rec.id=id;
+  await dbPut('logs',rec);
+  S.logs=await dbAll('logs');
+  closeModal();render();toast('Ispezione registrata ✓');
+}
+async function delIsp(id){
+  if(!confirm('Eliminare questa ispezione dallo storico? Anche la copia del verbale allegata verrà cancellata.'))return;
+  await dbDel('logs',id);S.logs=await dbAll('logs');
+  closeModal();render();toast('Ispezione eliminata');
+}
+function apriVerbale(id){
+  const l=S.logs.find(x=>x.id===id);
+  if(!l||!l.blob)return toast('Nessun verbale allegato');
+  const url=URL.createObjectURL(l.blob);
+  window.open(url,'_blank');
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function vIspezioni(){
+  const lista=ispLocale();
+  const n=lista.length;
+  const ultimo=lista[0];
+  return topbar()+`<div class="page-head">
+    <button class="back-btn" onclick="go('home')">&#8592; Home</button>
+    <h2>Storico delle ispezioni</h2>
+    <div class="ph-meta">${n?n+(n===1?' controllo registrato':' controlli registrati')+(ultimo&&ultimo.data?' · ultimo il '+fmtDate(ultimo.data):''):'Nessun controllo registrato finora'}</div>
+  </div>
+  <div class="wrap">
+    <button class="btn primary" style="width:100%;margin-bottom:14px" onclick="openIspModal()">+ Registra un’ispezione</button>
+    ${n?lista.map(l=>{
+      const es=ISP_ESITI[l.esito]||ISP_ESITI.ok;
+      return `<div class="isp-row">
+        <div class="ir-top">
+          <span class="ir-data">${fmtDate(l.data)}</span>
+          <span class="isp-esito ${es[1]}">${es[0]}</span>
+          ${l.fileName?'<span class="ir-data">· verbale allegato</span>':'<span class="ir-data" style="color:var(--rosso)">· verbale non allegato</span>'}
+        </div>
+        <div class="ir-enti">${esc(ispSigle(l))}</div>
+        ${l.note?`<div class="ir-note">${esc(l.note)}</div>`:''}
+        <div class="ir-az">
+          ${l.fileName?`<button class="sm-btn" onclick="apriVerbale(${l.id})">Apri il verbale</button>`:''}
+          <button class="sm-btn" onclick="openIspModal(${l.id})">Modifica</button>
+        </div>
+      </div>`;}).join(''):
+      `<div class="empty">Qui finiscono i controlli che hai subito, con la copia del verbale. Registrane uno appena succede: con le nuove linee guida sui controlli ufficiali lo storico delle ispezioni entra nella programmazione di quelle future.</div>`}
+    ${n?`<button class="sm-btn" style="width:100%;margin-top:6px;padding:13px" onclick="stampaIspezioni()">Stampa o salva PDF dello storico</button>`:''}
+    <div class="ente-nota" style="margin-top:18px">A ogni controllo hai diritto a chiedere copia del verbale: le linee guida approvate con l’Accordo Stato-Regioni del 10/09/2026 (rep. 134/CSR, GU del 15/10/2026) prevedono che il controllo sia documentato per iscritto e che l’impresa possa ottenerne copia su richiesta. Le ispezioni sono di norma senza preavviso e la frequenza tiene conto dei controlli già fatti e delle non conformità trovate.</div>
+  </div>`+navBar();
+}
+function stampaIspezioni(){
+  const lista=ispLocale();
+  const so=S.societa[S.locale]||{};
+  const righe=lista.map(l=>{
+    const es=ISP_ESITI[l.esito]||ISP_ESITI.ok;
+    return `<tr><td>${fmtDate(l.data)}</td><td>${esc(ispSigle(l))}</td><td>${es[0]}</td><td>${esc(l.note||'')}</td><td>${l.fileName?'sì':'no'}</td></tr>`;
+  }).join('');
+  const w=window.open('','_blank');
+  if(!w)return toast('Consenti le finestre pop-up per stampare');
+  w.document.write(`<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Storico ispezioni</title>
+  <style>body{font-family:Arial,Helvetica,sans-serif;color:#16201b;padding:26px}
+  h1{font-size:19px;margin:0 0 4px}h2{font-size:13px;font-weight:normal;color:#555;margin:0 0 18px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{background:#1d4634;color:#fff;text-align:left;padding:7px 8px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+  td{border-bottom:1px solid #ddd;padding:7px 8px;vertical-align:top}
+  td:nth-child(4){width:42%}
+  .nota{margin-top:16px;font-size:10.5px;color:#666;line-height:1.5}</style></head><body>
+  <h1>Storico delle ispezioni — ${esc(S.locali[S.locale]||'')}</h1>
+  <h2>${so.ragione?esc(so.ragione)+(so.piva?' · P.IVA '+esc(so.piva):'')+' · ':''}stampato il ${new Date().toLocaleDateString('it-IT')} · ${lista.length} controlli</h2>
+  <table><thead><tr><th>Data</th><th>Ente</th><th>Esito</th><th>Note</th><th>Verbale</th></tr></thead><tbody>${righe||'<tr><td colspan="5">Nessun controllo registrato.</td></tr>'}</tbody></table>
+  <p class="nota">Registro interno tenuto con EssereInRegola. Non sostituisce i verbali originali rilasciati dagli organi di controllo, che vanno conservati. Riferimento: linee guida sui controlli ufficiali approvate con Accordo Stato-Regioni del 10/09/2026 (rep. 134/CSR), Reg. UE 2017/625.</p>
+  </body></html>`);
+  w.document.close();setTimeout(()=>w.print(),350);
+}
 function openDocModal(docId=null,preSlot=null){
   const d=docId?S.docs.find(x=>x.id===docId):null;
   modalFile=null;
@@ -2941,7 +3160,13 @@ async function exportBackup(){
     const{blob,...rest}=d;
     docs.push({...rest,fileData:blob?await blobToB64(blob):null});
   }
-  const data=JSON.stringify({v:3,exported:new Date().toISOString(),locali:S.locali,societa:S.societa,loghi:S.loghi,scadenze:S.scadenze,discOk:S.discOk,pin:S.pin,operatori:S.operatori,lockMin:S.lockMin,prodotti:S.prodotti,etStorico:S.etStorico,punti:S.punti,aree:S.aree,docs,logs:S.logs});
+  const logsOut=[];
+  for(const l of S.logs){
+    const{blob,...rest}=l;
+    if(l.tipo==='isp')logsOut.push({...rest,fileData:blob?await blobToB64(blob):null});
+    else logsOut.push(rest);
+  }
+  const data=JSON.stringify({v:3,exported:new Date().toISOString(),locali:S.locali,societa:S.societa,loghi:S.loghi,scadenze:S.scadenze,discOk:S.discOk,pin:S.pin,operatori:S.operatori,lockMin:S.lockMin,prodotti:S.prodotti,etStorico:S.etStorico,punti:S.punti,aree:S.aree,docs,logs:logsOut});
   const nomeFile='inregola-backup-'+new Date().toISOString().slice(0,10)+'.json';
   const blob=new Blob([data],{type:'application/json'});
 
@@ -2988,7 +3213,11 @@ async function importBackup(file){
       await dbPut('docs',{...rest,blob:fileData?await b64ToBlob(fileData):null});
     }
     await dbClear('logs');
-    for(const l of(data.logs||[])){const{id,...r}=l;await dbPut('logs',r);}
+    for(const l of(data.logs||[])){
+      const{id,fileData,...r}=l;
+      if(r.tipo==='isp')await dbPut('logs',{...r,blob:fileData?await b64ToBlob(fileData):null});
+      else await dbPut('logs',r);
+    }
     S.locali=data.locali||S.locali;S.pin=data.pin||'';S.lockMin=(data.lockMin!==undefined?data.lockMin:5);S.prodotti=data.prodotti||[];S.etStorico=data.etStorico||[];
     S.operatori=data.operatori||[];
     if(data.opPin&&!S.operatori.length)S.operatori=[{id:uid(),nome:'Operatore',cognome:'',sigla:'OP',pin:data.opPin,locale:0}];

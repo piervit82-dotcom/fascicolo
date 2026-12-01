@@ -1,15 +1,16 @@
 /* =========================================================
    InRegola — Service Worker
    Mette in cache l'app per farla partire anche offline.
-   I dati (documenti, registri, etichette) stanno in IndexedDB
-   sul dispositivo: restano disponibili a prescindere dalla rete.
+   I dati (documenti, registri, etichette, storico ispezioni)
+   stanno in IndexedDB sul dispositivo: restano disponibili
+   a prescindere dalla rete.
 
    AGGIORNAMENTI: quando modifichi l'app, alza il numero di
-   versione qui sotto (es. da 'inregola-v17' a 'inregola-v18').
+   versione qui sotto (es. da 'inregola-v30' a 'inregola-v31').
    I dispositivi scaricheranno la nuova versione e cancelleranno
    la cache vecchia al riavvio successivo.
    ========================================================= */
-const CACHE = 'inregola-v29';
+const CACHE = 'inregola-v30';
 const ASSETS = [
   './',
   './index.html',
@@ -39,6 +40,22 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+
+  // norme.json porta i bollettini: sempre prima dalla rete, cosi' gli
+  // aggiornamenti normativi arrivano senza aspettare un riavvio dell'app
+  if (req.url.indexOf('norme.json') !== -1) {
+    e.respondWith(
+      fetch(req).then(res => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(req, copy));
+        }
+        return res;
+      }).catch(() => caches.match(req))
+    );
+    return;
+  }
+
   e.respondWith(
     caches.match(req).then(cached => {
       const fromNet = fetch(req).then(res => {

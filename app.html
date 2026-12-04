@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EssereInRegola v31 - 04/12/2026 - nuova sezione «Cosa rischi se…»: 23 situazioni verificate -->
+<!-- EssereInRegola v32 - 04/12/2026 - l’app si aggiorna da sola alla versione nuova -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -679,7 +679,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v31';
+const APP_VER='v32';
 const ENTI=[
  {id:'nas',sigla:'NAS · ULSS',nome:'Igienico-sanitario',
   nota:'Controlli ufficiali: Reg. UE 2017/625. Sanzioni HACCP: D.Lgs 193/2007 (1.000\u20136.000 \u20AC); rintracciabilit\u00E0: D.Lgs 190/2006; etichettatura/allergeni: D.Lgs 231/2017. NOVIT\u00C0: Accordo Stato-Regioni 10/09/2026 rep. 134/CSR (GU del 15/10/2026), nuove linee guida sui controlli ufficiali che sostituiscono quelle del 2013. Non aggiunge obblighi per te, ma la frequenza delle ispezioni ora tiene conto dello storico dei controlli e delle non conformit\u00E0 passate, le ispezioni sono di norma senza preavviso e il controllo va documentato per iscritto: chiedi sempre copia del verbale e tienila nello storico.',
@@ -3397,13 +3397,37 @@ function bindNav(){}
   startLockWatch();
   render();
   try{ caricaBollettino(); }catch(e){}
+  // dopo un aggiornamento lo dico con un messaggio breve
+  try{
+    const v=localStorage.getItem('eir_ver');
+    if(v&&v!==APP_VER)setTimeout(()=>toast('EssereInRegola si \u00E8 aggiornata alla '+APP_VER),900);
+    localStorage.setItem('eir_ver',APP_VER);
+  }catch(e){}
 })();
 </script>
 <script>
-/* registrazione del service worker (cache offline) */
+/* registrazione del service worker (cache offline) e aggiornamento automatico */
 if('serviceWorker' in navigator){
+  const avevaSW=!!navigator.serviceWorker.controller;
+  let ricaricata=false;
   window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+    navigator.serviceWorker.register('service-worker.js',{updateViaCache:'none'}).then(reg=>{
+      // ogni volta che si torna sull'app controllo se c'e' una versione nuova
+      document.addEventListener('visibilitychange',()=>{
+        if(document.visibilityState==='visible')reg.update().catch(()=>{});
+      });
+    }).catch(()=>{});
+  });
+  // arrivata una versione nuova: ricarico da solo, ma solo quando non si sta facendo niente
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!avevaSW||ricaricata)return;
+    const prova=()=>{
+      const a=document.activeElement;
+      const occupato=document.querySelector('.modal-bg,#controlloScreen')||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
+      if(occupato){setTimeout(prova,5000);return;}
+      ricaricata=true;location.reload();
+    };
+    prova();
   });
 }
 </script>

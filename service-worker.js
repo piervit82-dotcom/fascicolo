@@ -10,7 +10,7 @@
    I dispositivi scaricheranno la nuova versione e cancelleranno
    la cache vecchia al riavvio successivo.
    ========================================================= */
-const CACHE = 'inregola-v31';
+const CACHE = 'inregola-v32';
 const ASSETS = [
   './',
   './index.html',
@@ -52,6 +52,28 @@ self.addEventListener('fetch', e => {
         }
         return res;
       }).catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // le pagine dell'app: prima la rete (cosi' la versione nuova arriva subito),
+  // se la rete non risponde entro 4 secondi o manca, uso la copia salvata
+  const url = new URL(req.url);
+  const pagina = req.mode === 'navigate' || /\.html$/.test(url.pathname) || url.pathname.endsWith('/');
+  if (pagina && url.origin === self.location.origin) {
+    e.respondWith(
+      caches.match(req).then(cached => {
+        const dallaRete = fetch(req, {cache: 'no-store'}).then(res => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE).then(c => c.put(req, copy));
+          }
+          return res;
+        });
+        if (!cached) return dallaRete.catch(() => caches.match('./app.html'));
+        const attesa = new Promise(r => setTimeout(() => r(cached), 4000));
+        return Promise.race([dallaRete.catch(() => cached), attesa]);
+      })
     );
     return;
   }

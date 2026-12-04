@@ -6,11 +6,11 @@
    a prescindere dalla rete.
 
    AGGIORNAMENTI: quando modifichi l'app, alza il numero di
-   versione qui sotto (es. da 'inregola-v30' a 'inregola-v31').
+   versione qui sotto (es. da 'inregola-v31' a 'inregola-v31').
    I dispositivi scaricheranno la nuova versione e cancelleranno
    la cache vecchia al riavvio successivo.
    ========================================================= */
-const CACHE = 'inregola-v30';
+const CACHE = 'inregola-v31';
 const ASSETS = [
   './',
   './index.html',

@@ -10,7 +10,7 @@
    I dispositivi scaricheranno la nuova versione e cancelleranno
    la cache vecchia al riavvio successivo.
    ========================================================= */
-const CACHE = 'inregola-v32';
+const CACHE = 'inregola-v33';
 const ASSETS = [
   './',
   './index.html',
@@ -40,6 +40,12 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+
+  // salvataggio online (Firebase): queste richieste non vanno mai in cache,
+  // altrimenti l'app leggerebbe dati vecchi. Gli script di Firebase invece
+  // (www.gstatic.com) restano in cache, cosi' l'app parte anche senza linea.
+  const host = new URL(req.url).hostname;
+  if (/(^|\.)googleapis\.com$|firebaseapp\.com$|(^|\.)google\.com$/.test(host)) return;
 
   // norme.json porta i bollettini: sempre prima dalla rete, cosi' gli
   // aggiornamenti normativi arrivano senza aspettare un riavvio dell'app

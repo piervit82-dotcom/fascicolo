@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EssereInRegola v32 - 04/12/2026 - l’app si aggiorna da sola alla versione nuova -->
+<!-- EssereInRegola v33 - 07/12/2026 - salvataggio online con l’account Google -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -173,6 +173,22 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .lock input::placeholder{color:rgba(255,255,255,.5)}
 .lock input:focus{outline:2px solid #fff}
 .lock .lk-err{color:#ffd9d1;font-size:13.5px;font-weight:700;margin-top:12px;min-height:18px}
+.lock.acc{justify-content:center;gap:0}
+.acc-segno{width:64px;height:64px;color:#fff;margin-bottom:10px}.acc-segno svg{width:100%;height:100%}
+.lock h1.acc-tit{font-size:30px;margin-bottom:18px}
+.acc-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:18px 18px 4px;max-width:420px;text-align:left;color:#f2f1e6}
+.acc-box b{display:block;font-size:17px;margin-bottom:8px;color:#fff}
+.lock .acc-box p{font-size:15px;font-weight:500;line-height:1.55;text-transform:none;letter-spacing:0;opacity:1;margin:0 0 14px}
+.acc-google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:420px;margin-top:22px;padding:15px 20px;border:none;border-radius:8px;background:#fff;color:#1f1f1f;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.acc-google:disabled{opacity:.7;cursor:default}
+.acc-dopo{margin-top:14px;background:none;border:none;color:#fff;font:inherit;font-size:15px;font-weight:600;text-decoration:underline;cursor:pointer;padding:8px}
+.lock p.acc-nota{max-width:420px;margin:22px 0 0;font-size:15px;font-weight:600;text-transform:none;letter-spacing:0;opacity:1;background:rgba(0,0,0,.18);border-radius:8px;padding:14px}
+.lock p.acc-priv{max-width:420px;margin:18px 0 0;font-size:12.5px;font-weight:500;text-transform:none;letter-spacing:0;opacity:.75}
+.sync-stato{border-radius:8px;padding:11px 13px;font-size:14px;font-weight:700;margin:4px 0 12px;background:var(--bg)}
+.sync-stato.ok{color:#1d4634;background:#e3efe6}
+.sync-stato.invio,.sync-stato.attesa{color:#6b5a1e;background:#f6efd9}
+.sync-stato.spento{color:var(--ink2)}
+@media (min-width:900px){.acc-box,.acc-google,.lock p.acc-nota,.lock p.acc-priv{max-width:480px}.lock .acc-box p{font-size:16.5px}}
 .lock .sm-btn{background:rgba(255,255,255,.18);border:none;color:#fff}
 
 /* ---------- settings & misc ---------- */
@@ -679,7 +695,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v32';
+const APP_VER='v33';
 const ENTI=[
  {id:'nas',sigla:'NAS · ULSS',nome:'Igienico-sanitario',
   nota:'Controlli ufficiali: Reg. UE 2017/625. Sanzioni HACCP: D.Lgs 193/2007 (1.000\u20136.000 \u20AC); rintracciabilit\u00E0: D.Lgs 190/2006; etichettatura/allergeni: D.Lgs 231/2017. NOVIT\u00C0: Accordo Stato-Regioni 10/09/2026 rep. 134/CSR (GU del 15/10/2026), nuove linee guida sui controlli ufficiali che sostituiscono quelle del 2013. Non aggiunge obblighi per te, ma la frequenza delle ispezioni ora tiene conto dello storico dei controlli e delle non conformit\u00E0 passate, le ispezioni sono di norma senza preavviso e il controllo va documentato per iscritto: chiedi sempre copia del verbale e tienila nello storico.',
@@ -1173,10 +1189,289 @@ function openDB(){return new Promise((res,rej)=>{
 });}
 const tx=(s,m)=>db.transaction(s,m).objectStore(s);
 const dbAll=s=>new Promise(r=>{const q=tx(s,'readonly').getAll();q.onsuccess=()=>r(q.result)});
-const dbPut=(s,v)=>new Promise(r=>{const q=tx(s,'readwrite').put(v);q.onsuccess=()=>r(q.result)});
-const dbDel=(s,k)=>new Promise(r=>{const q=tx(s,'readwrite').delete(k);q.onsuccess=()=>r()});
+const dbPutRaw=(s,v)=>new Promise(r=>{const q=tx(s,'readwrite').put(v);q.onsuccess=()=>r(q.result)});
+const dbDelRaw=(s,k)=>new Promise(r=>{const q=tx(s,'readwrite').delete(k);q.onsuccess=()=>r()});
 const dbGet=(s,k)=>new Promise(r=>{const q=tx(s,'readonly').get(k);q.onsuccess=()=>r(q.result)});
-const dbClear=s=>new Promise(r=>{const q=tx(s,'readwrite').clear();q.onsuccess=()=>r()});
+const dbClearRaw=s=>new Promise(r=>{const q=tx(s,'readwrite').clear();q.onsuccess=()=>r()});
+const dbKeys=s=>new Promise(r=>{const q=tx(s,'readonly').getAllKeys();q.onsuccess=()=>r(q.result)});
+// le scritture normali passano da qui: salvo nel telefono e metto in coda per l'online
+const dbPut=async(s,v)=>{if((s==='docs'||s==='logs')&&(v.id===undefined||v.id===null))v.id=nuovoId();const k=await dbPutRaw(s,v);obSegna(s,k,'put');return k};
+const dbDel=async(s,k)=>{await dbDelRaw(s,k);obSegna(s,k,'del')};
+const dbClear=async s=>{const ks=await dbKeys(s);await dbClearRaw(s);ks.forEach(k=>obSegna(s,k,'del'))};
+/* =========================================================
+   v33 — SALVATAGGIO ONLINE CON L'ACCOUNT GOOGLE
+   La copia di lavoro resta in IndexedDB: e' veloce, funziona senza
+   linea e la Modalita' controllo si apre sempre. Ogni modifica entra
+   in una coda (localStorage 'eir_ob') e parte online appena c'e' la
+   connessione; dall'online arrivano le modifiche fatte con lo stesso
+   account da un altro telefono o dal computer.
+   Online:  Firestore  utenti/{uid}/{docs|logs|settings}/{chiave}
+            Storage    utenti/{uid}/{docs|logs}/{chiave}  (PDF e foto)
+   La chiave AI non va online: resta solo su questo dispositivo.
+   ========================================================= */
+const FB_CFG={apiKey:"AIzaSyBnSqOr27Hs8BjhhlkzKyegfBX2cdyfAqw",authDomain:"essereinregola.firebaseapp.com",projectId:"essereinregola",storageBucket:"essereinregola.firebasestorage.app",messagingSenderId:"754454381840",appId:"1:754454381840:web:0d666d0e8d5a0b938c1195"};
+const FB_VER='10.14.1';
+const FB_RADICE='utenti'; // nell'anteprima diventa 'prove', cosi' le prove non toccano i dati veri
+const SYNC_ST=['docs','logs','settings'];
+const NO_SYNC=new Set(['settings|app_prima']);
+const SY={fb:null,uid:null,email:'',caricato:false,errCarica:false,invio:false,errore:false,timer:null,ascolti:[],coda:Promise.resolve(),ric:null,dopo:false,entrando:false,blobMancanti:false};
+const lsJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const DEV=(()=>{let d=localStorage.getItem('eir_dev');if(!d){d=Math.random().toString(36).slice(2,10);try{localStorage.setItem('eir_dev',d)}catch(e){}}return d})();
+let _ultId=0;
+function nuovoId(){let n=Date.now()*1000+Math.floor(Math.random()*1000);if(n<=_ultId)n=_ultId+1;_ultId=n;return n}
+
+/* ---- coda delle modifiche da mandare online ---- */
+function obSegna(s,k,op){
+  if(!SYNC_ST.includes(s)||NO_SYNC.has(s+'|'+k))return;
+  const o=lsJ('eir_ob',{}),ks=JSON.stringify([s,k]);
+  o[ks]={op,n:(o[ks]?o[ks].n:0)+1};lsS('eir_ob',o);syncPresto();
+}
+const obInAttesa=(s,k)=>!!lsJ('eir_ob',{})[JSON.stringify([s,k])];
+const obConta=()=>Object.keys(lsJ('eir_ob',{})).length;
+function syncPresto(ms){clearTimeout(SY.timer);SY.timer=setTimeout(syncInvia,ms===undefined?1200:ms)}
+
+function versoCloud(s,rec){
+  const{blob,...r}=rec;
+  if(s==='settings'&&r.k==='app')delete r.apiKey;
+  return{j:JSON.stringify(r),b:blob?1:0,bt:blob?(blob.type||''):'',bn:blob&&blob.name?blob.name:'',ts:Date.now(),dev:DEV};
+}
+async function cancellaOnline(s,k){await SY.fb.del(s,String(k));if(s!=='settings')await SY.fb.delBlob(s+'/'+k)}
+
+async function syncInvia(){
+  if(!SY.uid||!SY.fb||SY.invio)return statoSync();
+  if(!navigator.onLine)return statoSync();
+  SY.invio=true;statoSync();
+  try{
+    const o=lsJ('eir_ob',{});
+    for(const ks of Object.keys(o)){
+      const[s,k]=JSON.parse(ks),v=o[ks];
+      if(v.op==='put'){
+        const rec=await dbGet(s,k);
+        if(rec){
+          const d=versoCloud(s,rec);
+          if(rec.blob)await SY.fb.putBlob(s+'/'+k,rec.blob);
+          else if(s==='docs')await SY.fb.delBlob(s+'/'+k);
+          if(d.j.length>900000){await SY.fb.putBlob('json/'+s+'/'+k+'.json',new Blob([d.j],{type:'application/json'}));d.j='';d.big=1;}
+          await SY.fb.set(s,String(k),d);
+          const vi=lsJ('eir_vista',{});vi[ks]=d.ts;lsS('eir_vista',vi);
+        }else await cancellaOnline(s,k);
+      }else await cancellaOnline(s,k);
+      const o2=lsJ('eir_ob',{});
+      if(o2[ks]&&o2[ks].n===v.n){delete o2[ks];lsS('eir_ob',o2)}
+    }
+    SY.errore=false;
+  }catch(e){console.warn('Salvataggio online:',e);SY.errore=true;setTimeout(()=>syncPresto(0),30000)}
+  finally{SY.invio=false;statoSync();if(obConta()&&!SY.errore)syncPresto(400)}
+}
+
+/* ---- modifiche che arrivano dall'online ---- */
+async function applicaRemoto(s,id,data,rimosso){
+  const k=s==='settings'?id:Number(id),ks=JSON.stringify([s,k]);
+  if(NO_SYNC.has(s+'|'+k)||obInAttesa(s,k))return false;
+  const vi=lsJ('eir_vista',{});
+  if(rimosso){
+    if(!(await dbGet(s,k)))return false;
+    await dbDelRaw(s,k);delete vi[ks];lsS('eir_vista',vi);return true;
+  }
+  if(vi[ks]&&data.ts<=vi[ks])return false;
+  let j=data.j;
+  if(data.big){const b=await SY.fb.getBlob('json/'+s+'/'+k+'.json');j=await b.text()}
+  const rec=JSON.parse(j);
+  if(s==='settings'&&k==='app'){const loc=await dbGet('settings','app');if(loc&&loc.apiKey)rec.apiKey=loc.apiKey}
+  let completo=true;
+  if(data.b){
+    try{
+      let b=await SY.fb.getBlob(s+'/'+k);
+      const tipo=data.bt||b.type||'';
+      try{b=data.bn?new File([b],data.bn,{type:tipo}):new Blob([b],{type:tipo})}catch(e){}
+      rec.blob=b;
+    }catch(e){
+      const loc=await dbGet(s,k);rec.blob=loc&&loc.blob?loc.blob:null;
+      completo=false;SY.blobMancanti=true;
+    }
+  }
+  await dbPutRaw(s,rec);
+  if(completo){vi[ks]=data.ts;lsS('eir_vista',vi)}
+  return true;
+}
+function ascolta(){
+  SY.ascolti.forEach(u=>{try{u()}catch(e){}});
+  SY.ascolti=SYNC_ST.map(s=>SY.fb.listen(s,cambi=>{
+    SY.coda=SY.coda.then(async()=>{
+      let n=0;
+      for(const c of cambi){try{if(await applicaRemoto(s,c.id,c.data,c.removed))n++}catch(e){console.warn('Arrivo dall’online:',e)}}
+      if(n)ricaricaDaOnline();
+    });
+  }));
+}
+function occupato(){
+  const a=document.activeElement;
+  return !!(document.querySelector('.modal-bg,#controlloScreen')||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)));
+}
+function ricaricaDaOnline(){
+  clearTimeout(SY.ric);
+  SY.ric=setTimeout(async()=>{
+    if(occupato()){ricaricaDaOnline();return}
+    await loadState();render();
+  },400);
+}
+
+/* ---- accesso ---- */
+async function dopoAccesso(user){
+  SY.uid=user.uid;SY.email=user.email||'';SY.entrando=false;
+  try{localStorage.setItem('eir_email',SY.email)}catch(e){}
+  const prima=localStorage.getItem('eir_uid');
+  if(prima&&prima!==user.uid){
+    // in questo telefono c'erano i dati di un altro account: li tolgo, arrivano quelli giusti
+    for(const s of SYNC_ST)await dbClearRaw(s);
+    lsS('eir_ob',{});lsS('eir_vista',{});
+  }
+  if(prima!==user.uid){
+    // primo accesso su questo dispositivo: porto online quello che c'e' gia'.
+    // La coda la rifaccio da capo qui sotto: quello che l'app aveva salvato da sola
+    // prima dell'accesso non deve mai coprire i dati gia' online.
+    lsS('eir_ob',{});lsS('eir_vista',{});
+    const online={};for(const s of SYNC_ST)online[s]=await SY.fb.tutti(s);
+    const vuoto=SYNC_ST.every(s=>!Object.keys(online[s]).length);
+    let portati=0;
+    for(const s of SYNC_ST){
+      for(const k of await dbKeys(s)){
+        if(NO_SYNC.has(s+'|'+k))continue;
+        const rec=await dbGet(s,k),su=online[s][String(k)];
+        if(s==='settings'){
+          if(!su)obSegna(s,k,'put');
+          else if(k==='app')await dbPutRaw('settings',{...rec,k:'app_prima'});
+          continue;
+        }
+        if(su){
+          const{ts,dev,...a}=versoCloud(s,rec),{ts:t2,dev:d2,...b}=su;
+          if(JSON.stringify(a)===JSON.stringify(b)){const vi=lsJ('eir_vista',{});vi[JSON.stringify([s,k])]=t2;lsS('eir_vista',vi);continue}
+          await dbDelRaw(s,k);rec.id=nuovoId();await dbPutRaw(s,rec);obSegna(s,rec.id,'put');
+        }else obSegna(s,k,'put');
+        if(s==='docs')portati++;
+      }
+    }
+    try{localStorage.setItem('eir_uid',user.uid)}catch(e){}
+    if(vuoto&&(portati||(await dbKeys('logs')).length))setTimeout(()=>toast('Sto portando online i tuoi dati: ci vuole qualche minuto'),600);
+    else setTimeout(()=>toast('Ciao! Sei entrato con '+SY.email),600);
+  }
+  ascolta();syncPresto(300);
+  await loadState();render();
+}
+function caricaScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function caricaFirebase(){
+  if(window.FBX_PROVA)return window.FBX_PROVA(); // solo per le prove in locale
+  const b='https://www.gstatic.com/firebasejs/'+FB_VER+'/';
+  await caricaScript(b+'firebase-app-compat.js');
+  await Promise.all(['auth','firestore','storage'].map(m=>caricaScript(b+'firebase-'+m+'-compat.js')));
+  firebase.initializeApp(FB_CFG);
+  const auth=firebase.auth(),fs=firebase.firestore(),st=firebase.storage();
+  auth.getRedirectResult().catch(()=>{});
+  const col=s=>fs.collection(FB_RADICE).doc(SY.uid).collection(s);
+  const ref=p=>st.ref(FB_RADICE+'/'+SY.uid+'/'+p);
+  return{
+    onUser:cb=>auth.onAuthStateChanged(cb),
+    entra:()=>{
+      const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+      return auth.signInWithPopup(p).catch(e=>{
+        if(/popup-blocked|operation-not-supported|web-storage-unsupported/.test(e.code||''))return auth.signInWithRedirect(p);
+        throw e;
+      });
+    },
+    esci:()=>auth.signOut(),
+    set:(s,id,d)=>col(s).doc(id).set(d),
+    del:(s,id)=>col(s).doc(id).delete(),
+    tutti:async s=>{const q=await col(s).get();const m={};q.forEach(d=>{m[d.id]=d.data()});return m},
+    listen:(s,cb)=>col(s).onSnapshot(q=>{
+      const ch=q.docChanges().filter(c=>!c.doc.metadata.hasPendingWrites).map(c=>({id:c.doc.id,data:c.doc.data(),removed:c.type==='removed'}));
+      if(ch.length)cb(ch);
+    },e=>console.warn('Ascolto online:',e)),
+    putBlob:(p,b)=>ref(p).put(b,{contentType:b.type||'application/octet-stream'}),
+    getBlob:async p=>{const u=await ref(p).getDownloadURL();const r=await fetch(u);if(!r.ok)throw new Error('download '+r.status);return r.blob()},
+    delBlob:p=>ref(p).delete().catch(e=>{if(e.code!=='storage/object-not-found')throw e})
+  };
+}
+function avviaOnline(){
+  caricaFirebase().then(fb=>{
+    SY.fb=fb;SY.caricato=true;SY.errCarica=false;
+    fb.onUser(u=>{
+      if(u)dopoAccesso(u);
+      else{SY.uid=null;SY.ascolti.forEach(x=>{try{x()}catch(e){}});SY.ascolti=[];render()}
+    });
+  }).catch(()=>{SY.errCarica=true;if(!SY.uid)render();setTimeout(avviaOnline,45000)});
+}
+window.addEventListener('online',()=>{if(SY.errCarica)avviaOnline();syncPresto(300)});
+window.addEventListener('offline',()=>statoSync());
+
+function entraGoogle(){
+  if(!SY.fb){toast('Un momento, mi sto collegando');return}
+  SY.entrando=true;render();
+  SY.fb.entra().catch(e=>{
+    SY.entrando=false;render();
+    if(/popup-closed|cancelled-popup/.test(e.code||''))return;
+    toast(navigator.onLine?'L’accesso non è andato a buon fine: riprova':'Serve la connessione per entrare');
+  });
+}
+async function esciAccount(){
+  if(obConta()){syncPresto(0);return toast('Sto finendo di salvare online: riprova fra qualche secondo')}
+  if(!confirm('Vuoi uscire dall’account su questo dispositivo? I dati restano salvati online e li ritrovi appena rientri.'))return;
+  if(!chiediPinTitolare())return;
+  SY.ascolti.forEach(u=>{try{u()}catch(e){}});SY.ascolti=[];
+  try{await SY.fb.esci()}catch(e){}
+  for(const s of SYNC_ST)await dbClearRaw(s);
+  ['eir_uid','eir_ob','eir_vista','eir_email'].forEach(k=>localStorage.removeItem(k));
+  location.reload();
+}
+
+/* ---- come sta andando il salvataggio ---- */
+function testoSync(){
+  if(!SY.uid)return['spento','Non sei entrato con l’account: i dati stanno solo su questo dispositivo.'];
+  const n=obConta();
+  if(n&&!navigator.onLine)return['attesa','Sei senza linea: salvo online appena torna la connessione.'];
+  if(n||SY.invio)return['invio','Sto salvando online le ultime modifiche.'];
+  return['ok','Tutto salvato online.'];
+}
+function statoSync(){
+  const el=document.getElementById('syncStato');if(!el)return;
+  const[c,t]=testoSync();el.className='sync-stato '+c;el.textContent=t;
+}
+function vAccount(){
+  if(!SY.uid)return `<div class="set-card"><h4>Salva tutto online</h4>
+    <p>Entra con il tuo account Google: documenti, scadenze e registri si salvano online da soli. Se cambi telefono, o se togli l’icona, ritrovi tutto appena rientri.</p>
+    <div class="row"><button class="sm-btn green" onclick="entraGoogle()">Entra con Google</button></div></div>`;
+  const[c,t]=testoSync();
+  return `<div class="set-card"><h4>Il tuo account</h4>
+    <p>Sei entrato come <b>${esc(SY.email)}</b>. Ogni modifica si salva online da sola, e la ritrovi su ogni telefono o computer dove entri con lo stesso account. Una copia resta anche qui, così i documenti si aprono pure senza linea.</p>
+    <div id="syncStato" class="sync-stato ${c}">${t}</div>
+    <div class="row"><button class="sm-btn" onclick="esciAccount()">Esci dall’account</button></div></div>`;
+}
+
+/* ---- schermata di accesso ---- */
+function vuoleAccesso(){
+  if(SY.uid||SY.dopo)return false;
+  if(!localStorage.getItem('eir_uid'))return true;
+  return SY.caricato; // c'era un account ma la sessione non c'e' piu': si rientra
+}
+function renderAccesso(){
+  $('#app').innerHTML='';
+  const ciSonoDati=!!(S.docs.length||S.logs.length||S.benvenutoFatto);
+  const senzaLinea=SY.errCarica||!navigator.onLine;
+  const G='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.6 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.1-13.4-9.7l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
+  $('#layer').innerHTML=`<div class="lock acc" style="overflow-y:auto">
+    <div class="acc-segno">${SEGNO}</div>
+    <h1 class="acc-tit">EssereInRegola</h1>
+    <div class="acc-box">
+      <b>I tuoi documenti, sempre al sicuro</b>
+      <p>Entra con il tuo account Google. Documenti, scadenze e registri si salvano online da soli: se cambi telefono, o se togli l’icona, ritrovi tutto appena rientri.</p>
+      ${ciSonoDati&&!localStorage.getItem('eir_uid')?'<p>Quello che hai già in questo telefono lo porto online io, al primo accesso. Tu non devi fare niente.</p>':''}
+    </div>
+    ${senzaLinea?`<p class="acc-nota">Per entrare serve la connessione. Appena torna la linea puoi accedere da qui.</p>`
+      :`<button class="acc-google" onclick="entraGoogle()" ${SY.entrando||!SY.fb?'disabled':''}>${G}<span>${SY.entrando?'Sto entrando…':SY.fb?'Entra con Google':'Un momento…'}</span></button>`}
+    ${ciSonoDati?`<button class="acc-dopo" onclick="SY.dopo=true;render()">Intanto apri i miei documenti</button>`:''}
+    <p class="acc-priv">Usiamo l’account solo per salvare i tuoi dati. Ognuno vede soltanto i propri.</p>
+  </div>`;
+}
 
 /* ---------- stato ---------- */
 let S={locali:['Il mio locale'],locale:0,pin:'',screen:'home',ente:null,query:'',docs:[],logs:[],punti:[],aree:[],operatori:[],opCorrente:null,
@@ -1257,6 +1552,8 @@ async function openDoc(id){
    RENDER
    ========================================================= */
 function render(){
+  if(vuoleAccesso())return renderAccesso();
+  {const ly=$('#layer');if(ly&&ly.querySelector('.acc'))ly.innerHTML='';}
   if(!S.discOk)return renderDisclaimer();
   if(!S.benvenutoFatto && S.locali.length===1 && S.locali[0]==='Il mio locale' && !S.docs.length && !S.logs.length)return renderBenvenuto();
   if(S.pin&&!S.role)return renderLock();
@@ -2836,7 +3133,9 @@ function salvaBenvenuto(){
 /* ---------- settings ---------- */
 function vSettings(){
   return topbar()+`<div class="wrap">
-    <div class="sec-label" style="margin-top:6px">Il mio locale</div>
+    <div class="sec-label" style="margin-top:6px">Account</div>
+    ${vAccount()}
+    <div class="sec-label">Il mio locale</div>
     <div class="set-card"><h4>Profilo del locale</h4>
       <p>Le risposte che decidono quali documenti ti servono davvero. Aggiornale ogni volta che cambia qualcosa nel locale.</p>
       <button class="sm-btn green" onclick="go('profilo')">Apri il profilo &middot; ${profCompleto().fatte}/${profCompleto().tot} risposte</button></div>
@@ -2907,6 +3206,7 @@ function vSettings(){
     <div class="set-card"><h4>Esporta tutto</h4>
       <p>Scarica un file con tutti i documenti e le impostazioni. <b>Importante:</b> dopo averlo scaricato, spostalo su Google Drive o iCloud (o mandalo via email a te stesso). Se resta solo nel telefono e il telefono si rompe o si perde, perdi tutto. <b>Attenzione:</b> il backup automatico del telefono (iCloud/Google) NON salva i dati di questa app, quindi questo backup va fatto a parte.</p>
       ${(()=>{const g=giorniDaBackup();
+        if(SY.uid)return '<div class="bk-stato ok">Salvataggio online attivo<span>Tutto si salva da solo. Il file di backup \u00E8 una copia in pi\u00F9, se vuoi tenerla.</span></div>';
         if(g===null)return '<div class="bk-stato mai">Non hai mai fatto un backup<span>I tuoi documenti stanno solo su questo dispositivo.</span></div>';
         const txt=g===0?'oggi':g===1?'ieri':g+' giorni fa';
         if(g>=7)return `<div class="bk-stato vecchio">Ultimo backup ${txt}<span>\u00C8 passato un po\u2019: scaricane uno nuovo.</span></div>`;
@@ -2923,7 +3223,7 @@ function vSettings(){
 
     <div class="sec-label">Zona pericolosa</div>
     <div class="set-card"><h4>Azzeramento totale</h4>
-      <p>Elimina definitivamente tutti i documenti e le impostazioni da questo dispositivo.</p>
+      <p>Elimina definitivamente tutti i documenti e le impostazioni${SY.uid?' da questo dispositivo e dalla copia online':' da questo dispositivo'}.</p>
       <button class="sm-btn red" onclick="resetAll()">Cancella tutto</button></div>
     <div class="ver-line">EssereInRegola ${APP_VER}</div>
   </div>`+navBar();
@@ -3396,6 +3696,7 @@ function bindNav(){}
   await loadState();
   startLockWatch();
   render();
+  avviaOnline();
   try{ caricaBollettino(); }catch(e){}
   // dopo un aggiornamento lo dico con un messaggio breve
   try{

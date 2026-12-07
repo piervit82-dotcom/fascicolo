@@ -332,6 +332,9 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .avv-browser .ab-x{border:none;background:transparent;color:var(--ambra-d);font-size:17px;font-weight:700;width:44px;height:44px;flex-shrink:0;margin:-9px -11px 0 0;display:flex;align-items:center;justify-content:center}
 .avv-browser p{font-size:12.5px;font-weight:600;color:var(--ambra-d);line-height:1.5;margin-top:7px}
 .avv-browser .ab-come{background:rgba(255,255,255,.6);border-radius:6px;padding:10px 12px;margin-top:10px;font-weight:700}
+.avv-browser .ab-sot{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
+.ab-passi{margin:0;padding-left:20px}.ab-passi li{font-size:13px;font-weight:600;line-height:1.5;margin:4px 0}
+.benv-warn .ab-passi li{color:#f2f1e6}
 .benv-warn{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);border-radius:8px;padding:15px;margin-bottom:16px}
 .benv-warn b{font-size:14.5px;font-weight:900;color:#fff;display:block;line-height:1.3}
 .benv-warn p{font-size:13px;font-weight:600;color:#f2f1e6;line-height:1.5;margin-top:8px}
@@ -1633,20 +1636,47 @@ function eIphone(){
 function daBrowser(){
   try{ return location.protocol.indexOf('http')===0 && !eInstallata(); }catch(e){ return false; }
 }
-function comeInstallare(){
-  return eIphone()
-    ? 'Tocca il pulsante <b>Condividi</b> in basso (il quadrato con la freccia in su), poi <b>Aggiungi a schermata Home</b>.'
-    : 'Apri il menu del browser (i tre puntini in alto) e tocca <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.';
+/* v33: istruzioni per installare l'app, scritte per il dispositivo e il browser che si sta usando */
+function dispositivo(){
+  const ua=navigator.userAgent||'';
+  const ipad=/iPad/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const iphone=/iPhone|iPod/.test(ua);
+  const android=/Android/.test(ua);
+  const samsung=/SamsungBrowser/.test(ua),firefox=/Firefox|FxiOS/.test(ua),edge=/Edg\//.test(ua),chromeIos=/CriOS/.test(ua);
+  const mac=/Macintosh/.test(ua)&&!ipad,win=/Windows/.test(ua);
+  const chrome=/Chrome\//.test(ua)&&!edge&&!samsung;
+  const condividi='Tocca il pulsante <b>Condividi</b>, il quadrato con la freccia verso l’alto. Se non lo vedi, tocca prima i tre puntini <b>•••</b>';
+  if(iphone||ipad){
+    const nome=ipad?'iPad':'iPhone';
+    if(chromeIos)return{nome:nome+' con Chrome',passi:['Tocca il pulsante <b>Condividi</b>, il quadrato con la freccia verso l’alto, in alto a destra accanto all’indirizzo.','Scorri l’elenco e tocca <b>Aggiungi alla schermata Home</b>.','Tocca <b>Aggiungi</b>, in alto a destra.','Chiudi Chrome e apri EssereInRegola dalla nuova icona.']};
+    if(firefox)return{nome:nome+' con Firefox',passi:['Tocca i tre puntini o le tre lineette del menu.','Tocca <b>Condividi</b>, poi <b>Aggiungi alla schermata Home</b>.','Tocca <b>Aggiungi</b>, in alto a destra.','Apri EssereInRegola dalla nuova icona.']};
+    return{nome:nome+' con Safari',passi:[condividi+(ipad?', in alto a destra.':', in basso a destra.'),'Scorri l’elenco e tocca <b>Aggiungi alla schermata Home</b>.','Tocca <b>Aggiungi</b>, in alto a destra.','Chiudi Safari e apri EssereInRegola dalla nuova icona.']};
+  }
+  if(android){
+    if(samsung)return{nome:'Android con Samsung Internet',passi:['Tocca le tre lineette <b>≡</b>, in basso a destra.','Tocca <b>Aggiungi pagina a</b>, poi <b>Schermata Home</b>.','Tocca <b>Aggiungi</b>.','Apri EssereInRegola dalla nuova icona.']};
+    if(firefox)return{nome:'Android con Firefox',passi:['Tocca i tre puntini <b>⋮</b> del menu.','Tocca <b>Installa</b> oppure <b>Aggiungi alla schermata Home</b>.','Conferma e apri EssereInRegola dalla nuova icona.']};
+    return{nome:'Android con Chrome',passi:['Tocca i tre puntini <b>⋮</b>, in alto a destra.','Tocca <b>Installa app</b>. Se non c’è, tocca <b>Aggiungi a schermata Home</b>.','Tocca <b>Installa</b> per confermare.','Apri EssereInRegola dalla nuova icona.']};
+  }
+  if(mac&&!chrome&&!edge&&!firefox)return{nome:'Mac con Safari',passi:['Nella barra in cima allo schermo clicca il menu <b>File</b>.','Clicca <b>Aggiungi al Dock</b>.','Clicca <b>Aggiungi</b>: EssereInRegola compare nel Dock, in basso, e si apre come le altre app.']};
+  const pc=mac?'Mac':win?'computer Windows':'computer';
+  if(edge)return{nome:pc+' con Edge',passi:['Clicca i tre puntini <b>…</b>, in alto a destra.','Clicca <b>App</b>, poi <b>Installa questo sito come app</b>.','Clicca <b>Installa</b>: EssereInRegola si apre nella sua finestra, come le altre app.']};
+  if(firefox)return{nome:pc+' con Firefox',passi:['Firefox sul computer non permette di installare le app.','Apri essereinregola.it con <b>Chrome</b>'+(mac?' o <b>Safari</b>':' o <b>Edge</b>')+' e segui le istruzioni che compaiono lì.']};
+  return{nome:pc+' con Chrome',passi:['Nella barra dell’indirizzo, tutto a destra, clicca l’icona dello schermo con la freccia verso il basso (<b>Installa</b>).','Se l’icona non c’è: clicca i tre puntini <b>⋮</b> in alto a destra, poi <b>Trasmetti, salva e condividi</b>, poi <b>Installa pagina come app</b>.','Clicca <b>Installa</b>: EssereInRegola si apre nella sua finestra, come le altre app.']};
 }
+function passiInstalla(){
+  const d=dispositivo();
+  return `<ol class="ab-passi">${d.passi.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+}
+function comeInstallare(){return passiInstalla()}
 /* avviso in alto quando si usa l'app dal browser invece che dall'icona */
 function avvisoBrowser(){
   if(!daBrowser() || S.avvisoChiuso) return '';
+  const d=dispositivo();
   return `<div class="avv-browser">
-    <div class="ab-t"><b>Stai usando l\u2019app dal browser</b>
+    <div class="ab-t"><b>Stai usando EssereInRegola dal browser (${d.nome})</b>
     <button class="ab-x" onclick="S.avvisoChiuso=1;render()" aria-label="Chiudi">&#10005;</button></div>
-    <p>Aggiungila alla schermata Home e usa sempre quella. Sull\u2019iPhone il browser e l\u2019icona tengono
-    <b>due archivi separati</b>: i documenti caricati qui non li ritrovi nell\u2019app, e viceversa.</p>
-    <p class="ab-come">${comeInstallare()}</p>
+    <p>Ti conviene installarla: si apre con un tocco, come le altre app, e funziona anche senza linea. Entrando con il tuo account Google ritrovi gli stessi documenti su ogni telefono e computer.</p>
+    <div class="ab-come"><b class="ab-sot">Come si fa su ${d.nome}:</b>${passiInstalla()}</div>
   </div>`;
 }
 
@@ -3101,9 +3131,9 @@ function renderBenvenuto(){
     <div class="disc-box" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:18px;max-width:440px;text-align:left;margin-top:14px;color:#f2f1e6">
       <p style="margin-bottom:14px">Questa app raccoglie in un unico posto i documenti, le registrazioni e le scadenze del tuo locale, pronti da mostrare in caso di controllo.</p>
       ${daBrowser()?`<div class="benv-warn">
-        <b>Prima di cominciare: aggiungila alla schermata Home</b>
-        <p>${comeInstallare()}</p>
-        <p>Poi apri l\u2019app <b>da quell\u2019icona</b> e riprendi da qui. \u00C8 importante: il browser e l\u2019icona tengono due archivi separati, e i documenti che carichi adesso non li ritroveresti nell\u2019app.</p>
+        <b>Prima di cominciare: installa l\u2019app (${dispositivo().nome})</b>
+        ${passiInstalla()}
+        <p>Poi apri EssereInRegola <b>dalla nuova icona</b> ed entra con lo stesso account Google: ritrovi tutto quello che hai fatto qui.</p>
       </div>`:''}
       <p style="margin-bottom:6px"><b>In pochi passi:</b></p>
       <p style="margin-bottom:8px">1. Inserisci il nome del tuo locale qui sotto. Poi, da <b>Impostazioni</b>, potrai aggiungere i dati completi dell'attività (ragione sociale, partita IVA, indirizzo) che compariranno sui documenti stampati.</p>

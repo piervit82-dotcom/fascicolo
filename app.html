@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EssereInRegola v33 - 07/12/2026 - salvataggio online con l’account Google -->
+<!-- EssereInRegola v34 - 07/12/2026 - consulente in sola lettura, prodotti richiamati -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -173,6 +173,17 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .lock input::placeholder{color:rgba(255,255,255,.5)}
 .lock input:focus{outline:2px solid #fff}
 .lock .lk-err{color:#ffd9d1;font-size:13.5px;font-weight:700;margin-top:12px;min-height:18px}
+.set-card .inp{display:block;width:100%;border:1.5px solid var(--line2,#cfd5cf);border-radius:8px;padding:12px;font:inherit;font-size:16px;font-weight:600;background:#fff;color:var(--ink,#121a16)}
+.set-card .inp:focus{outline:2px solid var(--verde,#1d4634)}
+.rich-passi{margin:6px 0 0;padding-left:20px}.rich-passi li{margin:4px 0;line-height:1.5}
+.rs-box .rich-passi b{display:inline;text-transform:none;font-size:inherit;letter-spacing:0;color:inherit;margin:0;font-weight:800}
+.cons-lista{margin:6px 0 12px}.cons-riga{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line,#ddd)}
+.cons-riga b{display:block;font-size:14.5px;word-break:break-all}.cons-riga span{font-size:12.5px;color:var(--ink2)}
+.cons-az{display:flex;gap:6px;flex-wrap:wrap}
+.cons-passi{margin:4px 0 12px;padding-left:20px}.cons-passi li{font-size:13.5px;line-height:1.5;margin:3px 0}
+.cons-bar{position:sticky;top:0;z-index:40;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#b23427;color:#fff;padding:10px 14px;font-size:13.5px;font-weight:600;line-height:1.4}
+.cons-bar button{background:#fff;color:#b23427;border:none;border-radius:6px;padding:8px 12px;font:inherit;font-weight:800;cursor:pointer}
+body.sola-lettura [onclick^="openDocModal"],body.sola-lettura [onclick^="rispProf"],body.sola-lettura [onclick^="rimuoviVoce"],body.sola-lettura [onclick^="openScadModal"],body.sola-lettura [onclick^="openProdModal"],body.sola-lettura [onclick^="openOpModal"],body.sola-lettura [onclick^="openIspModal"],body.sola-lettura [onclick^="aggiungiVoce"],body.sola-lettura [onclick^="setPin"],body.sola-lettura [onclick^="save"],body.sola-lettura [onclick^="rinnova"],body.sola-lettura [onclick^="remove"],body.sola-lettura [onclick^="regTemp"],body.sola-lettura [onclick^="regPulizia"],body.sola-lettura [onclick^="delete"],body.sola-lettura [onclick^="del"],body.sola-lettura [onclick^="addPunto"],body.sola-lettura [onclick^="addLocale"],body.sola-lettura [onclick^="addArea"],body.sola-lettura [onclick^="clear"],body.sola-lettura [onclick^="resetAll"],body.sola-lettura [onclick^="salva"],body.sola-lettura [onclick^="openSocietaModal"],body.sola-lettura [onclick^="lockNow"],body.sola-lettura [onclick^="rimuoviApiKey"],body.sola-lettura input[type=file]{display:none!important}
 .lock.acc{justify-content:center;gap:0}
 .acc-segno{width:64px;height:64px;color:#fff;margin-bottom:10px}.acc-segno svg{width:100%;height:100%}
 .lock h1.acc-tit{font-size:30px;margin-bottom:18px}
@@ -650,6 +661,7 @@ body{background:var(--bg)}
 (function(){
   try{
     var ok = localStorage.getItem('eir_ok')==='1';
+    if(/[?&]consulente=1/.test(location.search)){ ok=true; try{localStorage.setItem('eir_ok','1');}catch(e){} }
     var installata = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone===true;
     if(!ok && !installata && location.protocol.indexOf('http')===0){ location.replace('index.html'); }
     if(installata){ try{ localStorage.setItem('eir_ok','1'); }catch(e){} }
@@ -698,7 +710,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v33';
+const APP_VER='v34';
 const ENTI=[
  {id:'nas',sigla:'NAS · ULSS',nome:'Igienico-sanitario',
   nota:'Controlli ufficiali: Reg. UE 2017/625. Sanzioni HACCP: D.Lgs 193/2007 (1.000\u20136.000 \u20AC); rintracciabilit\u00E0: D.Lgs 190/2006; etichettatura/allergeni: D.Lgs 231/2017. NOVIT\u00C0: Accordo Stato-Regioni 10/09/2026 rep. 134/CSR (GU del 15/10/2026), nuove linee guida sui controlli ufficiali che sostituiscono quelle del 2013. Non aggiunge obblighi per te, ma la frequenza delle ispezioni ora tiene conto dello storico dei controlli e delle non conformit\u00E0 passate, le ispezioni sono di norma senza preavviso e il controllo va documentato per iscritto: chiedi sempre copia del verbale e tienila nello storico.',
@@ -1182,7 +1194,7 @@ const ENTE=id=>ENTI.find(e=>e.id===id);
 /* ---------- IndexedDB ---------- */
 let db;
 function openDB(){return new Promise((res,rej)=>{
-  const rq=indexedDB.open('fascicolo',2);
+  const rq=indexedDB.open(DB_NOME,2);
   rq.onupgradeneeded=e=>{const d=e.target.result;
     if(!d.objectStoreNames.contains('docs'))d.createObjectStore('docs',{keyPath:'id',autoIncrement:true});
     if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'k'});
@@ -1198,9 +1210,9 @@ const dbGet=(s,k)=>new Promise(r=>{const q=tx(s,'readonly').get(k);q.onsuccess=(
 const dbClearRaw=s=>new Promise(r=>{const q=tx(s,'readwrite').clear();q.onsuccess=()=>r()});
 const dbKeys=s=>new Promise(r=>{const q=tx(s,'readonly').getAllKeys();q.onsuccess=()=>r(q.result)});
 // le scritture normali passano da qui: salvo nel telefono e metto in coda per l'online
-const dbPut=async(s,v)=>{if((s==='docs'||s==='logs')&&(v.id===undefined||v.id===null))v.id=nuovoId();const k=await dbPutRaw(s,v);obSegna(s,k,'put');return k};
-const dbDel=async(s,k)=>{await dbDelRaw(s,k);obSegna(s,k,'del')};
-const dbClear=async s=>{const ks=await dbKeys(s);await dbClearRaw(s);ks.forEach(k=>obSegna(s,k,'del'))};
+const dbPut=async(s,v)=>{if(VISTA){avvisoSolaLettura();return v.id||v.k}if((s==='docs'||s==='logs')&&(v.id===undefined||v.id===null))v.id=nuovoId();const k=await dbPutRaw(s,v);obSegna(s,k,'put');return k};
+const dbDel=async(s,k)=>{if(VISTA)return avvisoSolaLettura();await dbDelRaw(s,k);obSegna(s,k,'del')};
+const dbClear=async s=>{if(VISTA)return avvisoSolaLettura();const ks=await dbKeys(s);await dbClearRaw(s);ks.forEach(k=>obSegna(s,k,'del'))};
 /* =========================================================
    v33 — SALVATAGGIO ONLINE CON L'ACCOUNT GOOGLE
    La copia di lavoro resta in IndexedDB: e' veloce, funziona senza
@@ -1214,7 +1226,9 @@ const dbClear=async s=>{const ks=await dbKeys(s);await dbClearRaw(s);ks.forEach(
    ========================================================= */
 const FB_CFG={apiKey:"AIzaSyBnSqOr27Hs8BjhhlkzKyegfBX2cdyfAqw",authDomain:"essereinregola.firebaseapp.com",projectId:"essereinregola",storageBucket:"essereinregola.firebasestorage.app",messagingSenderId:"754454381840",appId:"1:754454381840:web:0d666d0e8d5a0b938c1195"};
 const FB_VER='10.14.1';
-const FB_RADICE='utenti'; // nell'anteprima diventa 'prove', cosi' le prove non toccano i dati veri
+const FB_RADICE='utenti';
+const VISTA=(()=>{try{return JSON.parse(sessionStorage.getItem('eir_cliente'))}catch(e){return null}})(); // consulente che guarda un cliente
+const DB_NOME=VISTA?'fascicolo_cliente':'fascicolo'; // nell'anteprima diventa 'prove', cosi' le prove non toccano i dati veri
 const SYNC_ST=['docs','logs','settings'];
 const NO_SYNC=new Set(['settings|app_prima']);
 const SY={fb:null,uid:null,email:'',caricato:false,errCarica:false,invio:false,errore:false,timer:null,ascolti:[],coda:Promise.resolve(),ric:null,dopo:false,entrando:false,blobMancanti:false};
@@ -1226,6 +1240,7 @@ function nuovoId(){let n=Date.now()*1000+Math.floor(Math.random()*1000);if(n<=_u
 
 /* ---- coda delle modifiche da mandare online ---- */
 function obSegna(s,k,op){
+  if(VISTA)return;
   if(!SYNC_ST.includes(s)||NO_SYNC.has(s+'|'+k))return;
   const o=lsJ('eir_ob',{}),ks=JSON.stringify([s,k]);
   o[ks]={op,n:(o[ks]?o[ks].n:0)+1};lsS('eir_ob',o);syncPresto();
@@ -1324,6 +1339,7 @@ function ricaricaDaOnline(){
 async function dopoAccesso(user){
   SY.uid=user.uid;SY.email=user.email||'';SY.entrando=false;
   try{localStorage.setItem('eir_email',SY.email)}catch(e){}
+  if(VISTA)return scaricaCliente();
   const prima=localStorage.getItem('eir_uid');
   if(prima&&prima!==user.uid){
     // in questo telefono c'erano i dati di un altro account: li tolgo, arrivano quelli giusti
@@ -1360,7 +1376,8 @@ async function dopoAccesso(user){
     else setTimeout(()=>toast('Ciao! Sei entrato con '+SY.email),600);
   }
   ascolta();syncPresto(300);
-  await loadState();render();
+  await loadState();
+  await caricaConsulenza(); // carica consulenti e clienti, poi ridisegna
 }
 function caricaScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
 async function caricaFirebase(){
@@ -1392,6 +1409,12 @@ async function caricaFirebase(){
     },e=>console.warn('Ascolto online:',e)),
     putBlob:(p,b)=>ref(p).put(b,{contentType:b.type||'application/octet-stream'}),
     getBlob:async p=>{const u=await ref(p).getDownloadURL();const r=await fetch(u);if(!r.ok)throw new Error('download '+r.status);return r.blob()},
+    tuttiDi:async(uid,s)=>{const q=await fs.collection(FB_RADICE).doc(uid).collection(s).get();const m={};q.forEach(d=>{m[d.id]=d.data()});return m},
+    getBlobDi:async(uid,p)=>{const u=await st.ref(FB_RADICE+'/'+uid+'/'+p).getDownloadURL();const r=await fetch(u);if(!r.ok)throw new Error('download '+r.status);return r.blob()},
+    accessi:async()=>{const q=await fs.collection(FB_RADICE).doc(SY.uid).collection('accessi').get();const a=[];q.forEach(d=>a.push(d.data()));return a},
+    clienti:async()=>{const q=await fs.collection('consulenti').doc((SY.email||'').toLowerCase()).collection('clienti').get();const a=[];q.forEach(d=>a.push({uid:d.id,...d.data()}));return a},
+    invita:async(email,dati)=>{const b=fs.batch();b.set(fs.collection(FB_RADICE).doc(SY.uid).collection('accessi').doc(email),dati);b.set(fs.collection('consulenti').doc(email).collection('clienti').doc(SY.uid),{titolareEmail:dati.titolareEmail,locali:dati.locali,ruolo:dati.ruolo,dal:dati.dal});await b.commit()},
+    revoca:async email=>{const b=fs.batch();b.delete(fs.collection(FB_RADICE).doc(SY.uid).collection('accessi').doc(email));b.delete(fs.collection('consulenti').doc(email).collection('clienti').doc(SY.uid));await b.commit()},
     delBlob:p=>ref(p).delete().catch(e=>{if(e.code!=='storage/object-not-found')throw e})
   };
 }
@@ -1440,6 +1463,7 @@ function statoSync(){
   const[c,t]=testoSync();el.className='sync-stato '+c;el.textContent=t;
 }
 function vAccount(){
+  if(VISTA)return `<div class="set-card"><h4>Stai consultando un cliente</h4><p>Questi sono i documenti di <b>${esc(VISTA.nome)}</b>, in sola lettura. Puoi aprire, inviare e stampare tutto, ma non modificare. Per tornare ai tuoi tocca il pulsante qui sotto.</p><div class="row"><button class="sm-btn green" onclick="esciVista()">Torna ai tuoi</button></div></div>`;
   if(!SY.uid)return `<div class="set-card"><h4>Salva tutto online</h4>
     <p>Entra con il tuo account Google: documenti, scadenze e registri si salvano online da soli. Se cambi telefono, o se togli l’icona, ritrovi tutto appena rientri.</p>
     <div class="row"><button class="sm-btn green" onclick="entraGoogle()">Entra con Google</button></div></div>`;
@@ -1448,6 +1472,110 @@ function vAccount(){
     <p>Sei entrato come <b>${esc(SY.email)}</b>. Ogni modifica si salva online da sola, e la ritrovi su ogni telefono o computer dove entri con lo stesso account. Una copia resta anche qui, così i documenti si aprono pure senza linea.</p>
     <div id="syncStato" class="sync-stato ${c}">${t}</div>
     <div class="row"><button class="sm-btn" onclick="esciAccount()">Esci dall’account</button></div></div>`;
+}
+
+
+/* =========================================================
+   v34 — IL CONSULENTE VEDE I DOCUMENTI (SOLO LETTURA)
+   Il titolare scrive l'email Google del consulente: online nascono
+     utenti/{titolare}/accessi/{email}          (lo scrive solo il titolare)
+     consulenti/{email}/clienti/{titolare}       (l'elenco che vede il consulente)
+   Le regole di Firebase permettono al consulente solo di leggere.
+   Quando il consulente apre un cliente, l'app scarica i dati in un
+   archivio a parte (IndexedDB 'fascicolo_cliente') e li mostra con
+   le stesse schermate, ma senza nessun tasto per modificare.
+   ========================================================= */
+const RUOLI_CONS={haccp:'Consulente HACCP',lavoro:'Consulente del lavoro',antincendio:'Tecnico antincendio',altro:'Consulente'};
+const emailOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+function avvisoSolaLettura(){
+  const ora=Date.now();if(ora-(SY.ultAvviso||0)<2500)return;SY.ultAvviso=ora;
+  toast('Qui puoi consultare, inviare e stampare. Le modifiche le fa il titolare');
+}
+async function caricaConsulenza(){
+  if(!SY.uid||!SY.fb||VISTA)return render();
+  try{SY.accessi=await SY.fb.accessi()}catch(e){SY.accessi=SY.accessi||[]}
+  try{SY.clienti=await SY.fb.clienti()}catch(e){SY.clienti=SY.clienti||[]}
+  render();
+}
+function vConsulente(){
+  if(!SY.uid||VISTA)return '';
+  const lista=(SY.accessi||[]);
+  return `<div class="set-card"><h4>Il tuo consulente</h4>
+    <p>Puoi far vedere i documenti, i registri e le scadenze al tuo consulente, senza mandargli niente. Lui entra con il suo account Google e consulta tutto da casa sua: può aprire, scaricare, inviare e stampare, ma non può modificare né cancellare niente. Gli togli l'accesso quando vuoi.</p>
+    ${lista.length?`<div class="cons-lista">${lista.map(a=>`<div class="cons-riga"><div><b>${esc(a.email)}</b><span>${esc(RUOLI_CONS[a.ruolo]||'Consulente')} · dal ${esc(a.dalTxt||'')}</span></div>
+      <div class="cons-az"><button class="sm-btn" onclick="inviaInvito('${esc(a.email)}')">Manda il link</button><button class="sm-btn red" onclick="togliConsulente('${esc(a.email)}')">Togli l’accesso</button></div></div>`).join('')}</div>`:''}
+    <ol class="cons-passi"><li>Scrivi l’email Google del consulente, quella con cui entrerà.</li><li>Scegli di chi si tratta e tocca <b>Dai l’accesso</b>.</li><li>Mandagli il link che ti preparo: lo apre, entra con Google e vede tutto.</li></ol>
+    <input class="inp" id="consEmail" type="email" inputmode="email" autocapitalize="none" placeholder="Email Google del consulente">
+    <select class="inp" id="consRuolo" style="margin-top:8px">${Object.entries(RUOLI_CONS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+    <div class="row"><button class="sm-btn green" onclick="invitaConsulente()">Dai l’accesso</button></div></div>`;
+}
+function vMieiClienti(){
+  if(!SY.uid||VISTA||!(SY.clienti||[]).length)return '';
+  return `<div class="set-card"><h4>I tuoi clienti</h4>
+    <p>Questi locali ti hanno dato l’accesso ai loro documenti. Tocca <b>Apri</b> per consultarli: puoi aprire, inviare e stampare tutto, ma non modificare.</p>
+    <div class="cons-lista">${SY.clienti.map(c=>`<div class="cons-riga"><div><b>${esc((c.locali||[]).join(' · ')||c.titolareEmail)}</b><span>${esc(c.titolareEmail||'')}</span></div>
+      <div class="cons-az"><button class="sm-btn green" onclick="apriCliente('${esc(c.uid)}')">Apri</button></div></div>`).join('')}</div></div>`;
+}
+function vClienti(){
+  return `<div class="wrap" style="padding-top:28px">
+    <div class="sec-label">EssereInRegola · consulenti</div>
+    ${vMieiClienti()}
+    <div class="set-card"><h4>Hai anche un locale tuo?</h4><p>Se vuoi usare EssereInRegola anche per i documenti di un locale tuo, tocca qui sotto e prepariamolo insieme.</p>
+    <div class="row"><button class="sm-btn" onclick="SY.saltaClienti=true;render()">Prepara il mio locale</button></div></div></div>`;
+}
+async function invitaConsulente(){
+  const email=($('#consEmail').value||'').trim().toLowerCase();
+  if(!emailOk(email))return toast('Scrivi un’email valida');
+  if(email===(SY.email||'').toLowerCase())return toast('Questa è la tua email: scrivi quella del consulente');
+  if(!navigator.onLine)return toast('Serve la connessione per dare l’accesso');
+  const ruolo=$('#consRuolo').value;
+  try{
+    await SY.fb.invita(email,{email,ruolo,dal:Date.now(),dalTxt:new Date().toLocaleDateString('it-IT'),titolareEmail:SY.email,locali:S.locali});
+    toast('Fatto: adesso mandagli il link');
+    await caricaConsulenza();
+    inviaInvito(email);
+  }catch(e){console.warn(e);toast('Non sono riuscito a dare l’accesso: riprova fra un momento')}
+}
+async function inviaInvito(email){
+  const t='Ciao, ti ho dato accesso ai documenti del mio locale su EssereInRegola, in sola lettura.\n\nApri questo link ed entra con il tuo account Google '+email+':\nhttps://essereinregola.it/app.html?consulente=1\n\nTroverai il locale in «I tuoi clienti».';
+  try{if(navigator.share){await navigator.share({title:'Accesso a EssereInRegola',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);toast('Messaggio copiato: incollalo su WhatsApp o in una email')}catch(e){location.href='mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent('Accesso a EssereInRegola')+'&body='+encodeURIComponent(t)}
+}
+async function togliConsulente(email){
+  if(!confirm('Vuoi togliere l’accesso a '+email+'? Non vedrà più i tuoi documenti.'))return;
+  try{await SY.fb.revoca(email);toast('Accesso tolto');await caricaConsulenza()}
+  catch(e){toast('Non ci sono riuscito: controlla la connessione e riprova')}
+}
+function apriCliente(uid){
+  const c=(SY.clienti||[]).find(x=>x.uid===uid);if(!c)return;
+  try{sessionStorage.setItem('eir_cliente',JSON.stringify({uid,nome:(c.locali||[]).join(' · ')||c.titolareEmail}))}catch(e){}
+  location.reload();
+}
+function esciVista(){try{sessionStorage.removeItem('eir_cliente')}catch(e){}location.reload()}
+async function scaricaCliente(){
+  // scarica i dati del cliente nell'archivio a parte, compresi PDF e foto
+  $('#layer').innerHTML=`<div class="lock acc"><h1 class="acc-tit">Un momento</h1><div class="acc-box"><b>Sto scaricando i documenti di ${esc(VISTA.nome)}</b><p id="scarProg">Ci vuole qualche secondo, poi li trovi anche senza linea.</p></div></div>`;
+  try{
+    for(const s of SYNC_ST)await dbClearRaw(s);
+    let n=0;
+    for(const s of SYNC_ST){
+      const tutti=await SY.fb.tuttiDi(VISTA.uid,s);
+      for(const id of Object.keys(tutti)){
+        const d=tutti[id];let j=d.j;
+        if(d.big){const b=await SY.fb.getBlobDi(VISTA.uid,'json/'+s+'/'+id+'.json');j=await b.text()}
+        const rec=JSON.parse(j);
+        if(d.b){try{let b=await SY.fb.getBlobDi(VISTA.uid,s+'/'+id);try{b=d.bn?new File([b],d.bn,{type:d.bt||b.type}):new Blob([b],{type:d.bt||b.type})}catch(e){}rec.blob=b}catch(e){rec.blob=null}}
+        await dbPutRaw(s,rec);n++;
+        const p=document.getElementById('scarProg');if(p)p.textContent='Scaricati '+n+' elementi…';
+      }
+    }
+  }catch(e){console.warn(e);toast('Non riesco a leggere questi documenti: forse l’accesso è stato tolto');}
+  $('#layer').innerHTML='';
+  await loadState();S.pin='';S.role='tit';S.discOk=true;S.benvenutoFatto=true;
+  render();
+}
+function barraVista(){
+  return VISTA?`<div class="cons-bar"><span>Stai consultando i documenti di <b>${esc(VISTA.nome)}</b>. Puoi aprire, inviare e stampare, ma non modificare.</span><button onclick="esciVista()">Torna ai tuoi</button></div>`:'';
 }
 
 /* ---- schermata di accesso ---- */
@@ -1557,6 +1685,9 @@ async function openDoc(id){
 function render(){
   if(vuoleAccesso())return renderAccesso();
   {const ly=$('#layer');if(ly&&ly.querySelector('.acc'))ly.innerHTML='';}
+  document.body.classList.toggle('sola-lettura',!!VISTA);
+  if(VISTA){S.pin='';S.discOk=true;S.benvenutoFatto=true;if(!S.role)S.role='tit';}
+  if(!VISTA&&!SY.saltaClienti&&(SY.clienti||[]).length&&!S.benvenutoFatto&&!S.docs.length){$('#layer').innerHTML='';$('#app').innerHTML=vClienti();return;}
   if(!S.discOk)return renderDisclaimer();
   if(!S.benvenutoFatto && S.locali.length===1 && S.locali[0]==='Il mio locale' && !S.docs.length && !S.logs.length)return renderBenvenuto();
   if(S.pin&&!S.role)return renderLock();
@@ -1573,7 +1704,9 @@ function render(){
   else if(S.screen==='bollettino')app.innerHTML=vBollettino();
   else if(S.screen==='ispezioni')app.innerHTML=vIspezioni();
   else if(S.screen==='rischi')app.innerHTML=vRischi();
+  else if(S.screen==='richiami')app.innerHTML=vRichiami();
   else if(S.screen==='settings')app.innerHTML=vSettings();
+  if(VISTA)app.insertAdjacentHTML('afterbegin',barraVista());
   bindNav();
 }
 
@@ -1670,7 +1803,7 @@ function passiInstalla(){
 function comeInstallare(){return passiInstalla()}
 /* avviso in alto quando si usa l'app dal browser invece che dall'icona */
 function avvisoBrowser(){
-  if(!daBrowser() || S.avvisoChiuso) return '';
+  if(VISTA || !daBrowser() || S.avvisoChiuso) return '';
   const d=dispositivo();
   return `<div class="avv-browser">
     <div class="ab-t"><b>Stai usando EssereInRegola dal browser (${d.nome})</b>
@@ -1884,6 +2017,7 @@ function vHome(){
 
   const nIsp=ispLocale().length;
   html+=`<div class="titolo">Norme e aggiornamenti</div>
+    ${rigaRichiami()}
     <button class="riga-av" onclick="S.caso=null;go('rischi')">
       <span class="pal r">!</span>
       <span class="ra-txt"><b>Cosa rischi se\u2026</b>
@@ -1978,6 +2112,63 @@ function listaRischi(){
   if(!l.length)return '<div class="empty">Non ho trovato situazioni con queste parole. Prova con un’altra parola, per esempio «malattia» o «scontrino».</div>';
   const nomeCat=Object.fromEntries(CAT_RISCHI);
   return '<div class="rs-lista">'+l.map(x=>`<button class="rs-riga" onclick="apriCaso('${x.id}')"><i>${esc(nomeCat[x.cat]||'')}</i><b>${esc(x.titolo)}</b><span>${esc(x.situazione)}</span></button>`).join('')+'</div>';
+}
+
+/* ===== v34: Prodotti richiamati ===== */
+const RICH_URL='https://www.salute.gov.it/new/it/avvisi/avvisi-e-richiami-di-prodotti-alimentari/';
+const RICH_NORMA={rif:'Reg. CE 178/2002, art. 19',link:'https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32002R0178'};
+const RICH_PASSI=['Non usarlo e non servirlo, nemmeno in parte.',
+ 'Mettilo da parte, lontano dagli altri alimenti, con un cartello: «Prodotto richiamato, non usare».',
+ 'Controlla il lotto e la scadenza: se sono diversi da quelli scritti nel richiamo, il tuo prodotto non è coinvolto.',
+ 'Avvisa il fornitore e segui le sue istruzioni per il reso o lo smaltimento. Fatti dare una conferma scritta.',
+ 'Conserva il richiamo stampato e la conferma del fornitore insieme ai documenti della rintracciabilità.',
+ 'Se hai già servito quel prodotto e hai dei dubbi, chiedi al Servizio Igiene degli Alimenti della tua ULSS.'];
+function richiamiVisti(){try{return localStorage.getItem('eir_richiami_visti')||''}catch(e){return ''}}
+function richiamiDaVedere(){const v=richiamiVisti();if(!v)return true;return (Date.now()-new Date(v).getTime())>7*864e5}
+function fmtGiorno(iso){const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric'})}
+function apriRichiami(){
+  try{localStorage.setItem('eir_richiami_visti',new Date().toISOString())}catch(e){}
+  window.open(RICH_URL,'_blank','noopener');
+  setTimeout(render,300);
+}
+function rigaRichiami(){
+  const da=richiamiDaVedere(),v=richiamiVisti();
+  return `<button class="riga-av" onclick="go('richiami')">
+      <span class="pal ${da?'r':'v'}">${da?'!':'&#10003;'}</span>
+      <span class="ra-txt"><b>Prodotti richiamati</b>
+      <span>${v?(da?'Da ricontrollare: l’ultima volta è stata il '+fmtGiorno(v):'Controllati il '+fmtGiorno(v)):'Controlla una volta alla settimana i prodotti ritirati dal mercato'}</span></span>
+      <span class="fre">&#8250;</span></button>`;
+}
+function testoRichiami(){
+  return ['SE HAI IN CASA UN PRODOTTO RICHIAMATO','',...RICH_PASSI.map((x,i)=>(i+1)+'. '+x),'','Dove si trovano i richiami: '+RICH_URL,'Norma: '+RICH_NORMA.rif+' · '+RICH_NORMA.link,'','Da EssereInRegola'].join('\n');
+}
+function stampaRichiami(){
+  apriStampa('Se hai in casa un prodotto richiamato',`<ol>${RICH_PASSI.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p>Dove si trovano i richiami: ${esc(RICH_URL)}</p><p>Norma: ${esc(RICH_NORMA.rif)}</p>`);
+}
+async function inviaRichiami(){
+  const t=testoRichiami();
+  try{if(navigator.share){await navigator.share({title:'Prodotti richiamati: cosa fare',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);toast('Testo copiato: incollalo dove vuoi')}catch(e){toast('Usa il pulsante Stampa per salvarlo in PDF')}
+}
+function vRichiami(){
+  const v=richiamiVisti(),da=richiamiDaVedere();
+  return topbar()+`<div class="page-head">
+    <button class="back-btn" onclick="go('home')">&#8592; Home</button>
+    <h2>Prodotti richiamati</h2>
+    <div class="ph-meta">Quando un alimento non è sicuro, chi lo produce lo ritira dal mercato e il Ministero della Salute pubblica il richiamo, con marchio, lotto e motivo.</div>
+  </div>
+  <div class="wrap">
+    <div class="rs-box ${da?'tu':'fare'}"><b>${v?(da?'È passata più di una settimana dall’ultimo controllo':'Ultimo controllo: '+fmtGiorno(v)):'Non hai ancora controllato i richiami'}</b>Conviene dare un’occhiata una volta alla settimana, soprattutto per i prodotti che compri dai tuoi fornitori.</div>
+    <button class="btn primary" style="width:100%;margin:6px 0 16px" onclick="apriRichiami()">Apri i richiami del Ministero</button>
+    <div class="rs-box chi"><b>Come si controlla</b><ol class="rich-passi"><li>Tocca <b>Apri i richiami del Ministero</b>: si apre la pagina ufficiale.</li><li>Guarda gli ultimi richiami: marchio, nome del prodotto, lotto e scadenza.</li><li>Se uno di quei prodotti ce l’hai in cucina o in magazzino, segui i passi qui sotto.</li></ol></div>
+    <div class="rs-box fare"><b>Se hai in casa un prodotto richiamato</b><ol class="rich-passi">${RICH_PASSI.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+      <b style="margin-top:12px">La norma</b><div class="rs-norma"><a href="${RICH_NORMA.link}" target="_blank" rel="noopener">Leggi: ${RICH_NORMA.rif} &#8250;</a></div></div>
+    <div class="rs-azioni">
+      <button class="btn ghost" onclick="stampaRichiami()">Stampa</button>
+      <button class="btn primary" onclick="inviaRichiami()">Invia</button>
+    </div>
+    <p class="rs-avviso">Il sito del Ministero non permette alle app di leggere i richiami da sole. Per questo te lo ricordo io: quando passa una settimana dall’ultimo controllo, in Home compare il punto esclamativo rosso.</p>
+  </div>`+navBar();
 }
 function cercaRischi(v){S.rsQ=v;const el=document.getElementById('rsLista');if(el)el.innerHTML=listaRischi();}
 function catRischi(c){S.rsCat=c;render();}
@@ -3165,6 +3356,8 @@ function vSettings(){
   return topbar()+`<div class="wrap">
     <div class="sec-label" style="margin-top:6px">Account</div>
     ${vAccount()}
+    ${vMieiClienti()}
+    ${vConsulente()}
     <div class="sec-label">Il mio locale</div>
     <div class="set-card"><h4>Profilo del locale</h4>
       <p>Le risposte che decidono quali documenti ti servono davvero. Aggiornale ogni volta che cambia qualcosa nel locale.</p>

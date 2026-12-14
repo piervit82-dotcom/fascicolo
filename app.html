@@ -738,6 +738,16 @@ textarea{border-radius:2px!important;border:1.5px solid var(--ink)!important;bac
 .link-riga{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid var(--line2);background:var(--card);padding:12px 14px}
 .link-riga b{display:block;font-size:14.5px}.lr-stato{display:block;font-family:var(--mono);font-size:12px;margin-top:3px}.lr-stato.ok{color:var(--verde)}.lr-stato.rev,.lr-stato.scad{color:var(--ink3)}
 .lr-ap{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}.lr-az{display:flex;gap:6px}
+.isp-modal{z-index:200!important}
+.isp-btn{display:block;width:100%;margin:14px 0 4px;padding:15px;background:var(--ink);color:#fff;border:none;border-radius:2px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.isp-passi{margin:10px 0 0 18px;font-size:14.5px;line-height:1.5}.isp-passi li{margin:6px 0}
+.isp-lab{display:block;font-weight:700;font-size:13.5px;margin-top:14px}
+.isp-cod{width:100%;font-size:22px;letter-spacing:.3em;text-align:center;margin-top:6px}
+.isp-cod::placeholder{letter-spacing:normal;font-size:16px}
+.isp-barra{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:#fff;padding:12px 16px;font-size:13.5px}
+.isp-barra b{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:11.5px;margin-right:6px;color:#f3c9c3}
+.isp-barra button{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:2px;padding:7px 14px;font-weight:800;font-family:inherit}
+.isp-attiva .ch-close,.isp-attiva .d-edit,.isp-attiva .link-btn,.isp-attiva .isp-btn,.isp-attiva .controllo-body>.sm-btn{display:none!important}
 .prof-blocco{border-top:2px solid var(--ink);margin-top:6px}
 .prof-blocco:last-of-type{border-bottom:2px solid var(--ink)}
 .prof-blocco summary{list-style:none;display:flex;align-items:baseline;gap:12px;padding:16px 2px;cursor:pointer;min-height:44px}
@@ -768,17 +778,7 @@ textarea{border-radius:2px!important;border:1.5px solid var(--ink)!important;bac
 <script src="qrcode.js"></script>
 </head>
 <body>
-<script>
-(function(){
-  try{
-    var ok = localStorage.getItem('eir_ok')==='1';
-    if(/[?&]consulente=1/.test(location.search)){ ok=true; try{localStorage.setItem('eir_ok','1');}catch(e){} }
-    var installata = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone===true;
-    if(!ok && !installata && location.protocol.indexOf('http')===0){ location.replace('index.html'); }
-    if(installata){ try{ localStorage.setItem('eir_ok','1'); }catch(e){} }
-  }catch(e){}
-})();
-</script>
+<!-- v37: niente più codice d'accesso, si entra con la Gmail -->
 <div id="app"></div>
 <div id="layer"></div>
 <div class="toast" id="toast"></div>
@@ -821,7 +821,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v36';
+const APP_VER='v37';
 const ENTI=[
  {id:'nas',sigla:'NAS · ULSS',nome:'Igienico-sanitario',
   nota:'Controlli ufficiali: Reg. UE 2017/625. Sanzioni HACCP: D.Lgs 193/2007 (1.000\u20136.000 \u20AC); rintracciabilit\u00E0: D.Lgs 190/2006; etichettatura/allergeni: D.Lgs 231/2017. NOVIT\u00C0: Accordo Stato-Regioni 10/09/2026 rep. 134/CSR (GU del 15/10/2026), nuove linee guida sui controlli ufficiali che sostituiscono quelle del 2013. Non aggiunge obblighi per te, ma la frequenza delle ispezioni ora tiene conto dello storico dei controlli e delle non conformit\u00E0 passate, le ispezioni sono di norma senza preavviso e il controllo va documentato per iscritto: chiedi sempre copia del verbale e tienila nello storico.',
@@ -2224,7 +2224,7 @@ function vHome(){
     <div class="st-txt">
       <b>${mancano===0?'Sei pronto per il controllo':(mancano===1?'Ti manca 1 documento':'Ti mancano '+mancano+' documenti')}</b>
       <span>${mancano===0?'Tutti i documenti richiesti sono in archivio. Controlla ogni tanto le scadenze.'
-        :'Sei coperto su '+completi+' enti su '+conVoci+(vicino?'. Parti da '+esc(vicino.e.nome)+', \u00E8 il pi\u00F9 vicino.':'.')}</span>
+        :'Ne hai pronti '+cop+' su '+tot+'.'+(vicino?(()=>{const m=vicino.st.total-vicino.st.covered;return ' Il pi\u00F9 vicino al completo \u00E8 '+esc(vicino.e.nome)+': '+(m===1?'manca 1 documento.':'ne mancano '+m+'.')})():'')}</span>
     </div>
   </div>`;
 
@@ -2580,6 +2580,7 @@ function startControlloMulti(eids){
     ${so.ragione?`<div class="ch-loc" style="font-size:12.5px;opacity:.85">${esc(so.ragione)}${so.piva?' &middot; P.IVA '+esc(so.piva):''}${so.indirizzo?'<br>'+esc(so.indirizzo):''}</div>`:''}
   </div>
   <div class="controllo-body">${corpo}
+    <button class="isp-btn" onclick="chiediIspettore(${JSON.stringify(eids).replace(/"/g,'&quot;')})">Lascia il telefono all’ispettore</button>
     <button class="sm-btn green" style="width:100%;margin-top:8px;padding:14px" onclick="document.getElementById('controlloScreen').remove();openIspModal(null,${JSON.stringify(eids)})">Registra questo controllo nello storico</button>
   </div>`;
   document.body.appendChild(div);
@@ -2603,10 +2604,72 @@ function startControllo(eid){
         ${l.map(docRow).join('')}
         ${eid==='nas'&&(it.id==='temperature'||it.id==='pulizie')?`<button class="link-btn" onclick="document.getElementById('controlloScreen').remove();go('registri')">Apri il registro digitale compilabile</button>`:''}</div>`;}).join('')}
     ${extra.length?`<div class="sec-label">Altri documenti</div>${extra.map(docRow).join('')}`:''}
+    <button class="isp-btn" onclick="chiediIspettore(['${eid}'])">Lascia il telefono all’ispettore</button>
     <button class="sm-btn green" style="width:100%;margin-top:8px;padding:14px" onclick="stampaControllo('${eid}')">Stampa o salva PDF della checklist</button>
     <button class="sm-btn" style="width:100%;margin-top:8px;padding:14px" onclick="document.getElementById('controlloScreen').remove();openIspModal(null,['${eid}'])">Registra questo controllo nello storico</button>
   </div>`;
   document.body.appendChild(div);
+}
+
+/* =========================================================
+   v37 — MODALITÀ ISPETTORE
+   Dalla Modalità controllo il titolare blocca lo schermo in sola
+   lettura: l'ispettore può solo aprire i documenti dell'ente.
+   Niente modifiche, niente menu, niente uscita senza codice.
+   Il codice è il PIN del titolare, oppure uno scelto al momento.
+   Se la pagina si ricarica, la modalità riparte da sola.
+   ========================================================= */
+let ISP=null;
+function ispSalva(){try{ISP?sessionStorage.setItem('eir_isp',JSON.stringify(ISP)):sessionStorage.removeItem('eir_isp')}catch(e){}}
+function openModal(h){$("#layer").innerHTML=`<div class="modal-bg isp-modal" onclick="if(event.target===this)closeModal()"><div class="modal">${h}</div></div>`}
+function chiediIspettore(eids){
+  const usaPin=!!S.pin;
+  openModal(`<h3>Lascia il telefono all’ispettore</h3>
+    <ol class="isp-passi">
+      <li>Lo schermo resta su questi documenti. L’ispettore li può aprire e leggere.</li>
+      <li>Non può modificare, cancellare o andare nel resto dell’app.</li>
+      <li>Per tornare all’app normale serve ${usaPin?'il tuo PIN':'un codice di 4 cifre che scegli adesso'}.</li>
+    </ol>
+    ${usaPin?'':`<label class="isp-lab">Scegli il codice per uscire</label><input id="ispCod" class="inp isp-cod" inputmode="numeric" maxlength="8" placeholder="Per esempio 2580" autocomplete="off">`}
+    <div class="row" style="margin-top:16px"><button class="sm-btn" onclick="closeModal()">Annulla</button>
+    <button class="sm-btn green" onclick="avviaIspettore(${JSON.stringify(eids).replace(/"/g,'&quot;')})">Blocca e consegna</button></div>`);
+}
+function avviaIspettore(eids,codice){
+  if(codice===undefined){
+    if(S.pin)codice=S.pin;
+    else{const v=(document.getElementById('ispCod')||{}).value||'';
+      if(!/^\d{4,8}$/.test(v.trim()))return toast('Scrivi un codice di almeno 4 cifre');
+      codice=v.trim();}
+  }
+  closeModal();
+  ISP={eids,codice};ispSalva();
+  const old=document.getElementById('controlloScreen');if(old)old.remove();
+  startControlloMulti(eids);
+  const sc=document.getElementById('controlloScreen');
+  sc.classList.add('isp-attiva');
+  sc.insertAdjacentHTML('afterbegin',`<div class="isp-barra"><span><b>Solo lettura</b> Tocca «Apri» per vedere un documento.</span><button onclick="esciIspettore()">Esci</button></div>`);
+  document.body.classList.add('isp-on');
+  try{history.pushState({isp:1},'');}catch(e){}
+}
+function esciIspettore(){
+  openModal(`<h3>Torna all’app</h3><p>Scrivi ${S.pin?'il PIN del titolare':'il codice scelto prima di consegnare il telefono'}.</p>
+    <input id="ispEsci" class="inp isp-cod" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+    <div class="row" style="margin-top:16px"><button class="sm-btn" onclick="closeModal()">Annulla</button>
+    <button class="sm-btn green" onclick="confermaEsciIspettore()">Sblocca</button></div>`);
+  setTimeout(()=>{const i=document.getElementById('ispEsci');if(i)i.focus()},80);
+}
+function confermaEsciIspettore(){
+  const v=((document.getElementById('ispEsci')||{}).value||'').trim();
+  if(!ISP||v!==ISP.codice)return toast('Codice non giusto, riprova');
+  closeModal();ISP=null;ispSalva();
+  document.body.classList.remove('isp-on');
+  const sc=document.getElementById('controlloScreen');if(sc)sc.remove();
+  toast('Sei tornato all’app');render();
+}
+// il tasto indietro di Android non fa uscire dalla modalità
+window.addEventListener('popstate',()=>{if(ISP){try{history.pushState({isp:1},'');}catch(e){}}});
+function riprendiIspettore(){
+  try{const x=JSON.parse(sessionStorage.getItem('eir_isp')||'null');if(x&&x.eids&&x.codice)avviaIspettore(x.eids,x.codice);}catch(e){}
 }
 /* ---------- LISTINO PREZZI ---------- */
 // modello standard (voci tipiche di bar, come da modulo associazione)
@@ -4173,6 +4236,7 @@ function bindNav(){}
   await loadState();
   startLockWatch();
   render();
+  riprendiIspettore();
   avviaOnline();
   try{ caricaBollettino(); }catch(e){}
   // dopo un aggiornamento lo dico con un messaggio breve

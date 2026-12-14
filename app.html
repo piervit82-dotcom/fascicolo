@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EssereInRegola v35 - 08/12/2026 - grafica nuova «Fascicolo ufficiale» -->
+<!-- EssereInRegola v36 - 13/12/2026 - link a tempo per l’ispettore -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -722,6 +722,22 @@ textarea{border-radius:2px!important;border:1.5px solid var(--ink)!important;bac
 .empty b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:4px}
 /* date e numeri */
 .ir-data,.isp-esito,.ci-rz,.data,.tnum{font-family:var(--mono)}
+.link-pronto{border:2px solid var(--ink);background:var(--card);padding:18px;margin:4px 0 18px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.lp-tit{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--verde);font-weight:600}
+.lp-qr{width:220px;max-width:70vw;background:#fff;padding:6px}.lp-qr svg{display:block;width:100%;height:auto}
+.lp-come{font-size:14px;color:var(--ink2);line-height:1.5;margin:0;max-width:420px}
+.lp-scad{font-family:var(--mono);font-size:13px;font-weight:600}
+.lp-az{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px;margin:0 auto}.lp-az .btn{width:100%;margin:0;white-space:nowrap}
+.link-tutti{display:flex;gap:8px;align-items:center;margin:4px 0 10px}.link-tutti span{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.link-docs{display:flex;flex-direction:column;border-top:1px solid var(--line2)}
+.link-doc{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--line2);cursor:pointer;min-height:44px}
+.link-doc input{width:20px;height:20px;margin-top:2px;accent-color:var(--verde);flex:none}
+.link-doc b{display:block;font-size:15px;font-weight:600}.link-doc i{display:block;font-style:normal;font-family:var(--mono);font-size:12px;color:var(--ink2);margin-top:2px}
+.link-durate{display:flex;gap:8px;flex-wrap:wrap}
+.link-elenco{display:flex;flex-direction:column;gap:8px}
+.link-riga{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid var(--line2);background:var(--card);padding:12px 14px}
+.link-riga b{display:block;font-size:14.5px}.lr-stato{display:block;font-family:var(--mono);font-size:12px;margin-top:3px}.lr-stato.ok{color:var(--verde)}.lr-stato.rev,.lr-stato.scad{color:var(--ink3)}
+.lr-ap{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}.lr-az{display:flex;gap:6px}
 .prof-blocco{border-top:2px solid var(--ink);margin-top:6px}
 .prof-blocco:last-of-type{border-bottom:2px solid var(--ink)}
 .prof-blocco summary{list-style:none;display:flex;align-items:baseline;gap:12px;padding:16px 2px;cursor:pointer;min-height:44px}
@@ -749,6 +765,7 @@ textarea{border-radius:2px!important;border:1.5px solid var(--ink)!important;bac
   .fab{bottom:34px}
 }
 </style>
+<script src="qrcode.js"></script>
 </head>
 <body>
 <script>
@@ -804,7 +821,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v35';
+const APP_VER='v36';
 const ENTI=[
  {id:'nas',sigla:'NAS · ULSS',nome:'Igienico-sanitario',
   nota:'Controlli ufficiali: Reg. UE 2017/625. Sanzioni HACCP: D.Lgs 193/2007 (1.000\u20136.000 \u20AC); rintracciabilit\u00E0: D.Lgs 190/2006; etichettatura/allergeni: D.Lgs 231/2017. NOVIT\u00C0: Accordo Stato-Regioni 10/09/2026 rep. 134/CSR (GU del 15/10/2026), nuove linee guida sui controlli ufficiali che sostituiscono quelle del 2013. Non aggiunge obblighi per te, ma la frequenza delle ispezioni ora tiene conto dello storico dei controlli e delle non conformit\u00E0 passate, le ispezioni sono di norma senza preavviso e il controllo va documentato per iscritto: chiedi sempre copia del verbale e tienila nello storico.',
@@ -1476,6 +1493,7 @@ async function dopoAccesso(user){
   ascolta();syncPresto(300);
   await loadState();
   await caricaConsulenza(); // carica consulenti e clienti, poi ridisegna
+  setTimeout(()=>{caricaLink()},4000); // pulisce da solo le copie dei link scaduti
 }
 function caricaScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
 async function caricaFirebase(){
@@ -1512,6 +1530,15 @@ async function caricaFirebase(){
     accessi:async()=>{const q=await fs.collection(FB_RADICE).doc(SY.uid).collection('accessi').get();const a=[];q.forEach(d=>a.push(d.data()));return a},
     clienti:async()=>{const q=await fs.collection('consulenti').doc((SY.email||'').toLowerCase()).collection('clienti').get();const a=[];q.forEach(d=>a.push({uid:d.id,...d.data()}));return a},
     invita:async(email,dati)=>{const b=fs.batch();b.set(fs.collection(FB_RADICE).doc(SY.uid).collection('accessi').doc(email),dati);b.set(fs.collection('consulenti').doc(email).collection('clienti').doc(SY.uid),{titolareEmail:dati.titolareEmail,locali:dati.locali,ruolo:dati.ruolo,dal:dati.dal});await b.commit()},
+    condCrea:async(c,meta,files)=>{
+      const ts=firebase.firestore.Timestamp;
+      await fs.collection('condivisioni').doc(c).set({...meta,scadeTs:ts.fromMillis(meta.scade)});
+      for(const f of files)await st.ref('condivisioni/'+c+'/'+f.id).put(f.blob,{contentType:f.blob.type||'application/octet-stream'});
+    },
+    condElenco:async()=>{const q=await fs.collection('condivisioni').where('owner','==',SY.uid).get();const a=[];q.forEach(d=>{const x=d.data();delete x.scadeTs;a.push({codice:d.id,...x})});return a},
+    condAperture:async c=>{const q=await fs.collection('condivisioni').doc(c).collection('aperture').get();const a=[];q.forEach(d=>a.push(d.data().ts||0));return a},
+    condPulisci:async(c,ids)=>{for(const id of ids){try{await st.ref('condivisioni/'+c+'/'+id).delete()}catch(e){if(e.code!=='storage/object-not-found')throw e}}await fs.collection('condivisioni').doc(c).update({pulito:true})},
+    condRevoca:async(c,ids)=>{await fs.collection('condivisioni').doc(c).update({revocato:true});for(const id of ids){try{await st.ref('condivisioni/'+c+'/'+id).delete()}catch(e){}}await fs.collection('condivisioni').doc(c).update({pulito:true})},
     revoca:async email=>{const b=fs.batch();b.delete(fs.collection(FB_RADICE).doc(SY.uid).collection('accessi').doc(email));b.delete(fs.collection('consulenti').doc(email).collection('clienti').doc(SY.uid));await b.commit()},
     delBlob:p=>ref(p).delete().catch(e=>{if(e.code!=='storage/object-not-found')throw e})
   };
@@ -1676,6 +1703,133 @@ function barraVista(){
   return VISTA?`<div class="cons-bar"><span>Stai consultando i documenti di <b>${esc(VISTA.nome)}</b>. Puoi aprire, inviare e stampare, ma non modificare.</span><button onclick="esciVista()">Torna ai tuoi</button></div>`:'';
 }
 
+
+/* =========================================================
+   v36 — LINK A TEMPO PER L'ISPETTORE
+   Il titolare sceglie i documenti; l'app crea un codice casuale
+   (128 bit) e copia solo quei file in condivisioni/{codice}/.
+   La pagina essereinregola.it/vedi.html?c=… li mostra in sola
+   lettura, senza account, finché il link non scade o non viene
+   revocato (lo controllano le regole di Firebase). Ogni apertura
+   viene segnata con data e ora.
+   ========================================================= */
+const LINK_DURATE=[{h:2,t:'2 ore'},{h:24,t:'24 ore'},{h:168,t:'7 giorni'}];
+function nuovoCodice(){
+  const a=new Uint8Array(16);crypto.getRandomValues(a);
+  const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+  let s='';for(const b of a)s+=c[b%c.length];
+  for(const b of crypto.getRandomValues(new Uint8Array(6)))s+=c[b%c.length];
+  return s;
+}
+const linkUrl=c=>'https://essereinregola.it/vedi.html?c='+c;
+function fmtOra(ms){const d=new Date(ms);return d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric'})+' alle '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
+function statoLink(l){if(l.revocato)return['rev','Chiuso'];if(l.scade<=Date.now())return['scad','Scaduto'];return['ok','Attivo fino al '+fmtOra(l.scade)]}
+async function caricaLink(){
+  if(!SY.uid||!SY.fb||VISTA)return;
+  try{
+    const l=await SY.fb.condElenco();
+    l.sort((a,b)=>b.creato-a.creato);
+    S.linkElenco=l;
+    // pulizia: le copie dei link scaduti o revocati non servono più
+    for(const x of l)if(!x.pulito&&(x.revocato||x.scade<=Date.now())){try{await SY.fb.condPulisci(x.codice,(x.docs||[]).map(d=>d.id));x.pulito=true}catch(e){}}
+    for(const x of l.filter(x=>!x.revocato&&x.scade>Date.now()).slice(0,10)){try{x.aperture=await SY.fb.condAperture(x.codice)}catch(e){x.aperture=null}}
+  }catch(e){console.warn('Link:',e);S.linkElenco=S.linkElenco||[]}
+  if(S.screen==='link')render();
+}
+function apriLink(){S.linkSel=S.linkSel||{};S.linkDurata=S.linkDurata||24;S.linkNuovo=null;go('link');caricaLink()}
+function rigaLink(){
+  if(VISTA)return '';
+  return `<button class="riga-av" onclick="apriLink()">
+      <span class="pal v"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
+      <span class="ra-txt"><b>Link per l’ispettore</b><span>Fai vedere solo i documenti che scegli, per il tempo che decidi tu</span></span>
+      <span class="fre">&#8250;</span></button>`;
+}
+function linkTogli(id){S.linkSel[id]=!S.linkSel[id];render()}
+function linkTutti(si){docsLocale().filter(d=>d.blob).forEach(d=>{S.linkSel[d.id]=si});render()}
+function qrSvg(testo){
+  try{const q=qrcode(0,'M');q.addData(testo);q.make();return q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){return ''}
+}
+async function creaLink(){
+  if(!SY.uid)return toast('Per creare il link entra prima con il tuo account Google');
+  if(!navigator.onLine)return toast('Serve la connessione per creare il link');
+  const scelti=docsLocale().filter(d=>d.blob&&S.linkSel[d.id]);
+  if(!scelti.length)return toast('Scegli almeno un documento');
+  S.linkCreo=true;render();
+  const codice=nuovoCodice(),ora=Date.now(),scade=ora+S.linkDurata*3600*1000;
+  const meta={owner:SY.uid,creato:ora,scade,revocato:false,pulito:false,locale:S.locali[S.locale]||'',
+    docs:scelti.map(d=>({id:String(d.id),nome:d.nome||'Documento',tipo:(d.blob&&d.blob.type)||'',scadenza:d.scadenza||''}))};
+  try{
+    await SY.fb.condCrea(codice,meta,scelti.map(d=>({id:String(d.id),blob:d.blob})));
+    S.linkNuovo={codice,scade,n:scelti.length};S.linkSel={};
+    toast('Link pronto');
+  }catch(e){console.warn(e);toast('Non sono riuscito a creare il link: controlla la connessione e riprova')}
+  S.linkCreo=false;await caricaLink();render();
+}
+async function revocaLink(codice){
+  if(!confirm('Vuoi chiudere subito questo link? Chi lo apre non vedrà più niente.'))return;
+  const l=(S.linkElenco||[]).find(x=>x.codice===codice);
+  try{await SY.fb.condRevoca(codice,(l&&l.docs||[]).map(d=>d.id));toast('Link chiuso');if(S.linkNuovo&&S.linkNuovo.codice===codice)S.linkNuovo=null}
+  catch(e){toast('Non ci sono riuscito: controlla la connessione e riprova')}
+  await caricaLink();render();
+}
+async function copiaLink(codice){
+  try{await navigator.clipboard.writeText(linkUrl(codice));toast('Link copiato')}catch(e){prompt('Copia il link:',linkUrl(codice))}
+}
+async function inviaLink(codice){
+  const l=(S.linkElenco||[]).find(x=>x.codice===codice)||S.linkNuovo;
+  const t='Documenti di '+(S.locali[S.locale]||'')+', in sola lettura.\nIl link resta attivo fino al '+fmtOra(l.scade)+'.\n'+linkUrl(codice);
+  try{if(navigator.share){await navigator.share({title:'Documenti del locale',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+  copiaLink(codice);
+}
+function stampaLink(codice){
+  const l=(S.linkElenco||[]).find(x=>x.codice===codice)||S.linkNuovo;
+  apriStampa('Documenti in sola lettura',`<p>Inquadra il codice per vedere i documenti di ${esc(S.locali[S.locale]||'')}.</p><div style="width:260px">${qrSvg(linkUrl(codice))}</div><p>${esc(linkUrl(codice))}</p><p>Attivo fino al ${esc(fmtOra(l.scade))}.</p>`);
+}
+function vLink(){
+  if(!SY.uid)return topbar()+`<div class="page-head"><button class="back-btn" onclick="go('home')">&#8592; Home</button><h2>Link per l’ispettore</h2></div>
+    <div class="wrap"><div class="rs-box tu"><b>Prima entra con il tuo account</b>Il link funziona con i documenti salvati online. Vai in Impostazioni e tocca «Entra con Google».</div>
+    <button class="btn primary" style="width:100%" onclick="go('settings')">Vai alle Impostazioni</button></div>`+navBar();
+  const docs=docsLocale().filter(d=>d.blob);
+  const nSel=docs.filter(d=>S.linkSel[d.id]).length;
+  const nuovo=S.linkNuovo;
+  const elenco=(S.linkElenco||[]);
+  return topbar()+`<div class="page-head">
+    <button class="back-btn" onclick="go('home')">&#8592; Home</button>
+    <h2>Link per l’ispettore</h2>
+    <div class="ph-meta">Fai vedere solo i documenti che scegli, dal telefono dell’ispettore, per il tempo che decidi tu. Lui non può cambiare niente e non vede il resto.</div>
+  </div>
+  <div class="wrap">
+  ${nuovo?`<div class="link-pronto">
+      <div class="lp-tit">Link pronto · ${nuovo.n} ${nuovo.n===1?'documento':'documenti'}</div>
+      <div class="lp-qr">${qrSvg(linkUrl(nuovo.codice))}</div>
+      <p class="lp-come">Fai inquadrare questo codice all’ispettore con la fotocamera del suo telefono. Oppure mandagli il link.</p>
+      <div class="lp-scad">Attivo fino al ${fmtOra(nuovo.scade)}</div>
+      <div class="lp-az">
+        <button class="btn primary" onclick="inviaLink('${nuovo.codice}')">Invia il link</button>
+        <button class="btn ghost" onclick="copiaLink('${nuovo.codice}')">Copia</button>
+        <button class="btn ghost" onclick="stampaLink('${nuovo.codice}')">Stampa</button>
+        <button class="btn danger" onclick="revocaLink('${nuovo.codice}')">Chiudi subito</button>
+      </div></div>`:''}
+  <div class="rs-box chi"><b>Come funziona</b><ol class="rich-passi">
+    <li>Spunta i documenti da far vedere.</li><li>Scegli per quanto tempo il link resta aperto.</li>
+    <li>Tocca <b>Crea il link</b>: compare un codice da far inquadrare, oppure lo mandi.</li>
+    <li>Quando vuoi, tocca <b>Chiudi subito</b>: il link smette di funzionare all’istante.</li></ol></div>
+  <div class="sec-label">1 · Quali documenti</div>
+  ${docs.length?`<div class="link-tutti"><button class="sm-btn" onclick="linkTutti(true)">Seleziona tutti</button><button class="sm-btn" onclick="linkTutti(false)">Nessuno</button><span>${nSel} di ${docs.length}</span></div>
+  <div class="link-docs">${docs.map(d=>`<label class="link-doc"><input type="checkbox" ${S.linkSel[d.id]?'checked':''} onchange="linkTogli(${d.id})"><span><b>${esc(d.nome||'Documento')}</b>${d.scadenza?`<i>Scade il ${fmtDate(d.scadenza)}</i>`:''}</span></label>`).join('')}</div>`
+  :`<div class="empty"><b>Non hai ancora documenti in questo locale.</b><br>Carica prima i documenti dalle schede degli enti, poi torna qui per condividerli.</div>`}
+  <div class="sec-label">2 · Per quanto tempo</div>
+  <div class="link-durate">${LINK_DURATE.map(x=>`<button class="ps-btn${S.linkDurata===x.h?' on':''}" onclick="S.linkDurata=${x.h};render()">${x.t}</button>`).join('')}</div>
+  <button class="btn primary" style="width:100%;margin:16px 0 6px" onclick="creaLink()" ${S.linkCreo||!nSel?'disabled':''}>${S.linkCreo?'Sto preparando il link…':'Crea il link'}</button>
+  <p class="rs-avviso">Il link contiene un codice lunghissimo, impossibile da indovinare. Copio online solo i documenti che hai scelto e, quando il link scade o lo chiudi, li cancello.</p>
+  ${elenco.length?`<div class="sec-label">I tuoi link</div><div class="link-elenco">${elenco.slice(0,15).map(l=>{const[c,t]=statoLink(l);const ap=l.aperture;
+    return `<div class="link-riga"><div><b>${esc(l.locale)} · ${(l.docs||[]).length} ${(l.docs||[]).length===1?'documento':'documenti'}</b>
+      <span class="lr-stato ${c}">${t}</span>
+      ${c==='ok'?`<span class="lr-ap">${ap==null?'':ap.length?'Aperto '+ap.length+(ap.length===1?' volta':' volte')+', l’ultima il '+fmtOra(Math.max(...ap)):'Non ancora aperto'}</span>`:''}</div>
+      ${c==='ok'?`<div class="lr-az"><button class="sm-btn" onclick="inviaLink('${l.codice}')">Invia</button><button class="sm-btn red" onclick="revocaLink('${l.codice}')">Chiudi</button></div>`:''}</div>`}).join('')}</div>`:''}
+  </div>`+navBar();
+}
+
 /* ---- schermata di accesso ---- */
 function vuoleAccesso(){
   if(SY.uid||SY.dopo)return false;
@@ -1803,6 +1957,7 @@ function render(){
   else if(S.screen==='ispezioni')app.innerHTML=vIspezioni();
   else if(S.screen==='rischi')app.innerHTML=vRischi();
   else if(S.screen==='richiami')app.innerHTML=vRichiami();
+  else if(S.screen==='link')app.innerHTML=vLink();
   else if(S.screen==='settings')app.innerHTML=vSettings();
   if(VISTA)app.insertAdjacentHTML('afterbegin',barraVista());
   bindNav();
@@ -2085,6 +2240,7 @@ function vHome(){
       <span class="puls"></span>
       <span class="al-txt"><b>Modalit\u00E0 controllo</b><span>Sono gi\u00E0 qui? Apri e mostra solo quello che chiedono</span></span>
     </button>`;
+  html+=rigaLink();
 
   html+=`<div class="titolo">Chi ti pu\u00F2 controllare</div><div class="griglia-enti">`+
     perEnte.map(({e,st})=>{

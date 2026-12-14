@@ -3,256 +3,410 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>EssereInRegola &middot; Documenti e norme pronti per ogni controllo</title>
-<meta name="description" content="L'app che tiene i documenti del tuo bar o ristorante pronti da mostrare quando arriva un controllo. Tutti gli enti, non solo l'HACCP.">
+<title>EssereInRegola · I documenti del tuo locale, pronti per ogni controllo</title>
+<meta name="description" content="Il controllo arriva sempre nel momento peggiore. EssereInRegola ti dice quali documenti servono al tuo bar o ristorante, li tiene in ordine sul telefono e ti avvisa prima che scadano. Tutti gli enti, non solo l'HACCP.">
 <meta name="theme-color" content="#1d4634">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:title" content="EssereInRegola">
-<meta property="og:description" content="Arriva il controllo. Tu apri il telefono.">
+<meta property="og:description" content="Il controllo arriva sempre nel momento peggiore. Dormi tranquillo, anche quando arriva il controllo.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://essereinregola.it/img/app-controllo.jpg">
+<link rel="preload" href="fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Archivo';font-weight:400;font-display:swap;src:url(fonts/archivo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:500;font-display:swap;src:url(fonts/archivo-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:600;font-display:swap;src:url(fonts/archivo-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:700;font-display:swap;src:url(fonts/archivo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:800 900;font-display:swap;src:url(fonts/archivo-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500 900;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
 :root{
-  --ink:#121a16; --ink2:#697a71; --ink3:#9daaa3;
-  --bg:#f6f7f4; --card:#ffffff;
-  --verde:#136b4a; --verde-d:#0e5239; --verde-l:#1c9163; --verde-soft:#e7f4ed;
-  --rosso:#c0392b;
-  --line:#e6e9e4; --line2:#d8ddd7;
-  --sans:'Nunito',-apple-system,system-ui,sans-serif;
+  --ink:#1a1d1b;--ink2:#4a4f4b;--ink3:#767b76;
+  --bg:#ecebe2;--card:#f7f6f0;--card2:#e3e1d6;
+  --verde:#1d4634;--verde2:#2d6a50;--rosso:#b23427;--rosso-bg:#f3dcd7;
+  --line:#c9c7bb;--line2:#b9b7ab;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --sans:'Archivo',-apple-system,system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
 a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.etic{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3)}
+.etic.rosso{color:var(--rosso)}
+.etic.verde{color:var(--verde)}
 
-/* testata */
-header{background:var(--verde);color:#fff;padding:26px 0 40px}
-.head-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.hero{margin-top:36px}
-.hero h1{font-size:34px;font-weight:900;letter-spacing:-.025em;line-height:1.12}
-.hero p{font-size:16px;font-weight:600;margin-top:12px;color:#cfe6d9;max-width:520px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;font-family:inherit;
-  font-size:15px;font-weight:800;padding:15px 24px;border-radius:16px;cursor:pointer;text-decoration:none;min-height:48px}
-.btn.chiaro{background:#fff;color:var(--verde)}
-.btn.chiaro:active{background:#e8ece8}
-.btn.verde{background:var(--verde);color:#fff}
-.btn.verde:active{background:var(--verde-d)}
-.btn.bordo{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
-.hero-btn{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+/* pulsanti */
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:700;font-size:16px;
+  min-height:52px;padding:0 26px;border-radius:2px;text-decoration:none;border:2px solid var(--verde);cursor:pointer;transition:background .15s}
+.btn.pieno{background:var(--verde);color:#fff}
+.btn.pieno:hover{background:#163728}
+.btn.vuoto{background:transparent;color:var(--verde)}
+.btn.vuoto:hover{background:rgba(29,70,52,.06)}
+.btn.chiaro{background:#fff;color:var(--verde);border-color:#fff}
+
+/* barra */
+.barra{position:sticky;top:0;z-index:20;background:rgba(236,235,226,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.marchio{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.marchio .sp{width:30px;height:30px;background:var(--verde);display:grid;place-items:center;border-radius:2px}
+.barra .acc{font-family:var(--mono);font-size:12.5px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;
+  border:1.5px solid var(--ink);padding:9px 14px;border-radius:2px;min-height:40px;display:inline-flex;align-items:center}
+.barra .acc:hover{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{padding:44px 0 30px}
+.hero-g{display:grid;gap:36px}
+.hero h1{font-size:40px;line-height:1.04;font-weight:800;letter-spacing:-.035em}
+.hero .scena{font-size:19px;line-height:1.45;color:var(--ink2);margin-top:18px;max-width:560px}
+.hero .sol{margin-top:16px;font-size:17px;line-height:1.5;max-width:560px;padding-left:14px;border-left:3px solid var(--verde)}
+.hero .azioni{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero .sotto{font-size:13.5px;color:var(--ink3);margin-top:10px}
+.telefono{position:relative;width:min(300px,78vw);margin:0 auto;border:10px solid #111;border-radius:42px;overflow:hidden;background:#111;
+  box-shadow:0 30px 60px -20px rgba(26,29,27,.45),0 0 0 1px #000}
+.telefono img{border-radius:30px;width:100%;height:auto;aspect-ratio:390/844}
+.telefono::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:84px;height:24px;background:#111;border-radius:20px;z-index:2}
+.timbro{position:absolute;right:-6px;bottom:34px;transform:rotate(-8deg);background:var(--bg);border:2.5px solid var(--rosso);color:var(--rosso);
+  font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:2px;z-index:3}
+.hero-vis{position:relative}
+
+/* tre domande */
+.dormi{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--card)}
+.dormi .wrap{padding-top:34px;padding-bottom:34px}
+.dormi h2{font-size:28px;line-height:1.12;font-weight:800;letter-spacing:-.025em}
+.domande{display:grid;gap:0;margin-top:22px;border-top:1px solid var(--line2)}
+.dom{padding:18px 0;border-bottom:1px solid var(--line2);display:grid;gap:6px}
+.dom q{quotes:"«" "»";font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--rosso)}
+.dom p{font-size:16.5px;color:var(--ink)}
+.dom .n{font-family:var(--mono);font-size:11.5px;color:var(--ink3);letter-spacing:.08em}
 
 /* sezioni */
-section{padding:46px 0}
-.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
-h2{font-size:26px;font-weight:900;letter-spacing:-.02em;margin-top:8px;line-height:1.2}
-.intro{font-size:15px;font-weight:600;color:var(--ink2);margin-top:10px;max-width:560px}
+section{padding:60px 0}
+.tit{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.03em;margin-top:10px;max-width:720px}
+.intro{font-size:17px;color:var(--ink2);margin-top:12px;max-width:640px}
 
-.tre{display:grid;gap:14px;margin-top:26px}
-@media(min-width:680px){.tre{grid-template-columns:repeat(3,1fr)}}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.box .num{font-size:12px;font-weight:900;color:var(--verde);letter-spacing:.06em}
-.box h3{font-size:17px;font-weight:800;margin-top:8px;letter-spacing:-.01em;line-height:1.25}
-.box p{font-size:14px;font-weight:600;color:var(--ink2);margin-top:8px}
+/* multe */
+.multe{display:grid;gap:12px;margin-top:26px}
+.multa{background:var(--card);border:1px solid var(--line2);border-top:4px solid var(--rosso);padding:20px;border-radius:2px}
+.multa .cosa{font-size:16px;font-weight:700;line-height:1.3}
+.multa .euro{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--rosso);margin-top:10px;line-height:1.05}
+.multa .euro small{display:block;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.multa .legge{font-family:var(--mono);font-size:11.5px;color:var(--ink3);margin-top:10px}
+.dato{margin-top:22px;display:flex;gap:16px;align-items:flex-start;background:var(--ink);color:#f1efe6;padding:20px;border-radius:2px}
+.dato b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1;flex:none}
+.dato p{font-size:15px;line-height:1.45}
+.dato p span{display:block;font-family:var(--mono);font-size:11px;color:#a8aba5;margin-top:6px;letter-spacing:.04em}
 
-.enti{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.ente-chip{background:var(--card);border:1px solid var(--line2);border-radius:99px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--ink)}
+/* enti */
+.enti{display:grid;gap:0;margin-top:26px;border-top:2px solid var(--ink)}
+.ente{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:18px 0;border-bottom:1px solid var(--line2)}
+.ente .num{font-family:var(--mono);font-size:12px;color:var(--ink3);padding-top:4px}
+.ente h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.ente p{grid-column:2;font-size:15px;color:var(--ink2)}
 
-.lista{margin-top:24px;border-top:1px solid var(--line)}
-.riga{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.riga .rn{font-size:12px;font-weight:900;color:var(--verde);min-width:26px;padding-top:2px}
-.riga b{font-size:15.5px;font-weight:800;display:block;letter-spacing:-.01em}
-.riga span{font-size:14px;font-weight:600;color:var(--ink2);display:block;margin-top:3px}
+/* passi */
+.passi{display:grid;gap:14px;margin-top:26px;counter-reset:p}
+.passo{background:var(--card);border:1px solid var(--line2);padding:22px;border-radius:2px}
+.passo .n{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--verde);letter-spacing:.08em}
+.passo h3{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:8px;line-height:1.2}
+.passo p{font-size:15.5px;color:var(--ink2);margin-top:8px}
 
-.rilievo{background:var(--verde);color:#fff;border-radius:16px;padding:28px 24px;margin-top:10px}
-.rilievo h2{color:#fff}
-.rilievo p{font-size:15px;font-weight:600;color:#cfe6d9;margin-top:10px;max-width:480px}
-.rilievo .btn{margin-top:20px}
+/* giorno del controllo */
+.controllo{background:var(--verde);color:#eef2ee}
+.controllo .etic{color:#a9c4b5}
+.controllo .tit{color:#fff}
+.controllo .intro{color:#cfdcd4}
+.ctrl-g{display:grid;gap:36px;margin-top:30px;align-items:center}
+.ctrl-l{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.25)}
+.ctrl-l div{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.ctrl-l b{display:block;font-size:19px;font-weight:800;color:#fff;letter-spacing:-.015em}
+.ctrl-l span{display:block;font-size:15.5px;color:#cfdcd4;margin-top:5px}
+.ctrl-nota{margin-top:18px;font-size:13.5px;color:#a9c4b5;line-height:1.5}
+.controllo .telefono{box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 
-.nota{background:var(--verde-soft);border:1px solid var(--line2);border-radius:16px;padding:18px 20px;margin-top:26px}
-.nota b{font-size:14.5px;font-weight:800;display:block;margin-bottom:6px}
-.nota p{font-size:13.5px;font-weight:600;color:var(--ink2)}
+/* confronto */
+.tab-w{margin-top:26px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:2px solid var(--ink);background:var(--card)}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{padding:12px 6px;text-align:center;border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}
+th:first-child,td:first-child{width:40%;padding-left:12px}
+@media(min-width:760px){th,td{padding:14px 14px;font-size:15px}th:first-child,td:first-child{width:34%;padding-left:18px}}
+th{font-family:var(--mono);font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.03em;color:var(--ink3);background:var(--card2)}
+th.noi{background:var(--verde);color:#fff}
+td:first-child,th:first-child{text-align:left;font-weight:600}
+td.noi{background:rgba(29,70,52,.07)}
+.si{color:var(--verde);font-weight:800;font-size:17px}
+.no{color:#a5a7a0;font-size:17px}
+.mezzo{font-size:12.5px;color:var(--ink3)}
+tr:last-child td{border-bottom:none}
 
-footer{background:var(--verde);color:#cfe6d9;padding:30px 0;font-size:13px;font-weight:600;margin-top:10px}
-footer .f-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+/* storia */
+.storia{background:var(--card);border:1px solid var(--line2);border-left:5px solid var(--verde);padding:26px 22px;margin-top:8px;border-radius:2px}
+.storia p{font-size:19px;line-height:1.5;letter-spacing:-.01em}
+.storia .firma{font-family:var(--mono);font-size:12px;color:var(--ink3);margin-top:14px;letter-spacing:.06em;text-transform:uppercase}
 
-/* finestra del codice */
-.mask{position:fixed;inset:0;background:rgba(22,32,27,.55);display:none;align-items:center;justify-content:center;padding:22px;z-index:50}
-.mask.on{display:flex}
-.modal{background:var(--card);border-radius:20px;padding:26px 22px;max-width:380px;width:100%;text-align:center}
-.modal h3{font-size:20px;font-weight:900;letter-spacing:-.02em}
-.modal p{font-size:14px;font-weight:600;color:var(--ink2);margin-top:9px;line-height:1.5}
-.modal input{width:100%;margin-top:18px;border:1.5px solid var(--line2);border-radius:16px;padding:14px;
-  font-family:inherit;font-size:17px;font-weight:800;text-align:center;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
-.modal input:focus{outline:2px solid var(--verde)}
-.modal .err{font-size:13.5px;font-weight:700;color:var(--rosso);margin-top:10px;display:none}
-.modal .err.on{display:block}
-.modal .azioni{display:flex;gap:9px;margin-top:16px}
-.modal .azioni .btn{flex:1;font-size:14px;padding:13px 10px}
-.btn.grigio{background:var(--bg);color:var(--ink2);border:1px solid var(--line2)}
+/* sicurezza */
+.sicuri{display:grid;gap:12px;margin-top:24px}
+.sic{border-top:2px solid var(--ink);padding-top:14px}
+.sic b{font-size:18px;font-weight:800;letter-spacing:-.015em}
+.sic p{font-size:15px;color:var(--ink2);margin-top:6px}
+
+/* domande frequenti */
+.faq{margin-top:22px;border-top:2px solid var(--ink)}
+details{border-bottom:1px solid var(--line2)}
+summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;font-size:17.5px;font-weight:700;letter-spacing:-.01em;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:24px;width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+details p{font-size:15.5px;color:var(--ink2);padding:0 0 18px;max-width:720px}
+
+/* chiusura */
+.fine{background:var(--ink);color:#f1efe6;text-align:left}
+.fine .tit{color:#fff;font-size:34px}
+.fine .intro{color:#c9cbc4}
+.fine .azioni{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+.fine .btn.vuoto{color:#fff;border-color:#fff}
+footer{background:var(--ink);color:#a8aba5;border-top:1px solid #34382f;padding:26px 0 calc(26px + env(safe-area-inset-bottom));font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center}
+footer a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+footer a:hover{color:#fff}
+
+/* computer */
+@media(min-width:760px){
+  .wrap{padding:0 36px}
+  .hero{padding:70px 0 54px}
+  .hero h1{font-size:56px}
+  .hero .scena{font-size:21px}
+  .hero .sol{font-size:18.5px}
+  .dormi h2{font-size:36px}
+  .domande{grid-template-columns:repeat(3,1fr);gap:0 28px;border-top:none}
+  .dom{border-top:2px solid var(--ink);border-bottom:none;padding-top:18px}
+  .tit{font-size:40px}
+  section{padding:86px 0}
+  .multe{grid-template-columns:repeat(2,1fr)}
+  .enti{grid-template-columns:repeat(2,1fr);column-gap:40px}
+  .passi{grid-template-columns:repeat(3,1fr)}
+  .sicuri{grid-template-columns:repeat(3,1fr);gap:28px}
+  .fine .tit{font-size:48px}
+}
+@media(min-width:1000px){
+  .hero-g{grid-template-columns:1.15fr .85fr;align-items:center;gap:56px}
+  .hero h1{font-size:64px}
+  .telefono{width:310px}
+  .multe{grid-template-columns:repeat(4,1fr)}
+  .ctrl-g{grid-template-columns:1fr 340px;gap:70px}
+  .storia{padding:36px 40px}
+  .storia p{font-size:23px}
+}
 </style>
 </head>
 <body>
 
-<header>
+<header class="barra">
   <div class="wrap">
-    <div class="head-top">
-      <svg width="176" height="28" viewBox="0 0 300 46" xmlns="http://www.w3.org/2000/svg" aria-label="EssereInRegola">
-        <circle cx="21" cy="23" r="16" fill="none" stroke="#ffffff" stroke-width="3.4"/>
-        <circle cx="21" cy="23" r="11.4" fill="none" stroke="#cfe6d9" stroke-width="1.7"/>
-        <path d="M14.7 23 L19.3 28.7 L28.4 16.6" fill="none" stroke="#cfe6d9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="46" y="31" font-family="Nunito,Arial,sans-serif" font-size="25" font-weight="900" letter-spacing="-0.7"><tspan fill="#ffffff">Essere</tspan><tspan fill="#cfe6d9">InRegola</tspan></text>
-      </svg>
-      <button class="btn bordo" onclick="apriCodice()">Entra</button>
-    </div>
-
-    <div class="hero">
-      <h1>Arriva il controllo.<br>Tu apri il telefono.</h1>
-      <p>I documenti del tuo locale, divisi per ente, pronti da mostrare. Senza cercare niente in mezzo ai raccoglitori.</p>
-      <div class="hero-btn">
-        <button class="btn chiaro" onclick="apriCodice()">Entra nell'app</button>
-        <a class="btn bordo" href="https://wa.me/393475185610" target="_blank" rel="noopener">Chiedi l'accesso</a>
-      </div>
-    </div>
+    <a class="marchio" href="#inizio" aria-label="EssereInRegola">
+      <span class="sp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      EssereInRegola
+    </a>
+    <a class="acc" href="app.html">Accedi</a>
   </div>
 </header>
 
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Il punto</div>
-    <h2>Le tre cose che contano</h2>
+<main id="inizio">
 
-    <div class="tre">
-      <div class="box">
-        <div class="num">01</div>
-        <h3>Tutti gli enti, non solo l'HACCP</h3>
-        <p>Gli altri gestionali si fermano all'igiene. Quando arriva l'Ispettorato del Lavoro o la Guardia di Finanza, ti lasciano a mani vuote.</p>
+<!-- 1 · IL MOMENTO PEGGIORE -->
+<div class="hero">
+  <div class="wrap hero-g">
+    <div>
+      <div class="etic rosso">Per bar, ristoranti e pizzerie</div>
+      <h1 style="margin-top:14px">Il controllo arriva sempre nel momento peggiore.</h1>
+      <p class="scena">Sala piena, clienti che aspettano, e tu devi fermarti a cercare fogli.</p>
+      <p class="sol">Con EssereInRegola dai all’ispettore un tablet o un link: i documenti li consulta da solo, tu torni al lavoro.</p>
+      <div class="azioni">
+        <a class="btn pieno" href="app.html">Prova gratis</a>
+        <a class="btn vuoto" href="#come">Come funziona</a>
       </div>
-      <div class="box">
-        <div class="num">02</div>
-        <h3>Sa com'è fatto il tuo locale</h3>
-        <p>Rispondi a qualche domanda sul tuo locale: l'app toglie dalla lista quello che non ti riguarda. Niente elenchi infiniti uguali per tutti.</p>
-      </div>
-      <div class="box">
-        <div class="num">03</div>
-        <h3>I documenti restano tuoi</h3>
-        <p>I tuoi documenti sono salvati sul telefono e, in copia, nel tuo account Google, protetti e visibili solo a te. Se cambi telefono o disinstalli l'app, li ritrovi appena accedi di nuovo. Se un giorno decidi di smettere, puoi scaricarli tutti con il backup e portarli via.</p>
-      </div>
+      <p class="sotto">Entri con la tua Gmail. Niente da scaricare dagli store.</p>
     </div>
-
-    <div class="enti">
-      <span class="ente-chip">NAS &middot; ULSS</span>
-      <span class="ente-chip">Vigili del Fuoco</span>
-      <span class="ente-chip">Ispettorato del Lavoro</span>
-      <span class="ente-chip">Questura &middot; Polizia Locale</span>
-      <span class="ente-chip">Guardia di Finanza</span>
-      <span class="ente-chip">Documenti aziendali</span>
+    <div class="hero-vis">
+      <div class="telefono"><img src="img/app-controllo.jpg" alt="La Modalità controllo dell'app: per il NAS mostra solo i documenti che servono, ognuno con la sua legge" width="390" height="844"></div>
+      <div class="timbro">Controllo in corso</div>
     </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="eyebrow">Dentro</div>
-    <h2>Le cose che usi davvero</h2>
-    <p class="intro">Non è un archivio e basta: è quello che ti serve il giorno che suonano alla porta, ma anche nei mesi prima, per arrivarci preparato.</p>
-
-    <div class="lista">
-      <div class="riga"><div class="rn">01</div><div>
-        <b>Modalità controllo</b>
-        <span>Schermata dedicata da usare mentre l'ispettore è lì: scegli chi sta controllando e vedi solo quello che serve a lui.</span></div></div>
-      <div class="riga"><div class="rn">02</div><div>
-        <b>Scadenzario con avvisi</b>
-        <span>Estintori, corsi, visite mediche, verifiche. Ti dice cosa è scaduto e cosa scade nei prossimi due mesi.</span></div></div>
-      <div class="riga"><div class="rn">03</div><div>
-        <b>Registri da compilare</b>
-        <span>Temperature dei frigoriferi e pulizie, firmate dagli operatori direttamente sul telefono, stampabili quando servono.</span></div></div>
-      <div class="riga"><div class="rn">04</div><div>
-        <b>Da esporre</b>
-        <span>Etichette per i prodotti, listino prezzi pronto da stampare e i cinque cartelli obbligatori in sala.</span></div></div>
-      <div class="riga"><div class="rn">05</div><div>
-        <b>Ogni voce con la sua norma</b>
-        <span>Accanto a ogni documento c'è scritto quale legge lo richiede. Se l'ispettore storce il naso, gliela fai vedere.</span></div></div>
-      <div class="riga"><div class="rn">06</div><div>
-        <b>Funziona senza rete</b>
-        <span>Si installa sul telefono come un'app vera e si apre anche in cantina, dove il segnale non arriva. Quando torna la connessione, l'app salva tutto online da sola.</span></div></div>
-    </div>
-
-    <div class="nota">
-      <b>Una cosa detta chiara</b>
-      <p>EssereInRegola organizza i documenti e ricorda le scadenze. Non sostituisce il consulente HACCP, il consulente del lavoro o il tecnico antincendio, e non certifica che tu sia in regola: quello lo dicono i professionisti che ti seguono.</p>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="rilievo">
-      <h2>Ti interessa?</h2>
-      <p>Per ora l'app è a invito: la sto facendo provare a qualche ristoratore prima di aprirla a tutti. Scrivimi e ne parliamo.</p>
-      <a class="btn chiaro" href="https://wa.me/393475185610" target="_blank" rel="noopener">Scrivimi su WhatsApp &middot; 347 518 5610</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap f-row">
-    <div>EssereInRegola &copy; 2026 Pierpaolo Vitale &middot; Tutti i diritti riservati</div>
-    <div><a href="https://wa.me/393475185610" target="_blank" rel="noopener">347 518 5610</a></div>
-  </div>
-</footer>
-
-<div class="mask" id="mask" onclick="if(event.target===this)chiudiCodice()">
-  <div class="modal">
-    <h3>Codice di accesso</h3>
-    <p>L'app è riservata a chi ha ricevuto un codice. Se non ce l'hai, scrivimi su WhatsApp e te lo do.</p>
-    <input type="text" id="cod" placeholder="Il tuo codice" autocomplete="off" autocapitalize="characters" spellcheck="false"
-      onkeydown="if(event.key==='Enter')verifica()">
-    <div class="err" id="err">Codice non valido. Controlla di averlo scritto bene.</div>
-    <div class="azioni">
-      <button class="btn grigio" onclick="chiudiCodice()">Annulla</button>
-      <button class="btn verde" onclick="verifica()">Entra</button>
-    </div>
-    <p style="margin-top:14px;font-size:13px">
-      <a href="https://wa.me/393475185610" target="_blank" rel="noopener" style="font-weight:800;color:var(--verde);display:inline-flex;align-items:center;min-height:44px">Non ho il codice, scrivimi</a>
-    </p>
   </div>
 </div>
 
+<!-- 2 · DORMI TRANQUILLO -->
+<div class="dormi">
+  <div class="wrap">
+    <h2>Dormi tranquillo, anche quando arriva il controllo.</h2>
+    <div class="domande">
+      <div class="dom"><span class="n">01</span><q>Avrò tutto?</q><p>Ti diciamo cosa serve al tuo locale, ente per ente.</p></div>
+      <div class="dom"><span class="n">02</span><q>Dove l’ho messo?</q><p>Tutti i documenti sul telefono, divisi per ente.</p></div>
+      <div class="dom"><span class="n">03</span><q>È ancora valido?</q><p>Ti avvisiamo prima che scada.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 · QUANTO COSTA UN FOGLIO -->
+<section>
+  <div class="wrap">
+    <div class="etic rosso">Quanto costa un foglio che manca</div>
+    <h2 class="tit">La multa non arriva per la cucina sporca. Arriva per il foglio che non trovi.</h2>
+    <p class="intro">Sono le cifre scritte nelle leggi. Nell’app le trovi accanto a ogni documento, così sai sempre cosa rischi e cosa ti manca.</p>
+    <div class="multe">
+      <div class="multa"><div class="cosa">Manuale HACCP che manca</div><div class="euro"><small>da</small>1.000 €</div><div class="legge">fino a 6.000 € · D.Lgs 193/2007</div></div>
+      <div class="multa"><div class="cosa">Allergeni non indicati al cliente</div><div class="euro"><small>da</small>3.000 €</div><div class="legge">fino a 24.000 € · D.Lgs 231/2017</div></div>
+      <div class="multa"><div class="cosa">Documento di valutazione dei rischi che manca</div><div class="euro"><small>da</small>3.559 €</div><div class="legge">oppure l’arresto · D.Lgs 81/2008</div></div>
+      <div class="multa"><div class="cosa">Cassetta di pronto soccorso incompleta</div><div class="euro"><small>da</small>1.067 €</div><div class="legge">fino a 5.695 € · D.Lgs 81/2008</div></div>
+    </div>
+    <div class="dato">
+      <b>45.762</b>
+      <p>ispezioni dei Carabinieri del NAS nel 2025, in tutti i settori. Più di 23.000 sanzioni amministrative.<span>Fonte: bilancio dell’attività NAS 2025, Ministero della Salute</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · SEI ENTI -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="etic verde">Non solo HACCP</div>
+    <h2 class="tit">Nel tuo locale non entra solo il NAS. Entrano in sei.</h2>
+    <p class="intro">Le altre app si fermano all’igiene. EssereInRegola tiene tutto quello che chiedono gli enti che possono controllarti. Accanto a ogni documento c’è scritta la legge che lo chiede.</p>
+    <div class="enti">
+      <div class="ente"><span class="num">01</span><h3>NAS e ULSS</h3><p>Manuale HACCP, attestati, registri di temperature e pulizie, allergeni, fornitori.</p></div>
+      <div class="ente"><span class="num">02</span><h3>Vigili del Fuoco</h3><p>Registro antincendio, estintori, impianti, piano di emergenza.</p></div>
+      <div class="ente"><span class="num">03</span><h3>Ispettorato del Lavoro</h3><p>DVR, assunzioni, corsi di sicurezza, primo soccorso, visite mediche, DURC.</p></div>
+      <div class="ente"><span class="num">04</span><h3>Questura e Polizia Locale</h3><p>SCIA, requisiti, orari, plateatico, SIAE, cartelli obbligatori.</p></div>
+      <div class="ente"><span class="num">05</span><h3>Guardia di Finanza</h3><p>Registratore telematico, corrispettivi, collegamento con il POS.</p></div>
+      <div class="ente"><span class="num">06</span><h3>Documenti dell’azienda</h3><p>Visura, polizze, contratti, privacy, smaltimento oli.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · COME FUNZIONA -->
+<section id="come" style="padding-top:0">
+  <div class="wrap">
+    <div class="etic verde">Come funziona</div>
+    <h2 class="tit">Tre passi. Poi il tuo locale ha il suo fascicolo.</h2>
+    <div class="passi">
+      <div class="passo"><span class="n">PASSO 01</span><h3>Rispondi a qualche domanda sul tuo locale</h3><p>Hai dipendenti? Fai la frittura? Hai il plateatico? L’app toglie dalla lista quello che non ti riguarda.</p></div>
+      <div class="passo"><span class="n">PASSO 02</span><h3>Fotografa o carica i documenti</h3><p>Ognuno va al suo posto, sotto l’ente giusto. Vedi subito cosa hai e cosa ti manca.</p></div>
+      <div class="passo"><span class="n">PASSO 03</span><h3>Ricevi gli avvisi</h3><p>Corsi, estintori, DURC, polizze: l’app ti avvisa prima che scadano, non dopo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · IL GIORNO DEL CONTROLLO -->
+<section class="controllo">
+  <div class="wrap">
+    <div class="etic">Il giorno del controllo</div>
+    <h2 class="tit">Entra l’ispettore. Tu non molli la sala.</h2>
+    <div class="ctrl-g">
+      <div>
+        <div class="ctrl-l">
+          <div><b>Modalità controllo</b><span>Scegli chi sta controllando: l’app mostra solo i documenti che chiede quell’ente.</span></div>
+          <div><b>Link per l’ispettore</b><span>Lo apri su un tablet o glielo mandi sul telefono. Vede solo i documenti che scegli tu e non può cambiare niente. Il link si chiude da solo.</span></div>
+          <div><b>Il tuo consulente</b><span>Gli dai accesso in sola lettura: vede i documenti senza che tu debba mandargli niente.</span></div>
+        </div>
+        <p class="ctrl-nota">Durante il controllo tu, o chi ti sostituisce, restate a disposizione dell’ispettore. L’app ti evita solo di correre a cercare fogli.</p>
+      </div>
+      <div class="telefono"><img src="img/app-home.jpg" alt="La pagina principale dell'app con la percentuale di documenti pronti per ogni ente" width="390" height="844"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · CONFRONTO -->
+<section>
+  <div class="wrap">
+    <div class="etic">Il confronto</div>
+    <h2 class="tit">Il raccoglitore, le app per l’HACCP ed EssereInRegola.</h2>
+    <div class="tab-w">
+      <table>
+        <thead><tr><th></th><th>Carta</th><th>App HACCP</th><th class="noi">Essere<br>InRegola</th></tr></thead>
+        <tbody>
+          <tr><td>Tutti e sei gli enti</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td class="noi"><span class="si">✓</span></td></tr>
+          <tr><td>Lista fatta sul tuo locale</td><td><span class="no">—</span></td><td><span class="mezzo">solo igiene</span></td><td class="noi"><span class="si">✓</span></td></tr>
+          <tr><td>Legge e multa accanto a ogni voce</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td class="noi"><span class="si">✓</span></td></tr>
+          <tr><td>Avvisi prima delle scadenze</td><td><span class="no">—</span></td><td><span class="si">✓</span></td><td class="noi"><span class="si">✓</span></td></tr>
+          <tr><td>Registri di temperature e pulizie</td><td><span class="mezzo">a mano</span></td><td><span class="si">✓</span></td><td class="noi"><span class="si">✓</span></td></tr>
+          <tr><td>Link a tempo per l’ispettore</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td class="noi"><span class="si">✓</span></td></tr>
+          <tr><td>Si apre anche senza linea</td><td><span class="si">✓</span></td><td><span class="mezzo">dipende</span></td><td class="noi"><span class="si">✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · CHI L'HA FATTA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="etic">Chi l’ha fatta</div>
+    <div class="storia" style="margin-top:14px">
+      <p>«Ho un ristorante pizzeria in provincia di Padova. Prima ho portato la divisa da carabiniere: so come ragiona chi fa un controllo. Ho costruito quest’app per il mio locale, perché ero stanco di cercare fogli il sabato sera. Adesso la metto a disposizione di chi fa il mio stesso mestiere.»</p>
+      <div class="firma">Pierpaolo, ristoratore</div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · I TUOI DATI -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="etic">I tuoi documenti</div>
+    <h2 class="tit">Restano tuoi. Li vedi solo tu.</h2>
+    <div class="sicuri">
+      <div class="sic"><b>Sul telefono e online</b><p>Una copia sta sul telefono, così si apre anche senza linea. L’altra è online, collegata al tuo account Google.</p></div>
+      <div class="sic"><b>Se cambi telefono</b><p>Rientri con la tua Gmail e ritrovi tutto: documenti, scadenze, registri.</p></div>
+      <div class="sic"><b>Se un giorno smetti</b><p>Scarichi tutto con un tocco e te lo porti via. Nessun vincolo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · DOMANDE -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="etic">Domande frequenti</div>
+    <h2 class="tit">Quello che ci chiedono di più.</h2>
+    <div class="faq">
+      <details><summary>Sostituisce il mio consulente?</summary><p>No. EssereInRegola tiene in ordine i documenti e ti ricorda le scadenze, ma non li scrive al posto dei professionisti e non certifica che tu sia in regola. Il manuale HACCP, il DVR, le verifiche degli impianti restano lavoro del consulente e dei tecnici che ti seguono. Anzi, puoi dare al consulente l’accesso in sola lettura.</p></details>
+      <details><summary>Devo scaricarla da App Store o Google Play?</summary><p>No. La apri dal browser e la aggiungi alla schermata Home del telefono: da lì si apre come un’app vera. Va bene su iPhone, Android, computer.</p></details>
+      <details><summary>Funziona anche senza internet?</summary><p>Sì. I documenti restano anche sul telefono, così si aprono in cantina o dove il segnale non arriva. Quando torna la linea, l’app salva online da sola.</p></details>
+      <details><summary>Ho due locali. Posso gestirli tutti e due?</summary><p>Sì. Ogni locale ha la sua lista, i suoi documenti, le sue scadenze. Passi dall’uno all’altro con un tocco.</p></details>
+      <details><summary>Le leggi cambiano. L’app si aggiorna?</summary><p>Sì. Quando esce una norma che riguarda bar e ristoranti, l’app ti avvisa e ti spiega in parole semplici cosa cambia per il tuo locale.</p></details>
+      <details><summary>Quanto tempo ci vuole per cominciare?</summary><p>Rispondere alle domande sul locale richiede pochi minuti. Poi carichi i documenti quando hai tempo, anche un po’ alla volta: l’app ti mostra sempre cosa manca.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · CHIUSURA -->
+<section class="fine">
+  <div class="wrap">
+    <div class="etic" style="color:#a8aba5">EssereInRegola</div>
+    <h2 class="tit">Fai il ristoratore, non l’archivista.</h2>
+    <p class="intro">Al resto delle carte ci pensa l’app. Tu pensa ai clienti.</p>
+    <div class="azioni">
+      <a class="btn chiaro" href="app.html">Prova gratis</a>
+      <a class="btn vuoto" href="https://wa.me/393475185610" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 EssereInRegola</span>
+    <span><a href="app.html">Accedi</a> · <a href="https://wa.me/393475185610" target="_blank" rel="noopener">347 518 5610</a></span>
+  </div>
+</footer>
+
 <script>
-/* codici di accesso validi - per cambiarli basta modificare questa riga */
-var CODICI = ['FIONCO2026','PROVA2026'];
-
-/* chi ha gia' l'app installata sulla schermata Home entra diretto */
+/* chi ha l'app installata sulla schermata Home entra diretto */
 (function(){
-  var installata = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-  var gia = false;
-  try { gia = localStorage.getItem('eir_ok') === '1'; } catch(e){}
-  if (installata && gia) { location.replace('app.html'); }
+  var installata=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+  if(installata)location.replace('app.html');
 })();
-
-function apriCodice(){
-  var gia = false;
-  try { gia = localStorage.getItem('eir_ok') === '1'; } catch(e){}
-  if (gia) { location.href = 'app.html'; return; }
-  document.getElementById('mask').classList.add('on');
-  setTimeout(function(){ var c=document.getElementById('cod'); if(c) c.focus(); }, 60);
-}
-function chiudiCodice(){
-  document.getElementById('mask').classList.remove('on');
-  document.getElementById('err').classList.remove('on');
-}
-function verifica(){
-  var v = (document.getElementById('cod').value || '').trim().toUpperCase();
-  if (CODICI.indexOf(v) === -1){
-    document.getElementById('err').classList.add('on');
-    return;
-  }
-  try { localStorage.setItem('eir_ok','1'); } catch(e){}
-  location.href = 'app.html';
-}
 </script>
 </body>
 </html>

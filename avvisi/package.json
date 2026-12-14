@@ -4,7 +4,6 @@
   "type": "module",
   "description": "Controllo automatico delle scadenze: manda una notifica al giorno a chi ha scadenze vicine.",
   "dependencies": {
-    "firebase-admin": "^12.7.0",
-    "google-auth-library": "^9.15.0"
+    "firebase-admin": "^13.10.0"
   }
 }

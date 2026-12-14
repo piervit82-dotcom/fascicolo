@@ -191,6 +191,8 @@ body.sola-lettura [onclick^="openDocModal"],body.sola-lettura [onclick^="rispPro
 .acc-google:disabled{opacity:.7;cursor:default}
 .acc-dopo{margin-top:14px;background:none;border:none;color:#fff;font:inherit;font-size:15px;font-weight:600;text-decoration:underline;cursor:pointer;padding:8px}
 .lock p.acc-nota{max-width:420px;margin:22px 0 0;font-size:15px;font-weight:600;text-transform:none;letter-spacing:0;opacity:1;background:rgba(0,0,0,.18);border-radius:2px;padding:14px}
+.lock p.acc-priv a{color:inherit;text-decoration:underline}
+a.sm-btn{text-decoration:none;display:inline-flex;align-items:center}
 .lock p.acc-priv{max-width:420px;margin:18px 0 0;font-size:12.5px;font-weight:500;text-transform:none;letter-spacing:0;opacity:.75}
 .sync-stato{border-radius:2px;padding:11px 13px;font-size:14px;font-weight:700;margin:4px 0 12px;background:var(--bg)}
 .sync-stato.ok{color:#1d4634;background:#e3efe6}
@@ -1852,7 +1854,7 @@ function renderAccesso(){
     ${senzaLinea?`<p class="acc-nota">Per entrare serve la connessione. Appena torna la linea puoi accedere da qui.</p>`
       :`<button class="acc-google" onclick="entraGoogle()" ${SY.entrando||!SY.fb?'disabled':''}>${G}<span>${SY.entrando?'Sto entrando…':SY.fb?'Entra con Google':'Un momento…'}</span></button>`}
     ${ciSonoDati?`<button class="acc-dopo" onclick="SY.dopo=true;render()">Intanto apri i miei documenti</button>`:''}
-    <p class="acc-priv">Usiamo l’account solo per salvare i tuoi dati. Ognuno vede soltanto i propri.</p>
+    <p class="acc-priv">Usiamo l’account solo per salvare i tuoi dati. Ognuno vede soltanto i propri.<br>Entrando accetti le <a href="condizioni.html" target="_blank" rel="noopener">Condizioni d’uso</a> e confermi di aver letto l’<a href="privacy.html" target="_blank" rel="noopener">Informativa privacy</a>.</p>
   </div>`;
 }
 
@@ -3673,6 +3675,8 @@ function vSettings(){
   return topbar()+`<div class="wrap">
     <div class="sec-label" style="margin-top:6px">Account</div>
     ${vAccount()}
+    ${VISTA?'':`<div class="set-card"><h4>Privacy e condizioni</h4><p>Come trattiamo i tuoi dati. Cosa fa l’app, cosa non fa. Per scaricare i tuoi dati usa il backup qui sotto; per cancellare l’account scrivi a assistenza@essereinregola.it.</p>
+      <div class="row"><a class="sm-btn" href="privacy.html" target="_blank" rel="noopener">Informativa privacy</a><a class="sm-btn" href="condizioni.html" target="_blank" rel="noopener">Condizioni d’uso</a></div></div>`}
     ${vMieiClienti()}
     ${vConsulente()}
     <div class="sec-label">Il mio locale</div>

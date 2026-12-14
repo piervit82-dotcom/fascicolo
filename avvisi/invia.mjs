@@ -9,11 +9,23 @@
 // Variabili: FORZA=1 ignora ora e giorno (per le prove),
 //            SOLO_UID=xxx lavora su un solo account.
 // =========================================================
-import { initializeApp, applicationDefault } from 'firebase-admin/app';
+import { initializeApp } from 'firebase-admin/app';
+import { GoogleAuth } from 'google-auth-library';
 import { getFirestore } from 'firebase-admin/firestore';
 import { getMessaging } from 'firebase-admin/messaging';
 
-initializeApp({ credential: applicationDefault(), projectId: 'essereinregola' });
+// L'accesso arriva da GitHub tramite Google (federazione d'identità, senza chiavi).
+// firebase-admin non legge da solo questo tipo di accesso: glielo passo io.
+const auth = new GoogleAuth({ scopes: ['https://www.googleapis.com/auth/cloud-platform'] });
+const credenziale = {
+  async getAccessToken() {
+    const client = await auth.getClient();
+    const t = await client.getAccessToken();
+    const scade = client.credentials && client.credentials.expiry_date;
+    return { access_token: t.token, expires_in: scade ? Math.max(60, Math.floor((scade - Date.now()) / 1000)) : 3000 };
+  }
+};
+initializeApp({ credential: credenziale, projectId: 'essereinregola' });
 const db = getFirestore();
 const msg = getMessaging();
 

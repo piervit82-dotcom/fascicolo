@@ -1,0 +1,9 @@
+{
+  "name": "essereinregola-avvisi",
+  "private": true,
+  "type": "module",
+  "description": "Controllo automatico delle scadenze: manda una notifica al giorno a chi ha scadenze vicine.",
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}

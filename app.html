@@ -740,6 +740,9 @@ textarea{border-radius:2px!important;border:1.5px solid var(--ink)!important;bac
 .link-riga{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid var(--line2);background:var(--card);padding:12px 14px}
 .link-riga b{display:block;font-size:14.5px}.lr-stato{display:block;font-family:var(--mono);font-size:12px;margin-top:3px}.lr-stato.ok{color:var(--verde)}.lr-stato.rev,.lr-stato.scad{color:var(--ink3)}
 .lr-ap{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}.lr-az{display:flex;gap:6px}
+.avv-riga{border-top:1px solid var(--line2);padding:12px 0}
+.avv-riga b{display:block;font-size:15.5px}.avv-riga span{display:block;font-size:14px;color:var(--ink2);margin-top:3px}
+.avv-data{font-family:var(--mono);font-size:11.5px;color:var(--ink3);letter-spacing:.06em}
 .cas-stato{border:1px solid var(--line2);border-left:5px solid var(--verde);background:var(--card);padding:14px 16px;margin:4px 0 14px}
 .cas-stato b{display:block;font-size:17px}.cas-stato span{font-size:14px;color:var(--ink2)}
 .cas-stato.exp{border-left-color:var(--rosso)}.cas-stato.manca{border-left-color:var(--rosso)}.cas-stato.warn{border-left-color:var(--ambra)}
@@ -841,7 +844,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v38';
+const APP_VER='v39';
 const ENTI=[
  {id:'nas',sigla:'NAS · ULSS',nome:'Igienico-sanitario',
   nota:'Controlli ufficiali: Reg. UE 2017/625. Sanzioni HACCP: D.Lgs 193/2007 (1.000\u20136.000 \u20AC); rintracciabilit\u00E0: D.Lgs 190/2006; etichettatura/allergeni: D.Lgs 231/2017. NOVIT\u00C0: Accordo Stato-Regioni 10/09/2026 rep. 134/CSR (GU del 15/10/2026), nuove linee guida sui controlli ufficiali che sostituiscono quelle del 2013. Non aggiunge obblighi per te, ma la frequenza delle ispezioni ora tiene conto dello storico dei controlli e delle non conformit\u00E0 passate, le ispezioni sono di norma senza preavviso e il controllo va documentato per iscritto: chiedi sempre copia del verbale e tienila nello storico.',
@@ -1516,6 +1519,7 @@ async function dopoAccesso(user){
   await loadState();
   await caricaConsulenza(); // carica consulenti e clienti, poi ridisegna
   setTimeout(()=>{caricaLink()},4000); // pulisce da solo le copie dei link scaduti
+  setTimeout(()=>{rinnovaNotifiche()},6000); // tiene viva l'iscrizione alle notifiche
 }
 function caricaScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
 async function caricaFirebase(){
@@ -1539,6 +1543,7 @@ async function caricaFirebase(){
     },
     esci:()=>auth.signOut(),
     set:(s,id,d)=>col(s).doc(id).set(d),
+    tokenNotifiche:async(vapid,reg)=>{await caricaScript(b+'firebase-messaging-compat.js');const m=firebase.messaging();return m.getToken({vapidKey:vapid,serviceWorkerRegistration:reg});},
     del:(s,id)=>col(s).doc(id).delete(),
     tutti:async s=>{const q=await col(s).get();const m={};q.forEach(d=>{m[d.id]=d.data()});return m},
     listen:(s,cb)=>col(s).onSnapshot(q=>{
@@ -1884,7 +1889,7 @@ let S={locali:['Il mio locale'],locale:0,pin:'',screen:'home',ente:null,query:''
   loghi:[null],scadenze:[],discOk:false,lockMin:5,role:null,lastActive:Date.now(),prodotti:[],etStorico:[],etTab:'prodotti',lastBackup:null,bkDismissed:0,storMese:'',benvenutoFatto:false,listini:null,apiKey:'',profili:[],boll:[],bollLetti:[],bollData:'',bollAgg:'2026-12-01'};
 async function loadState(){
   const st=await dbGet('settings','app');
-  if(st){S.locali=st.locali||S.locali;S.pin=st.pin||'';S.punti=st.punti||[];S.aree=st.aree||[];if(st.societa)S.societa=st.societa;if(st.loghi)S.loghi=st.loghi;if(st.scadenze)S.scadenze=st.scadenze;S.discOk=!!st.discOk;S.lockMin=(st.lockMin!==undefined?st.lockMin:5);S.prodotti=st.prodotti||[];S.etStorico=st.etStorico||[];S.operatori=st.operatori||[];S.lastBackup=st.lastBackup||null;S.benvenutoFatto=!!st.benvenutoFatto;S.apiKey=st.apiKey||'';S.profili=st.profili||[];S.boll=st.boll||[];S.bollLetti=st.bollLetti||[];S.bollData=st.bollData||'';S.bollAgg=st.bollAgg||'';
+  if(st){S.locali=st.locali||S.locali;S.pin=st.pin||'';S.punti=st.punti||[];S.aree=st.aree||[];if(st.societa)S.societa=st.societa;if(st.loghi)S.loghi=st.loghi;if(st.scadenze)S.scadenze=st.scadenze;S.discOk=!!st.discOk;S.lockMin=(st.lockMin!==undefined?st.lockMin:5);S.prodotti=st.prodotti||[];S.etStorico=st.etStorico||[];S.operatori=st.operatori||[];S.lastBackup=st.lastBackup||null;S.benvenutoFatto=!!st.benvenutoFatto;S.apiKey=st.apiKey||'';S.profili=st.profili||[];S.boll=st.boll||[];S.bollLetti=st.bollLetti||[];S.bollData=st.bollData||'';S.bollAgg=st.bollAgg||'';S.notifOn=!!st.notifOn;S.notifOra=(st.notifOra!==undefined?st.notifOra:9);
     // migrazione: vecchio codice operatore unico -> un operatore generico sul primo locale
     if(st.opPin&&!S.operatori.length)S.operatori=[{id:uid(),nome:'Operatore',cognome:'',sigla:'OP',pin:st.opPin,locale:0}];}
   mergeBoll();
@@ -1916,7 +1921,7 @@ async function migrateSlots(){
   }
   if(changed)S.docs=await dbAll('docs');
 }
-const saveSettings=()=>dbPut('settings',{k:'app',locali:S.locali,pin:S.pin,punti:S.punti,aree:S.aree,societa:S.societa,loghi:S.loghi,scadenze:S.scadenze,discOk:S.discOk,operatori:S.operatori,lockMin:S.lockMin,prodotti:S.prodotti,etStorico:S.etStorico,lastBackup:S.lastBackup,benvenutoFatto:S.benvenutoFatto,apiKey:S.apiKey,profili:S.profili,boll:S.boll,bollLetti:S.bollLetti,bollData:S.bollData,bollAgg:S.bollAgg});
+const saveSettings=()=>dbPut('settings',{k:'app',locali:S.locali,pin:S.pin,punti:S.punti,aree:S.aree,societa:S.societa,loghi:S.loghi,scadenze:S.scadenze,discOk:S.discOk,operatori:S.operatori,lockMin:S.lockMin,prodotti:S.prodotti,etStorico:S.etStorico,lastBackup:S.lastBackup,benvenutoFatto:S.benvenutoFatto,apiKey:S.apiKey,profili:S.profili,boll:S.boll,bollLetti:S.bollLetti,bollData:S.bollData,bollAgg:S.bollAgg,notifOn:S.notifOn,notifOra:S.notifOra});
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -1982,6 +1987,7 @@ function render(){
   else if(S.screen==='rischi')app.innerHTML=vRischi();
   else if(S.screen==='richiami')app.innerHTML=vRichiami();
   else if(S.screen==='cassetta')app.innerHTML=vCassetta();
+  else if(S.screen==='avvisi')app.innerHTML=vAvvisi();
   else if(S.screen==='link')app.innerHTML=vLink();
   else if(S.screen==='settings')app.innerHTML=vSettings();
   if(VISTA)app.insertAdjacentHTML('afterbegin',barraVista());
@@ -2641,6 +2647,108 @@ function startControllo(eid){
 }
 
 
+
+/* =========================================================
+   v39 — NOTIFICHE DELLE SCADENZE
+   Il telefono si iscrive alle notifiche (Firebase Cloud
+   Messaging). Ogni ora un controllo automatico su GitHub legge
+   le scadenze di chi ha scelto quell'ora e manda UNA notifica
+   con quelle a 30 giorni, 7 giorni, oggi e scadute da 7 giorni.
+   Le notifiche mandate restano in utenti/{uid}/avvisi.
+   ========================================================= */
+const VAPID_KEY='';
+function notifSupporto(){
+  const ua=navigator.userAgent||'';
+  const d={ios:/iPhone|iPod|iPad/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)};
+  const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  if(!('serviceWorker' in navigator)||!('Notification' in window)||!('PushManager' in window)){
+    if(d.ios&&!standalone)return 'installa';
+    return 'no';
+  }
+  if(d.ios&&!standalone)return 'installa';
+  return 'ok';
+}
+function notifTokenId(t){let h=0;for(let i=0;i<t.length;i++){h=(h*31+t.charCodeAt(i))|0}return 't'+(h>>>0).toString(36)+t.length}
+async function attivaNotifiche(){
+  if(!SY.uid||!SY.fb)return toast('Per le notifiche entra prima con il tuo account Google');
+  if(!VAPID_KEY)return toast('Le notifiche si accendono fra poco: sto finendo di prepararle');
+  const sup=notifSupporto();
+  if(sup!=='ok')return render();
+  let perm=Notification.permission;
+  if(perm!=='granted')perm=await Notification.requestPermission();
+  if(perm!=='granted'){S.notifNegate=true;render();return}
+  try{
+    S.notifAttendo=true;render();
+    const reg=await navigator.serviceWorker.ready;
+    const token=await SY.fb.tokenNotifiche(VAPID_KEY,reg);
+    if(!token)throw new Error('nessun token');
+    await SY.fb.set('notifiche',notifTokenId(token),{token,dev:DEV,disp:navigator.userAgent.slice(0,120),ts:Date.now(),attivo:true});
+    localStorage.setItem('eir_notif_tok',token);
+    S.notifOn=true;if(S.notifOra===undefined)S.notifOra=9;saveSettings();
+    reg.showNotification('Notifiche attive',{body:'Ti avviso io quando qualcosa sta per scadere, alle '+S.notifOra+':00.',icon:'./icon-192.png',tag:'prova'});
+    toast('Notifiche attive');
+  }catch(e){console.warn('Notifiche:',e);toast('Non sono riuscito ad attivarle: riprova fra un momento')}
+  S.notifAttendo=false;render();
+}
+async function spegniNotifiche(){
+  S.notifOn=false;saveSettings();
+  const t=localStorage.getItem('eir_notif_tok');
+  if(t&&SY.fb){try{await SY.fb.set('notifiche',notifTokenId(t),{token:t,dev:DEV,ts:Date.now(),attivo:false})}catch(e){}}
+  toast('Notifiche spente');render();
+}
+function notifOra(v){S.notifOra=parseInt(v,10);saveSettings();toast('Ti avviso alle '+S.notifOra+':00');render();}
+// ad ogni apertura rinnovo l'iscrizione, perché il telefono a volte la cambia da solo
+async function rinnovaNotifiche(){
+  try{
+    if(!S.notifOn||!VAPID_KEY||!SY.uid||!SY.fb||notifSupporto()!=='ok'||Notification.permission!=='granted')return;
+    const reg=await navigator.serviceWorker.ready;
+    const token=await SY.fb.tokenNotifiche(VAPID_KEY,reg);
+    if(token&&token!==localStorage.getItem('eir_notif_tok')){
+      await SY.fb.set('notifiche',notifTokenId(token),{token,dev:DEV,disp:navigator.userAgent.slice(0,120),ts:Date.now(),attivo:true});
+      localStorage.setItem('eir_notif_tok',token);
+    }
+  }catch(e){console.warn('Rinnovo notifiche:',e)}
+}
+function vNotifiche(){
+  const sup=notifSupporto(),on=S.notifOn&&typeof Notification!=='undefined'&&Notification.permission==='granted';
+  const ore=[7,8,9,10,11,12,14,16,18,20];
+  let corpo;
+  if(!SY.uid)corpo=`<p>Per ricevere gli avvisi delle scadenze entra prima con il tuo account Google, qui sopra.</p>`;
+  else if(sup==='installa')corpo=`<p>Su iPhone le notifiche arrivano solo se l’app è sulla schermata Home. Fai così:</p>${passiInstalla()}<p>Poi apri EssereInRegola dall’icona e torna qui.</p>`;
+  else if(sup==='no')corpo=`<p>Questo browser non riceve notifiche. Le scadenze restano comunque nello Scadenziario.</p>`;
+  else if(S.notifNegate||(typeof Notification!=='undefined'&&Notification.permission==='denied'))corpo=`<p>Le notifiche sono bloccate per questa app. Per sbloccarle apri le impostazioni del telefono, cerca EssereInRegola o il browser, poi consenti le notifiche. Dopo torna qui e tocca di nuovo «Attiva».</p>
+    <div class="row"><button class="sm-btn green" onclick="S.notifNegate=false;attivaNotifiche()">Attiva le notifiche</button></div>`;
+  else if(!on)corpo=`<ol class="rich-passi">
+      <li>Tocca <b>Attiva le notifiche</b> e consenti quando il telefono te lo chiede.</li>
+      <li>Ogni mattina controllo io tutte le scadenze: documenti, scadenze aggiunte a mano, cassetta di pronto soccorso.</li>
+      <li>Ti avviso 30 giorni prima, 7 giorni prima e il giorno stesso. Se qualcosa resta scaduto, te lo ricordo dopo una settimana.</li>
+      <li>Al massimo una notifica al giorno, con tutto dentro: niente disturbo.</li></ol>
+    <div class="row"><button class="sm-btn green" onclick="attivaNotifiche()" ${S.notifAttendo?'disabled':''}>${S.notifAttendo?'Un momento…':'Attiva le notifiche'}</button></div>`;
+  else corpo=`<p>Sono attive su questo dispositivo. Ti scrivo solo nei giorni in cui c’è qualcosa da fare.</p>
+    <div class="f-group" style="margin-top:10px"><label>A che ora</label>
+      <select onchange="notifOra(this.value)">${ore.map(o=>`<option value="${o}" ${S.notifOra===o?'selected':''}>${o}:00</option>`).join('')}</select></div>
+    <div class="row"><button class="sm-btn" onclick="go('avvisi')">Avvisi arrivati</button><button class="sm-btn" onclick="spegniNotifiche()">Spegni</button></div>`;
+  return `<div class="set-card"><h4>Avvisi delle scadenze</h4>${corpo}</div>`;
+}
+async function caricaAvvisi(){
+  try{const m=await SY.fb.tutti('avvisi');S.avvisi=Object.entries(m).map(([id,v])=>({id,...v})).sort((a,b)=>(b.ts||0)-(a.ts||0));}
+  catch(e){S.avvisi=S.avvisi||[]}
+  if(S.screen==='avvisi')render();
+}
+function vAvvisi(){
+  if(S.avvisi===undefined){S.avvisi=null;caricaAvvisi();}
+  const l=S.avvisi||[];
+  return topbar()+`<div class="page-head"><button class="back-btn" onclick="go('settings')">&#8592; Impostazioni</button><h2>Avvisi arrivati</h2>
+    <div class="ph-meta">Le notifiche che ti ho mandato, dalla più recente.</div></div>
+  <div class="wrap">${S.avvisi===null?'<p class="rs-avviso">Un momento…</p>':!l.length?'<div class="empty"><b>Nessun avviso, per ora.</b><br>Quando qualcosa sta per scadere, la notifica compare anche qui.</div>'
+    :l.map(a=>`<div class="avv-riga"><div class="avv-data">${a.giorno?fmtDate(a.giorno):''}</div><b>${esc(a.titolo||'')}</b>${(a.voci||[]).map(v=>`<span>${esc(v)}</span>`).join('')}</div>`).join('')}
+    <button class="btn primary" style="width:100%;margin-top:14px" onclick="go('scadenze')">Apri lo Scadenziario</button></div>`+navBar();
+}
+// la notifica toccata apre lo Scadenziario
+function vaiDaNotifica(){
+  try{const q=new URLSearchParams(location.search);if(q.get('vai')==='scadenze'){history.replaceState(null,'',location.pathname);go('scadenze');}}catch(e){}
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.vai==='scadenze')go('scadenze')});
 /* =========================================================
    v38 — CASSETTA DI PRONTO SOCCORSO
    Contenuto minimo del DM 388/2003: allegato 1 (cassetta, da 3
@@ -2714,7 +2822,7 @@ function cassettaScadenze(){
       if(v.sc&&x.ok&&x.scad)out.push({kind:'cas',key:loc+'|'+v.id,nome:'Cassetta pronto soccorso: '+v.t,data:x.scad,locale:loc,st:scadStatoDate(x.scad)});});
     // controllo periodico: uno al mese
     const base=c.ultimo||'';
-    if(base){const d=new Date(base+'T00:00:00');d.setMonth(d.getMonth()+1);const ds=d.toISOString().slice(0,10);
+    if(base){const[aa,mm,gg]=base.split('-').map(Number);const ds=new Date(Date.UTC(aa,mm,gg)).toISOString().slice(0,10);
       out.push({kind:'cas',key:loc+'|controllo',nome:'Cassetta pronto soccorso: controllo del mese',data:ds,locale:loc,st:ds<oggiISO()?'exp':(((new Date(ds+'T00:00:00')-new Date(oggiISO()+'T00:00:00'))/86400000)<=7?'warn':'ok')});}
   });
   return out;
@@ -3865,6 +3973,7 @@ function vSettings(){
   return topbar()+`<div class="wrap">
     <div class="sec-label" style="margin-top:6px">Account</div>
     ${vAccount()}
+    ${VISTA?'':vNotifiche()}
     ${VISTA?'':`<div class="set-card"><h4>Privacy e condizioni</h4><p>Come trattiamo i tuoi dati. Cosa fa l’app, cosa non fa. Per scaricare i tuoi dati usa il backup qui sotto; per cancellare l’account scrivi a assistenza@essereinregola.it.</p>
       <div class="row"><a class="sm-btn" href="privacy.html" target="_blank" rel="noopener">Informativa privacy</a><a class="sm-btn" href="condizioni.html" target="_blank" rel="noopener">Condizioni d’uso</a></div></div>`}
     ${vMieiClienti()}
@@ -4431,6 +4540,7 @@ function bindNav(){}
   startLockWatch();
   render();
   riprendiIspettore();
+  vaiDaNotifica();
   avviaOnline();
   try{ caricaBollettino(); }catch(e){}
   // dopo un aggiornamento lo dico con un messaggio breve

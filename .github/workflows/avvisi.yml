@@ -1,0 +1,45 @@
+# Controllo automatico delle scadenze di EssereInRegola.
+# Parte ogni ora: manda la notifica a chi ha scelto quell'ora.
+name: Avvisi delle scadenze
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+    inputs:
+      forza:
+        description: 'Prova: manda subito, senza guardare ora e giorno'
+        type: boolean
+        default: false
+      uid:
+        description: 'Prova su un solo account (uid), facoltativo'
+        type: string
+        default: ''
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: avvisi
+  cancel-in-progress: false
+jobs:
+  avvisi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Accesso a Firebase senza password
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: 'projects/754454381840/locations/global/workloadIdentityPools/github/providers/fascicolo'
+          service_account: 'avvisi-scadenze@essereinregola.iam.gserviceaccount.com'
+      - name: Preparo il controllo
+        working-directory: avvisi
+        run: npm install --no-audit --no-fund
+      - name: Controllo le scadenze e mando le notifiche
+        working-directory: avvisi
+        env:
+          FORZA: ${{ inputs.forza && '1' || '0' }}
+          SOLO_UID: ${{ inputs.uid }}
+        run: node invia.mjs

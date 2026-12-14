@@ -10,7 +10,7 @@
    I dispositivi scaricheranno la nuova versione e cancelleranno
    la cache vecchia al riavvio successivo.
    ========================================================= */
-const CACHE = 'inregola-v38';
+const CACHE = 'inregola-v39';
 const ASSETS = [
   './',
   './index.html',
@@ -97,6 +97,40 @@ self.addEventListener('fetch', e => {
         return res;
       }).catch(() => cached); // offline: ripiego sulla cache
       return cached || fromNet;
+    })
+  );
+});
+
+/* =========================================================
+   v39 — NOTIFICHE DELLE SCADENZE
+   Il controllo del mattino manda una notifica sola con le
+   scadenze del giorno. Toccandola si apre lo Scadenziario.
+   ========================================================= */
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { notification: { body: e.data ? e.data.text() : '' } }; }
+  const n = d.notification || {};
+  const dati = d.data || {};
+  const titolo = n.title || dati.titolo || 'EssereInRegola';
+  const opz = {
+    body: n.body || dati.testo || 'Hai delle scadenze da guardare.',
+    icon: n.icon || './icon-192.png',
+    badge: './icon-192.png',
+    tag: n.tag || dati.tag || 'scadenze',
+    data: { url: dati.url || (d.fcmOptions && d.fcmOptions.link) || './app.html?vai=scadenze' }
+  };
+  e.waitUntil(self.registration.showNotification(titolo, opz));
+});
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || './app.html?vai=scadenze';
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(lista => {
+      for (const c of lista) {
+        if (c.url.indexOf('app.html') !== -1 && 'focus' in c) { c.postMessage({ vai: 'scadenze' }); return c.focus(); }
+      }
+      return self.clients.openWindow(url);
     })
   );
 });

@@ -3,7 +3,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>EssereInRegola · Documenti e norme pronti per ogni controllo</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#136b4a">
@@ -797,6 +797,16 @@ textarea{border-radius:2px!important;border:1.5px solid var(--ink)!important;bac
   .modal{border-radius:2px;border:2px solid var(--ink)}
   .fab{bottom:34px}
 }
+
+/* niente scivolamenti di lato né rimpicciolimenti strani su iPhone */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
+body{touch-action:pan-y pinch-zoom}
+/* pulsante Carica documento: sempre sopra la barra, anche su iPhone con la striscia in basso */
+.fab{width:auto;height:48px;padding:0 18px 0 15px;gap:9px;font-family:inherit;font-size:15px;font-weight:600;letter-spacing:0;
+  right:16px;bottom:calc(84px + env(safe-area-inset-bottom));border-radius:2px;box-shadow:0 4px 14px rgba(20,40,30,.28)}
+.fab span{white-space:nowrap}
+#app{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+@media (min-width:920px){.fab{bottom:34px;right:34px;height:54px;font-size:16px;padding:0 22px 0 18px}}
 </style>
 <script src="qrcode.js"></script>
 </head>
@@ -844,7 +854,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v39';
+const APP_VER='v40';
 const ENTI=[
  {id:'nas',sigla:'NAS · ULSS',nome:'Igienico-sanitario',
   nota:'Controlli ufficiali: Reg. UE 2017/625. Sanzioni HACCP: D.Lgs 193/2007 (1.000\u20136.000 \u20AC); rintracciabilit\u00E0: D.Lgs 190/2006; etichettatura/allergeni: D.Lgs 231/2017. NOVIT\u00C0: Accordo Stato-Regioni 10/09/2026 rep. 134/CSR (GU del 15/10/2026), nuove linee guida sui controlli ufficiali che sostituiscono quelle del 2013. Non aggiunge obblighi per te, ma la frequenza delle ispezioni ora tiene conto dello storico dei controlli e delle non conformit\u00E0 passate, le ispezioni sono di norma senza preavviso e il controllo va documentato per iscritto: chiedi sempre copia del verbale e tienila nello storico.',
@@ -2035,7 +2045,7 @@ function navBar(){
   const n=[['home',ICO.archivio,'Home'],['registri',ICO.registri,'Registri'],['profilo',ICO.locale,'Locale'],['scadenze',ICO.scadenze,'Scadenze'],['settings',ICO.settings,'Impostazioni']];
   return `<div class="bottom-nav">${n.map(([id,ico,lab])=>
     `<button class="${S.screen===id?'active':''}" onclick="go('${id}')"><span class="n-ico">${ico}</span>${lab}</button>`).join('')}</div>
-  ${(S.screen==='home'||S.screen==='scadenze')?'<button class="fab" onclick="openDocModal()" aria-label="Aggiungi un documento">+</button>':''}`;
+  ${(S.screen==='home'||S.screen==='scadenze')?'<button class="fab" onclick="openDocModal()" aria-label="Carica un documento"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="M9 14l3-3 3 3"/></svg><span>Carica documento</span></button>':''}`;
 }
 
 /* ---------- home ---------- */

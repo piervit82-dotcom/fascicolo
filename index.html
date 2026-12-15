@@ -213,6 +213,57 @@ footer a:hover{color:#fff}
 .vid .gioca i{width:30px;height:30px;border-radius:50%;background:var(--verde);display:grid;place-items:center}
 .vid.va .gioca{display:none}
 @media(min-width:1000px){.vid-r{grid-template-columns:1fr 310px;gap:70px}.vid{width:310px}}
+
+/* fasce dei controlli */
+.fasce-t{margin-top:34px}
+.fasce{display:grid;gap:12px;margin-top:12px}
+.fascia{background:var(--card);border:1px solid var(--line2);border-left:5px solid var(--verde);padding:20px 20px 18px;border-radius:2px}
+.fascia b{display:block;font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--verde)}
+.fascia p{font-size:15.5px;line-height:1.45;margin-top:10px;color:var(--ink)}
+.fascia span{display:block;font-family:var(--mono);font-size:11.5px;color:var(--ink3);margin-top:10px;letter-spacing:.03em;line-height:1.4}
+/* scadenze */
+.chips-t{font-size:15px;font-weight:700;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;max-width:520px}
+.chips span{font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line2);padding:6px 11px;border-radius:999px;color:var(--ink)}
+/* cosa fa per te */
+.funz{display:grid;gap:44px;margin-top:34px}
+.f{display:grid;gap:22px;align-items:center}
+.f h3{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.f p{font-size:16.5px;color:var(--ink2);margin-top:10px;max-width:480px}
+.f .telefono{width:min(250px,66vw)}
+/* giorno del controllo */
+.ctrl-l .r{display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:start}
+.ctrl-l .r>div{padding:0;border:0}
+.ctrl-l .r b{margin-top:2px}
+.ctrl-l .r i{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff;font-style:normal}
+.ctrl-testo{margin-top:20px;font-size:16px;line-height:1.5;color:#e3ebe6;border-left:3px solid #a9c4b5;padding-left:14px}
+/* sempre aggiornata */
+.agg{background:var(--card);border:1px solid var(--line2);border-top:4px solid var(--verde);padding:24px 22px;margin-top:22px;border-radius:2px}
+.agg p{font-size:17px;line-height:1.5}
+.agg .reg{margin-top:14px;font-size:15px;color:var(--ink2)}
+.agg .reg b{color:var(--verde)}
+/* dati protetti */
+.prot{display:grid;gap:12px;margin-top:26px}
+.pr{display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-content:start;background:var(--card);border:1px solid var(--line2);padding:18px;border-radius:2px}
+.pr i{width:44px;height:44px;border-radius:12px;background:rgba(29,70,52,.09);color:var(--verde);display:grid;place-items:center;font-style:normal;grid-row:span 2}
+.pr b{font-size:17px;font-weight:800;letter-spacing:-.015em}
+.pr p{font-size:15px;color:var(--ink2);margin-top:4px}
+.prot-nota{font-size:14px;color:var(--ink3);margin-top:14px}
+.prot-nota a{color:var(--verde)}
+/* garanzia */
+.gar{background:var(--card);border:2px solid var(--verde);padding:24px 22px;margin-top:22px;border-radius:2px}
+.gar p{font-size:17px;line-height:1.5}
+.gar .no{font-size:14.5px;color:var(--ink2);margin-top:12px}
+@media(min-width:760px){
+  .fasce{grid-template-columns:repeat(3,1fr)}
+  .prot{grid-template-columns:repeat(2,1fr)}
+  .f{grid-template-columns:1fr 280px;gap:60px}
+  .f:nth-child(even){grid-template-columns:280px 1fr}
+  .f:nth-child(even) .telefono{order:-1}
+  .f .telefono{width:280px}
+  .f h3{font-size:28px}
+}
+@media(min-width:1000px){.prot{grid-template-columns:repeat(4,1fr)}.pr{grid-template-columns:1fr;gap:12px}.pr i{grid-row:auto}}
 </style>
 </head>
 <body>
@@ -236,7 +287,7 @@ footer a:hover{color:#fff}
       <div class="etic rosso">Per bar, ristoranti e pizzerie</div>
       <h1 style="margin-top:14px">Il controllo arriva sempre nel momento peggiore.</h1>
       <p class="scena">Sala piena, clienti che aspettano: tu devi fermarti a cercare documenti.</p>
-      <p class="sol">Con EssereInRegola dai all’ispettore un tablet o un link: i documenti li consulta da solo, tu torni al lavoro.</p>
+      <p class="sol">Con EssereInRegola i documenti sono già pronti, divisi per ente. Li mostri dal telefono, da un tablet o con un link, senza correre a cercarli.</p>
       <div class="azioni">
         <a class="btn pieno" href="app.html">Prova gratis</a>
         <a class="btn vuoto" href="app.html?esempio">Guarda un locale di esempio</a>
@@ -262,27 +313,31 @@ footer a:hover{color:#fff}
   </div>
 </div>
 
-<!-- 3 · QUANTO COSTA UN FOGLIO -->
+<!-- 3 · QUANTO COSTA UN DOCUMENTO -->
 <section>
   <div class="wrap">
     <div class="etic rosso">Quanto costa un documento che manca</div>
-    <h2 class="tit">La multa non arriva per la cucina sporca. Arriva per il documento che non trovi.</h2>
-    <p class="intro">Sono le cifre scritte nelle leggi. Nell’app le trovi accanto a ogni documento, così sai sempre cosa rischi e cosa ti manca.</p>
+    <h2 class="tit">Basta un documento che manca per prendere una multa.</h2>
+    <p class="intro">Anche con la cucina in perfetto ordine, un documento obbligatorio che non c’è ha la sua sanzione. Qui sotto trovi alcune delle cifre previste dalla legge. Nell’app le vedi accanto a ogni documento, così sai sempre cosa rischi.</p>
     <div class="multe">
       <div class="multa"><div class="cosa">Manuale HACCP che manca</div><div class="euro"><small>da</small>1.000 €</div><div class="legge">fino a 6.000 € · D.Lgs 193/2007</div></div>
       <div class="multa"><div class="cosa">Allergeni non indicati al cliente</div><div class="euro"><small>da</small>3.000 €</div><div class="legge">fino a 24.000 € · D.Lgs 231/2017</div></div>
       <div class="multa"><div class="cosa">Documento di valutazione dei rischi che manca</div><div class="euro"><small>da</small>3.559 €</div><div class="legge">oppure l’arresto · D.Lgs 81/2008</div></div>
       <div class="multa"><div class="cosa">Cassetta di pronto soccorso incompleta</div><div class="euro"><small>da</small>1.067 €</div><div class="legge">fino a 5.695 € · D.Lgs 81/2008</div></div>
     </div>
-    <div class="dato">
-      <b>45.762</b>
-      <p>ispezioni dei Carabinieri del NAS nel 2025, in tutti i settori. Più di 23.000 sanzioni amministrative.<span>Fonte: bilancio dell’attività NAS 2025, Ministero della Salute</span></p>
+    <div class="fasce-t etic">I controlli, in numeri</div>
+    <div class="fasce">
+      <div class="fascia"><b>45.762</b><p>ispezioni dei Carabinieri del NAS nel 2025, in tutti i settori, con 23.397 sanzioni amministrative.</p><span>Fonte: bilancio dell’attività NAS 2025, Ministero della Salute</span></div>
+      <div class="fascia"><b>71,9%</b><p>delle 97.349 ispezioni concluse nel 2025 da Ispettorato del Lavoro, INPS e INAIL ha riscontrato irregolarità, in tutti i settori.</p><span>Fonte: rapporto annuale sulla vigilanza 2025, Ispettorato Nazionale del Lavoro</span></div>
+      <div class="fascia"><b>Circa 1 milione</b><p>di interventi della Guardia di Finanza da gennaio 2025 a maggio 2026, in tutti i settori.</p><span>Fonte: bilancio operativo della Guardia di Finanza, 23/06/2026</span></div>
     </div>
     <div class="vid-r">
       <div>
         <div class="etic rosso">Il documento scaduto che non sapevi</div>
-        <h3>Decine di scadenze. Te le ricorda l’app, prima che diventino una multa.</h3>
-        <p>L’estintore da revisionare, il DURC, il corso da rinnovare: in rosso quello che è scaduto, in giallo quello che scade presto. La notifica ti arriva 30 giorni prima, 7 giorni prima e il giorno stesso.</p>
+        <h3>Decine di scadenze. L’app te le ricorda prima che diventino una multa.</h3>
+        <p>In rosso quello che è scaduto, in giallo quello che scade entro 60 giorni. La notifica sul telefono ti arriva tre volte: 30 giorni prima, 7 giorni prima, il giorno stesso.</p>
+        <div class="chips-t">Alcune delle scadenze che l’app tiene d’occhio:</div>
+        <div class="chips"><span>Revisione degli estintori</span><span>DURC</span><span>Corso HACCP</span><span>Corso sicurezza dei lavoratori</span><span>Corso antincendio</span><span>Corso primo soccorso</span><span>Aggiornamento RLS</span><span>Visite mediche dei dipendenti</span><span>Verifica dell’impianto di terra</span><span>Verifica del registratore telematico</span><span>Pulizia di cappe e canne fumarie</span><span>Disinfestazione</span><span>Polizza RC</span><span>Polizza catastrofale</span><span>Abbonamento SIAE</span></div>
       </div>
       <div class="vid"><video src="video/video-scadenze.mp4" poster="video/video-scadenze.jpg" playsinline preload="none" aria-label="il documento scaduto che non sapevi"></video><button class="gioca" type="button" aria-label="Guarda il video: il documento scaduto che non sapevi"><span><i><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="#fff"/></svg></i>Guarda il video</span></button></div>
     </div>
@@ -293,8 +348,8 @@ footer a:hover{color:#fff}
 <section style="padding-top:0">
   <div class="wrap">
     <div class="etic verde">Non solo HACCP</div>
-    <h2 class="tit">Nel tuo locale non entra solo il NAS. Entrano in sei.</h2>
-    <p class="intro">Le altre app si fermano all’igiene. EssereInRegola tiene tutto quello che chiedono gli enti che possono controllarti. Accanto a ogni documento c’è scritta la legge che lo chiede.</p>
+    <h2 class="tit">Sei enti possono controllare il tuo locale.</h2>
+    <p class="intro">Possono arrivare da soli, ognuno in un giorno diverso, oppure insieme in un controllo congiunto: per esempio il NAS con l’Ispettorato del Lavoro. Le app per l’HACCP pensano soprattutto all’igiene. EssereInRegola raccoglie i documenti che chiedono tutti, ognuno con accanto la legge che lo richiede.</p>
     <div class="enti">
       <div class="ente"><span class="num">01</span><h3>NAS e ULSS</h3><p>Manuale HACCP, attestati, registri di temperature e pulizie, allergeni, fornitori.</p></div>
       <div class="ente"><span class="num">02</span><h3>Vigili del Fuoco</h3><p>Registro antincendio, estintori, impianti, piano di emergenza.</p></div>
@@ -314,15 +369,36 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- 5 · COME FUNZIONA -->
+<!-- 5 · COSA FA PER TE -->
 <section id="come" style="padding-top:0">
   <div class="wrap">
-    <div class="etic verde">Come funziona</div>
-    <h2 class="tit">Tre passi. Poi il tuo locale ha il suo fascicolo.</h2>
-    <div class="passi">
-      <div class="passo"><span class="n">PASSO 01</span><h3>Rispondi a qualche domanda sul tuo locale</h3><p>Hai dipendenti? Fai la frittura? Hai il plateatico? L’app toglie dalla lista quello che non ti riguarda.</p></div>
-      <div class="passo"><span class="n">PASSO 02</span><h3>Fotografa i documenti, uno alla volta</h3><p>L’app ti dice da dove partire. Basta una foto: ogni documento va sotto l’ente giusto e vedi subito cosa ti manca.</p></div>
-      <div class="passo"><span class="n">PASSO 03</span><h3>Ricevi gli avvisi sul telefono</h3><p>Corsi, estintori, DURC, polizze: una notifica 30 giorni prima, 7 giorni prima e il giorno stesso. Non dopo.</p></div>
+    <div class="etic verde">Cosa fa per te</div>
+    <h2 class="tit">Tutto quello che serve per un controllo, in un’app sola.</h2>
+    <div class="funz">
+      <div class="f">
+        <div><div class="etic verde">La tua lista</div><h3>Una lista fatta sul tuo locale.</h3><p>Rispondi a qualche domanda: hai dipendenti, fai la frittura, hai il plateatico. L’app toglie quello che non ti riguarda e ti spiega perché. Se il locale cambia, la lista cambia con lui.</p></div>
+        <div class="telefono"><img src="img/f-profilo.jpg?v=1" alt="Le domande sul locale nell'app" width="390" height="844" loading="lazy"></div>
+      </div>
+      <div class="f">
+        <div><div class="etic verde">Il prossimo passo</div><h3>Ti dice da dove partire.</h3><p>Ogni volta che apri l’app trovi il prossimo documento da caricare, con la spiegazione di cos’è. Basta una foto: il documento va da solo sotto l’ente giusto.</p></div>
+        <div class="telefono"><img src="img/app-home.jpg?v=3" alt="La Home dell'app con il prossimo documento da caricare" width="390" height="844" loading="lazy"></div>
+      </div>
+      <div class="f">
+        <div><div class="etic verde">La legge accanto</div><h3>Ogni documento con la sua legge.</h3><p>Per ogni voce trovi cos’è in parole semplici, la norma che la chiede, la multa prevista. Sai sempre cosa rischi, senza dover chiedere a nessuno.</p></div>
+        <div class="telefono"><img src="img/f-ente.jpg?v=1" alt="Un ente nell'app, con la norma e la sanzione di ogni documento" width="390" height="844" loading="lazy"></div>
+      </div>
+      <div class="f">
+        <div><div class="etic verde">Le scadenze</div><h3>Niente più date dimenticate.</h3><p>Tutte le scadenze dei tuoi documenti in una pagina sola, divise tra scadute, in arrivo, in regola. Prima che scadano ti arriva la notifica sul telefono.</p></div>
+        <div class="telefono"><img src="img/f-scadenze.jpg?v=1" alt="Lo scadenziario dell'app" width="390" height="844" loading="lazy"></div>
+      </div>
+      <div class="f">
+        <div><div class="etic verde">I registri</div><h3>Temperature e pulizie dal telefono.</h3><p>Segni le temperature di frigoriferi e celle in pochi secondi. Segni le pulizie fatte, con il nome di chi le ha fatte. Niente più fogli appesi in cucina da compilare a fine giornata.</p></div>
+        <div class="telefono"><img src="img/f-registri.jpg?v=1" alt="I registri delle temperature nell'app" width="390" height="844" loading="lazy"></div>
+      </div>
+      <div class="f">
+        <div><div class="etic verde">Tutto in ordine</div><h3>Vedi subito cosa ti manca.</h3><p>I documenti sono divisi per ente, con la percentuale di quelli già pronti. Se hai più locali, ognuno ha la sua lista. Quando serve, stampi o invii lo stato del locale con un tocco.</p></div>
+        <div class="telefono"><img src="img/f-documenti.jpg?v=1" alt="I documenti divisi per ente, con la percentuale di quelli pronti" width="390" height="844" loading="lazy"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -333,13 +409,13 @@ footer a:hover{color:#fff}
     <div class="ctrl-g" style="margin-top:0">
       <div>
         <div class="etic verde">Provala adesso</div>
-        <h2 class="tit">Guardala piena, prima di riempirla.</h2>
-        <p class="intro">Abbiamo preparato una trattoria di esempio con i documenti già caricati, le scadenze, i registri delle temperature e la cassetta di pronto soccorso. Apri, tocca tutto, prova il controllo: non rompi niente e non serve registrarsi.</p>
+        <h2 class="tit">Prova un locale già pronto.</h2>
+        <p class="intro">Abbiamo preparato un locale di esempio, la Trattoria Da Mario. Dentro trovi già i documenti caricati, le scadenze, i registri delle temperature, la cassetta di pronto soccorso. I dati sono finti: puoi aprire tutto e provare anche la Modalità controllo, senza registrarti e senza paura di rovinare qualcosa.</p>
         <div class="azioni" style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px">
           <a class="btn pieno" href="app.html?esempio">Apri il locale di esempio</a>
         </div>
       </div>
-      <div class="telefono"><img src="img/app-home.jpg?v=3" alt="La pagina principale dell'app: documenti pronti, il prossimo passo da fare e il pulsante per il controllo" width="390" height="844"></div>
+      <div class="telefono"><img src="img/f-esempio.jpg?v=1" alt="Il locale di esempio Trattoria Da Mario, con i dati finti già caricati" width="390" height="844"></div>
     </div>
   </div>
 </section>
@@ -347,18 +423,18 @@ footer a:hover{color:#fff}
 <!-- 6 · IL GIORNO DEL CONTROLLO -->
 <section class="controllo">
   <div class="wrap">
-    <div class="etic">Il giorno del controllo</div>
-    <h2 class="tit">Entra l’ispettore. Tu non molli la sala.</h2>
-    <div class="ctrl-g">
+    <div class="ctrl-g" style="margin-top:0">
       <div>
-        <div class="ctrl-l">
-          <div><b>Modalità controllo</b><span>Scegli chi sta controllando: l’app mostra solo i documenti che chiede quell’ente.</span></div>
-          <div><b>Link per l’ispettore</b><span>Lo apri su un tablet o glielo mandi sul telefono. Vede solo i documenti che scegli tu e non può cambiare niente. Il link si chiude da solo.</span></div>
-          <div><b>Il tuo consulente</b><span>Gli dai accesso in sola lettura: vede i documenti senza che tu debba mandargli niente.</span></div>
+        <div class="etic">Il giorno del controllo</div>
+        <h2 class="tit">Arriva l’ispettore. I documenti sono già pronti.</h2>
+        <div class="ctrl-l" style="margin-top:26px">
+          <div class="r"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></i><div><b>Modalità controllo</b><span>Scegli chi sta controllando: l’app mostra solo i documenti che chiede quell’ente, ognuno con la sua legge.</span></div></div>
+          <div class="r"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></i><div><b>Link per l’ispettore</b><span>Puoi far vedere i documenti dal tuo telefono, su un tablet o con un link. L’ispettore vede solo quelli che scegli tu e non può modificarli. Il link scade da solo.</span></div></div>
+          <div class="r"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i><div><b>Il tuo consulente</b><span>Gli dai l’accesso in sola lettura: vede i tuoi documenti senza che tu debba mandargli niente. L’accesso lo togli quando vuoi.</span></div></div>
         </div>
-        <p class="ctrl-nota">Durante il controllo tu, o chi ti sostituisce, restate a disposizione dell’ispettore. L’app ti evita solo di correre a cercare documenti.</p>
+        <p class="ctrl-testo">Durante il controllo tu, o chi ti sostituisce, restate con l’ispettore come sempre. La differenza è che non perdi tempo a cercare: i documenti sono già tutti lì. Così il controllo finisce prima.</p>
       </div>
-      <div class="vid"><video src="video/video-NAS.mp4" poster="video/video-NAS.jpg" playsinline preload="none" aria-label="sabato sera entra il NAS"></video><button class="gioca" type="button" aria-label="Guarda il video: sabato sera entra il NAS"><span><i><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="#fff"/></svg></i>Guarda il video</span></button></div>
+      <div class="vid"><video src="video/video-NAS.mp4?v=2" poster="video/video-NAS.jpg" playsinline preload="none" aria-label="sabato sera entra il NAS"></video><button class="gioca" type="button" aria-label="Guarda il video: sabato sera entra il NAS"><span><i><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="#fff"/></svg></i>Guarda il video</span></button></div>
     </div>
   </div>
 </section>
@@ -385,15 +461,48 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
+<!-- 8 · SEMPRE AGGIORNATA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="etic verde">Sempre aggiornata</div>
+    <h2 class="tit">Le leggi cambiano. L’app le segue.</h2>
+    <div class="agg">
+      <p>Ogni mese controlliamo le leggi nazionali e regionali che riguardano bar e ristoranti. Quando cambia qualcosa lo trovi nell’app, spiegato in parole semplici. Ti segnaliamo solo le novità che riguardano il tuo locale.</p>
+      <p class="reg"><b>Regioni controllate oggi: Veneto.</b> Le altre arrivano una alla volta. I regolamenti del tuo Comune, come plateatico, orari, insegne, chiedili al Comune o al tuo consulente.</p>
+    </div>
+  </div>
+</section>
+
 <!-- 9 · I TUOI DATI -->
 <section style="padding-top:0">
   <div class="wrap">
     <div class="etic">I tuoi documenti</div>
-    <h2 class="tit">Restano tuoi. Li vedi solo tu.</h2>
-    <div class="sicuri">
-      <div class="sic"><b>Sul telefono e online</b><p>Una copia sta sul telefono, così si apre anche senza linea. L’altra è online, collegata al tuo account Google.</p></div>
-      <div class="sic"><b>Se cambi telefono</b><p>Rientri con la tua Gmail e ritrovi tutto: documenti, scadenze, registri.</p></div>
-      <div class="sic"><b>Se un giorno smetti</b><p>Scarichi tutto con un tocco e te lo porti via. Nessun vincolo.</p></div>
+    <h2 class="tit">Al sicuro. E li vedi solo tu.</h2>
+    <div class="prot">
+      <div class="pr"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg></i><b>Li vedi solo tu</b><p>Entri con il tuo account Google. Ogni titolare vede solo i suoi locali: le regole del database bloccano chiunque altro.</p></div>
+      <div class="pr"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i><b>Server in Italia</b><p>Documenti e dati stanno sui server di Google a Milano.</p></div>
+      <div class="pr"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i><b>Protetti dalla crittografia</b><p>Viaggiano su una connessione protetta e sui server restano criptati.</p></div>
+      <div class="pr"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></i><b>Una copia sul telefono</b><p>I documenti si aprono anche senza linea, per esempio in cantina o in cella.</p></div>
+      <div class="pr"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></i><b>Cambi telefono? Ritrovi tutto</b><p>Rientri con il tuo account: documenti, scadenze, registri tornano al loro posto.</p></div>
+      <div class="pr"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></i><b>Decidi tu chi vede cosa</b><p>L’ispettore vede solo i documenti che scegli. Il consulente può solo leggere. L’accesso lo togli quando vuoi.</p></div>
+      <div class="pr"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></i><b>Il PIN del titolare</b><p>Se lo imposti, le operazioni importanti, come cancellare, chiedono sempre il tuo PIN.</p></div>
+      <div class="pr"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></i><b>Te li porti via quando vuoi</b><p>Scarichi una copia di tutto con un tocco. Nessun vincolo.</p></div>
+    </div>
+    <p class="prot-nota">Usiamo i tuoi dati solo per far funzionare l’app. Lo spiega bene l’<a href="privacy.html">Informativa privacy</a>.</p>
+  </div>
+</section>
+
+<!-- GARANZIA: pronta, si accende insieme ai prezzi (togliere hidden) -->
+<section style="padding-top:0" hidden>
+  <div class="wrap">
+    <div class="etic verde">Le nostre garanzie</div>
+    <h2 class="tit">Ci mettiamo la faccia.</h2>
+    <div class="gar">
+      <p><b>Soddisfatti o rimborsati.</b> Hai 30 giorni per provarla. Se non ti convince, ti restituiamo tutto, senza domande.</p>
+    </div>
+    <div class="gar">
+      <p><b>Garanzia EssereInRegola.</b> Carica nell’app tutti i documenti che ti chiediamo e conferma che sono validi e aggiornati. Se durante un controllo ti fanno comunque una multa perché manca un documento obbligatorio, vuol dire che l’errore è nostro: ti rimborsiamo un anno di abbonamento.</p>
+      <p class="no">La garanzia vale solo per i documenti. Non vale se un documento che ti chiediamo non l’hai caricato, se è scaduto o non è valido. Non vale nemmeno per le multe sul resto del locale: temperature, pulizia, merce scaduta, personale.</p>
     </div>
   </div>
 </section>
@@ -408,7 +517,7 @@ footer a:hover{color:#fff}
       <details><summary>Devo scaricarla da App Store o Google Play?</summary><p>No. La apri dal browser e la aggiungi alla schermata Home del telefono: da lì si apre come un’app vera. Va bene su iPhone, Android, computer.</p></details>
       <details><summary>Funziona anche senza internet?</summary><p>Sì. I documenti restano anche sul telefono, così si aprono in cantina o dove il segnale non arriva. Quando torna la linea, l’app salva online da sola.</p></details>
       <details><summary>Ho due locali. Posso gestirli tutti e due?</summary><p>Sì. Ogni locale ha la sua lista, i suoi documenti, le sue scadenze. Passi dall’uno all’altro con un tocco.</p></details>
-      <details><summary>Le leggi cambiano. L’app si aggiorna?</summary><p>Sì. Quando esce una norma che riguarda bar e ristoranti, l’app ti avvisa e ti spiega in parole semplici cosa cambia per il tuo locale.</p></details>
+      <details><summary>Le leggi cambiano. L’app si aggiorna?</summary><p>Sì. Ogni mese controlliamo le leggi nazionali e quelle del Veneto. Quando cambia qualcosa che riguarda il tuo locale, l’app te lo segnala e ti spiega in parole semplici cosa cambia.</p></details>
       <details><summary>Quanto tempo ci vuole per cominciare?</summary><p>Rispondere alle domande sul locale richiede pochi minuti. Poi carichi i documenti quando hai tempo, anche un po’ alla volta: l’app ti mostra sempre cosa manca.</p></details>
     </div>
   </div>
@@ -418,7 +527,7 @@ footer a:hover{color:#fff}
 <section class="fine">
   <div class="wrap">
     <div class="etic" style="color:#a8aba5">EssereInRegola</div>
-    <h2 class="tit">Tu pensa ai clienti. Alle carte ci pensa EssereInRegola.</h2>
+    <h2 class="tit">Tu pensa ai clienti. Alle carte ci pensiamo noi.</h2>
     <p class="intro">Prova gratis: entri con la tua Gmail e in pochi minuti vedi cosa manca al tuo locale.</p>
     <div class="azioni">
       <a class="btn chiaro" href="app.html">Prova gratis</a>

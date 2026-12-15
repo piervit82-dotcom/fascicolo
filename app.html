@@ -798,11 +798,48 @@ textarea{border-radius:2px!important;border:1.5px solid var(--ink)!important;bac
   .fab{bottom:34px}
 }
 
+
+/* ===== v42: nuova Home ===== */
+.h-stato{display:flex;gap:16px;align-items:center;margin:4px 0 18px}
+.h-ring{width:84px;height:84px;flex:none;position:relative}
+.h-ring svg{width:84px;height:84px}
+.h-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:21px;font-weight:800;color:var(--verde)}
+.h-st-txt h1{font-size:23px;font-weight:800;letter-spacing:-.025em;line-height:1.12;margin:0}
+.h-st-txt p{font-size:14.5px;color:var(--ink2);margin-top:5px;line-height:1.4}
+.h-passo{background:var(--verde);color:#fff;padding:18px;border-radius:2px;margin-bottom:12px}
+.h-passo-ok{background:var(--verde-soft);color:var(--ink)}
+.h-passo-et{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.h-passo h2{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:6px 0;line-height:1.2}
+.h-passo p{font-size:14.5px;opacity:.9;line-height:1.4}
+.h-passo-b{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;align-items:center}
+.h-b1{background:#fff;color:var(--verde);border:none;font-weight:700;font-size:15.5px;padding:12px 16px;border-radius:2px;display:inline-flex;gap:8px;align-items:center;font-family:inherit}
+.h-b2{background:none;border:none;color:#fff;font-size:14.5px;text-decoration:underline;opacity:.9;padding:6px 0;font-family:inherit}
+.h-ctrl{display:flex;align-items:center;gap:14px;width:100%;background:var(--rosso);color:#fff;border:none;padding:16px 18px;border-radius:2px;margin-bottom:22px;text-align:left;font-family:inherit}
+.h-ctrl-ico{flex:none;display:flex}
+.h-ctrl-txt b{display:block;font-size:18px;font-weight:800}
+.h-ctrl-txt span{display:block;font-size:13.5px;opacity:.92;margin-top:2px}
+.h-ctrl .fre{margin-left:auto;font-size:22px;color:#fff}
+.h-dot{width:10px;height:10px;border-radius:50%;flex:none;margin:0 4px}
+.h-dot.r{background:var(--rosso)}.h-dot.a{background:var(--ambra)}
+.h-tutte{background:none;border:none;color:var(--verde);font-weight:700;font-size:14.5px;padding:4px 0 6px;text-decoration:underline;font-family:inherit}
+.h-enti{background:var(--card);border:1px solid var(--line);border-radius:2px;margin-bottom:20px}
+.h-ente{display:grid;grid-template-columns:1fr auto;gap:6px 12px;width:100%;padding:12px 14px;border:none;border-bottom:1px solid var(--line);background:none;text-align:left;align-items:center;font-family:inherit;color:var(--ink)}
+.h-ente:last-child{border-bottom:none}
+.h-ente-n b{display:block;font-size:15.5px;font-weight:700}
+.h-ente-n small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--ink3);margin-top:1px}
+.h-ente-c{font-size:13.5px;color:var(--ink2);text-align:right;white-space:nowrap}
+.h-bar{grid-column:1/3;height:5px;background:#e2e0d6;border-radius:3px;overflow:hidden}
+.h-bar i{display:block;height:100%;background:var(--verde)}
+.h-scelta{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line2);border-radius:2px;padding:14px 16px;margin-bottom:10px;font-family:inherit;color:var(--ink)}
+.h-scelta b{display:block;font-size:16px;font-weight:800}
+.h-scelta span{display:block;font-size:13.5px;color:var(--ink2);margin-top:4px;line-height:1.4}
+.controllo-btn svg{vertical-align:-3px;margin-right:8px}
+@media (min-width:920px){.h-st-txt h1{font-size:28px}.h-passo h2{font-size:24px}.h-passo{padding:24px}}
 /* niente scivolamenti di lato né rimpicciolimenti strani su iPhone */
 html,body{overflow-x:hidden;overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
 body{touch-action:pan-y pinch-zoom}
 /* i messaggi a comparsa stanno in alto: in basso coprivano i pulsanti */
-.toast{top:calc(14px + env(safe-area-inset-top));bottom:auto;max-width:calc(100% - 32px);text-align:center}
+.toast{top:calc(80px + env(safe-area-inset-top));bottom:auto;max-width:calc(100% - 32px);text-align:center}
 /* pulsante Carica documento: sempre sopra la barra, anche su iPhone con la striscia in basso */
 .fab{width:auto;height:48px;padding:0 18px 0 15px;gap:9px;font-family:inherit;font-size:15px;font-weight:600;letter-spacing:0;
   right:16px;bottom:calc(84px + env(safe-area-inset-bottom));border-radius:2px;box-shadow:0 4px 14px rgba(20,40,30,.28)}
@@ -837,6 +874,11 @@ const DIST={
  gen:{c:'grigio',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h6l2 2.5h8V19H4z"/><path d="M4 6V4.5h5L11 7"/></svg>'}
 };
 const ICO={
+  cartella:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>',
+  casa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>',
+  altro:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+  scudo:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
+  camera:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
  archivio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.8L12 3.5l9 7.3"/><path d="M5.5 9.7V20.5h13V9.7"/><path d="M9.8 20.5v-5.4h4.4v5.4"/></svg>',
  registri:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l4 4v14H5z"/><path d="M16 3v4h4"/><path d="M9 12h7M9 16h7"/></svg>',
  locale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h16V20H4z"/><path d="M3 9.5l1.6-4.5h14.8L21 9.5"/><path d="M9.3 20v-5.6h5.4V20"/></svg>',
@@ -856,7 +898,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v41';
+const APP_VER='v42';
 const ENTI=[
  {id:'nas',sigla:'NAS · ULSS',nome:'Igienico-sanitario',
   nota:'Controlli ufficiali: Reg. UE 2017/625. Sanzioni HACCP: D.Lgs 193/2007 (1.000\u20136.000 \u20AC); rintracciabilit\u00E0: D.Lgs 190/2006; etichettatura/allergeni: D.Lgs 231/2017. NOVIT\u00C0: Accordo Stato-Regioni 10/09/2026 rep. 134/CSR (GU del 15/10/2026), nuove linee guida sui controlli ufficiali che sostituiscono quelle del 2013. Non aggiunge obblighi per te, ma la frequenza delle ispezioni ora tiene conto dello storico dei controlli e delle non conformit\u00E0 passate, le ispezioni sono di norma senza preavviso e il controllo va documentato per iscritto: chiedi sempre copia del verbale e tienila nello storico.',
@@ -2015,6 +2057,8 @@ function render(){
   else if(S.screen==='avvisi')app.innerHTML=vAvvisi();
   else if(S.screen==='link')app.innerHTML=vLink();
   else if(S.screen==='settings')app.innerHTML=vSettings();
+  else if(S.screen==='documenti')app.innerHTML=vDocumenti();
+  else if(S.screen==='altro')app.innerHTML=vAltro();
   if(VISTA)app.insertAdjacentHTML('afterbegin',barraVista());
   bindNav();
 }
@@ -2036,15 +2080,12 @@ function topbar(){
       <div class="locali"><button class="loc on">${esc(S.locali[S.locale]||'')}</button></div>
     </div>`;
   }
-  return `<div class="testata${home?'':' piccola'}">
+  return `<div class="testata piccola">
     <div class="t-top">
       <div class="marchio"><div class="segno">${SEGNO}</div><b>EssereInRegola</b></div>
       <button class="tonda" onclick="apriCerca()" aria-label="Cerca un documento">${ICO.cerca}</button>
     </div>
-    ${home?`<div class="claim">
-      <h1>Pronto per il controllo</h1>
-      <p>NAS &middot; Vigili del Fuoco &middot; Ispettorato del Lavoro &middot; Questura &middot; Polizia Locale &middot; Guardia di Finanza</p>
-    </div>`:''}
+    
     ${barraLocali}
   </div>`;
 }
@@ -2057,10 +2098,12 @@ function navBar(){
       <button onclick="lockNow()"><span class="n-ico">${ICO.esci}</span>Esci</button>
     </div>`;
   }
-  const n=[['home',ICO.archivio,'Home'],['registri',ICO.registri,'Registri'],['profilo',ICO.locale,'Locale'],['scadenze',ICO.scadenze,'Scadenze'],['settings',ICO.settings,'Impostazioni']];
+  const n=[['home',ICO.casa,'Home'],['documenti',ICO.cartella,'Documenti'],['registri',ICO.registri,'Registri'],['scadenze',ICO.scadenze,'Scadenze'],['altro',ICO.altro,'Altro']];
+  const gruppo={ente:'documenti',cassetta:'documenti',profilo:'altro',etichette:'altro',listino:'altro',bollettino:'altro',ispezioni:'altro',rischi:'altro',richiami:'altro',link:'altro',settings:'altro',avvisi:'altro'};
+  const attivo=gruppo[S.screen]||S.screen;
   return `<div class="bottom-nav">${n.map(([id,ico,lab])=>
-    `<button class="${S.screen===id?'active':''}" onclick="go('${id}')"><span class="n-ico">${ico}</span>${lab}</button>`).join('')}</div>
-  ${(S.screen==='home'||S.screen==='scadenze')?'<button class="fab" onclick="openDocModal()" aria-label="Carica un documento"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="M9 14l3-3 3 3"/></svg><span>Carica documento</span></button>':''}`;
+    `<button class="${attivo===id?'active':''}" onclick="go('${id}')"><span class="n-ico">${ico}</span>${lab}</button>`).join('')}</div>
+  `;
 }
 
 /* ---------- home ---------- */
@@ -2253,111 +2296,151 @@ function vBollettino(){
 }
 
 function vHome(){
-  const docs=docsLocale();
-  const urgent=docs.map(d=>({d,st:scadStato(d)})).filter(x=>x.st!=='ok')
-    .sort((a,b)=>(a.d.scadenza||'').localeCompare(b.d.scadenza||''));
-
   // quanto sono pronto, in tutto
   let tot=0,cop=0; const perEnte=[];
   ENTI.forEach(e=>{const st=enteStats(e.id);tot+=st.total;cop+=st.covered;perEnte.push({e,st});});
   const pct=tot?Math.round(cop/tot*100):100;
   const mancano=tot-cop;
-  const completi=perEnte.filter(x=>x.st.total>0&&x.st.covered===x.st.total).length;
-  const conVoci=perEnte.filter(x=>x.st.total>0).length;
-  // quale ente conviene finire per primo
-  const vicino=perEnte.filter(x=>x.st.total>0&&x.st.covered<x.st.total)
-    .sort((a,b)=>(a.st.total-a.st.covered)-(b.st.total-b.st.covered))[0];
-  const col=pct>=100?'ok':pct>=50?'med':'bad';
-  const giro=2*Math.PI*25;
-
-  let html=`<div class="stato">
-    <div class="cerchio">
-      <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="#eef1ed" stroke-width="7"/>
-        <circle cx="30" cy="30" r="25" fill="none" stroke="${pct>=100?'var(--verde)':pct>=50?'var(--ambra)':'var(--rosso)'}"
-          stroke-width="7" stroke-linecap="round" stroke-dasharray="${giro.toFixed(0)}" stroke-dashoffset="${(giro*(1-pct/100)).toFixed(0)}"/></svg>
-      <i class="v-${col}">${pct}%</i>
-    </div>
-    <div class="st-txt">
-      <b>${mancano===0?'Sei pronto per il controllo':(mancano===1?'Ti manca 1 documento':'Ti mancano '+mancano+' documenti')}</b>
-      <span>${mancano===0?'Tutti i documenti richiesti sono in archivio. Controlla ogni tanto le scadenze.'
-        :'Ne hai pronti '+cop+' su '+tot+'.'+(vicino?(()=>{const m=vicino.st.total-vicino.st.covered;return ' Il pi\u00F9 vicino al completo \u00E8 '+esc(vicino.e.nome)+': '+(m===1?'manca 1 documento.':'ne mancano '+m+'.')})():'')}</span>
-    </div>
-  </div>`;
-
-  const nn=bollNuovi().length;
-  if(nn){
-    html+=`<button class="boll-avviso" onclick="go('bollettino')">
-      <span class="ba-pal">${ICO.campana}</span>
-      <span class="ba-txt"><b>${nn===1?'1 novit\u00E0 sulle norme':nn+' novit\u00E0 sulle norme'}</b>
-      <span>Riguardano il tuo locale. Tocca per leggere.</span></span>
+  const indietro=perEnte.filter(x=>x.st.total>0&&x.st.covered<x.st.total)
+    .sort((a,b)=>(b.st.total-b.st.covered)-(a.st.total-a.st.covered))[0];
+  const giro=2*Math.PI*36;
+  let html=`<div class="h-stato">
+    <div class="h-ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36" fill="none" stroke="#dcdace" stroke-width="9"/>
+      <circle cx="42" cy="42" r="36" fill="none" stroke="var(--verde)" stroke-width="9" stroke-dasharray="${giro.toFixed(1)}" stroke-dashoffset="${(giro*(1-pct/100)).toFixed(1)}" transform="rotate(-90 42 42)"/></svg>
+      <b>${pct}%</b></div>
+    <div class="h-st-txt">
+      <h1>${mancano===0?'Hai tutti i documenti':('Hai pronti '+cop+(cop===1?' documento':' documenti')+' su '+tot)}</h1>
+      <p>${mancano===0?'Sei pronto per qualsiasi controllo. Tieni d’occhio le scadenze.'
+        :(indietro?('Il più indietro è '+esc(indietro.e.nome)+': '+((indietro.st.total-indietro.st.covered)===1?'manca 1 documento.':'ne mancano '+(indietro.st.total-indietro.st.covered)+'.')):'')}</p>
+    </div></div>`;
+  html+=cartaPasso();
+  html+=`<button class="h-ctrl" onclick="arrivaControllo()">
+      <span class="h-ctrl-ico">${ICO.scudo}</span>
+      <span class="h-ctrl-txt"><b>È arrivato un controllo</b><span>Mostra i documenti o manda il link all’ispettore</span></span>
       <span class="fre">&#8250;</span></button>`;
-  }
-  html+=`<button class="allarme" onclick="pickControllo()">
-      <span class="puls"></span>
-      <span class="al-txt"><b>Modalit\u00E0 controllo</b><span>Sono gi\u00E0 qui? Apri e mostra solo quello che chiedono</span></span>
-    </button>`;
-  html+=rigaLink();
-
-  html+=`<div class="titolo">Chi ti pu\u00F2 controllare</div><div class="griglia-enti">`+
-    perEnte.map(({e,st})=>{
-      const d=DIST[e.id]||DIST.gen;
-      const c=st.total===0?'ok':st.pct===100?'ok':st.pct>=50?'med':'bad';
-      return `<button class="ente-riga" onclick="go('ente','${e.id}')">
-        <span class="dist ${d.c}">${d.svg}</span>
-        <span class="e-info">
-          <span class="e-sigla">${esc(e.sigla)}</span>
-          <b>${esc(e.nome)}</b>
-          <span class="e-barra"><i class="b-${c}" style="width:${st.total===0?100:st.pct}%"></i></span>
-        </span>
-        <span class="e-dx">
-          <span class="e-pct v-${c}">${st.total===0?'\u2014':st.pct+'%'}</span>
-          <span class="e-man">${st.total===0?'non ti riguarda':(st.total-st.covered===0?'completo':(st.total-st.covered)+' mancano')}</span>
-        </span>
-      </button>`;}).join('')+'</div>';
-
-  if(urgent.length){
-    html+=`<div class="titolo">Da sistemare subito</div>`+urgent.slice(0,4).map(({d,st})=>
-      `<button class="riga-av" onclick="openDocModal(${d.id})">
-        <span class="pal ${st==='exp'?'r':'a'}">${st==='exp'?'!':'\u00B7'}</span>
-        <span class="ra-txt"><b>${esc(d.nome)}</b><span>${st==='exp'?'Scaduto il':'Scade il'} ${fmtDate(d.scadenza)}</span></span>
-        <span class="fre">&#8250;</span>
-      </button>`).join('');
-    if(urgent.length>4)html+=`<button class="riga-av" onclick="go('scadenze')"><span class="ra-txt"><b>Vedi tutte le ${urgent.length} scadenze</b></span><span class="fre">&#8250;</span></button>`;
-  }
-
-  const nIsp=ispLocale().length;
-  html+=`<div class="titolo">Norme e aggiornamenti</div>
-    ${rigaRichiami()}
-    <button class="riga-av" onclick="S.caso=null;go('rischi')">
-      <span class="pal r">!</span>
-      <span class="ra-txt"><b>Cosa rischi se\u2026</b>
-      <span>${CASI.length} situazioni di tutti i giorni: cosa rischi tu, cosa rischia il dipendente, cosa fare</span></span>
-      <span class="fre">&#8250;</span></button>
-    <button class="riga-av" onclick="go('ispezioni')">
-      <span class="pal v">${ICO.registri}</span>
-      <span class="ra-txt"><b>Storico delle ispezioni</b>
-      <span>${nIsp?nIsp+(nIsp===1?' controllo registrato':' controlli registrati'):'Registra i controlli che hai subito e tieni i verbali'}</span></span>
-      <span class="fre">&#8250;</span></button>
-    <button class="riga-av" onclick="go('bollettino')">
-      <span class="pal ${nn?'a':'v'}">${ICO.campana}</span>
-      <span class="ra-txt"><b>Novit\u00E0 sulle norme</b>
-      <span>${nn?nn+' da leggere':(S.bollAgg?'Ultimo controllo delle fonti: '+fmtDate(S.bollAgg):'Controllo mensile delle norme')}</span></span>
-      <span class="fre">&#8250;</span></button>`;
-
-  const c=profCompleto();
-  html+=`<div class="titolo">Il tuo locale</div>
-    <button class="riga-av" onclick="go('profilo')">
-      <span class="pal v">${ICO.locale}</span>
-      <span class="ra-txt"><b>${c.fatte===0?'Dimmi com\u2019\u00E8 fatto il tuo locale':'Il mio locale'}</b>
-      <span>${c.fatte===0?'Poche domande: poi ti mostro solo i documenti che servono a te'
-        :(c.fatte<c.tot?c.fatte+' risposte su '+c.tot:'Profilo completo \u00B7 \u00E8 cambiato qualcosa?')}</span></span>
-      <span class="fre">&#8250;</span>
-    </button>`;
-
+  html+=daGuardare();
+  html+=`<div class="titolo">Chi ti può controllare</div>`+listaEnti(perEnte);
   return topbar()+`<div class="wrap">
     <div id="cercaBox">${S.cercaAperta?boxCerca():''}</div>
     ${avvisoBrowser()}
     ${html}
+  </div>`+navBar();
+}
+
+/* --- v42: elenco compatto degli enti, usato in Home e in Documenti --- */
+function listaEnti(perEnte){
+  perEnte=perEnte||ENTI.map(e=>({e,st:enteStats(e.id)}));
+  return `<div class="h-enti">`+perEnte.map(({e,st})=>{
+    const m=st.total-st.covered;
+    return `<button class="h-ente" onclick="go('ente','${e.id}')">
+      <span class="h-ente-n"><b>${esc(e.nome)}</b><small>${esc(e.sigla)}</small></span>
+      <span class="h-ente-c">${st.total===0?'non ti riguarda':(m===0?'completo':st.covered+' su '+st.total)}</span>
+      <span class="h-bar"><i style="width:${st.total===0?100:st.pct}%"></i></span>
+    </button>`;}).join('')+`</div>`;
+}
+
+/* --- v42: il prossimo passo, una cosa sola alla volta --- */
+function saltatiGet(){try{return JSON.parse(localStorage.getItem('eir_saltati_'+S.locale)||'[]')}catch(e){return[]}}
+function saltaPasso(k){const a=saltatiGet();if(!a.includes(k))a.push(k);try{localStorage.setItem('eir_saltati_'+S.locale,JSON.stringify(a))}catch(e){}render();}
+function riprendiSaltati(){try{localStorage.removeItem('eir_saltati_'+S.locale)}catch(e){}render();}
+function prossimoPasso(){
+  const p=prof(),base=PROF_BLOCCHI[0].dom.filter(d=>!d.dipende||p[d.dipende[0]]===d.dipende[1]);
+  const mancaBase=base.filter(d=>N(p[d.k])===null).length;
+  if(mancaBase)return{tipo:'profilo',n:mancaBase};
+  const docs=docsLocale(),salt=saltatiGet();let saltati=0;
+  for(const e of ENTI){for(const it of e.items){
+    const st=voceStato(e.id,it.id);if(st.ril===false)continue;
+    const key=e.id+':'+it.id;
+    const fatto=docs.some(d=>(d.slots||[]).includes(key))||(key==='itl:cassetta-ps'&&cassettaStato(S.locale).pronta);
+    if(fatto)continue;
+    if(salt.includes(key)){saltati++;continue;}
+    return{tipo:'voce',e,it,key};
+  }}
+  return{tipo:saltati?'saltati':'fatto',n:saltati};
+}
+function primaFrase(t){t=String(t||'');const i=t.search(/[.!?](\s|$)/);return i>0?t.slice(0,i+1):t;}
+function cartaPasso(){
+  const ps=prossimoPasso();
+  if(ps.tipo==='profilo')return `<div class="h-passo"><div class="h-passo-et">Il prossimo passo · 2 minuti</div>
+    <h2>Dimmi com’è fatto il tuo locale</h2>
+    <p>${ps.n===1?'Manca una domanda':'Mancano '+ps.n+' domande'} di base. Poi ti mostro solo i documenti che servono a te.</p>
+    <div class="h-passo-b"><button class="h-b1" onclick="go('profilo')">Rispondi adesso</button></div></div>`;
+  if(ps.tipo==='voce'){
+    const cas=ps.key==='itl:cassetta-ps';
+    return `<div class="h-passo"><div class="h-passo-et">Il prossimo passo · ${esc(ps.e.sigla)}</div>
+    <h2>${esc(ps.it.t)}</h2>
+    <p>${esc(primaFrase(ps.it.s))}</p>
+    <div class="h-passo-b">
+      ${cas?`<button class="h-b1" onclick="go('cassetta')">Controlla la cassetta</button>`
+        :`<button class="h-b1" onclick="openDocModal(null,'${ps.key}')">${ICO.camera}Caricalo adesso</button>`}
+      <button class="h-b2" onclick="go('ente','${ps.e.id}')">Cos’è</button>
+      <button class="h-b2" onclick="saltaPasso('${ps.key}')">Salta per ora</button>
+    </div></div>`;}
+  if(ps.tipo==='saltati')return `<div class="h-passo"><div class="h-passo-et">Il prossimo passo</div>
+    <h2>${ps.n===1?'Ti resta un documento che hai saltato':'Ti restano '+ps.n+' documenti che hai saltato'}</h2>
+    <p>Quando li hai sotto mano, riprendiamo da dove eravamo.</p>
+    <div class="h-passo-b"><button class="h-b1" onclick="riprendiSaltati()">Riprendi</button></div></div>`;
+  return `<div class="h-passo h-passo-ok"><div class="h-passo-et">Tutto pronto</div>
+    <h2>Hai tutti i documenti che ti servono</h2>
+    <p>Adesso conta solo tenerli aggiornati: ti avviso io quando qualcosa sta per scadere.</p></div>`;
+}
+
+/* --- v42: al massimo tre cose da guardare --- */
+function daGuardare(){
+  const it=[];
+  S.docs.filter(d=>d.scadenza&&d.locale===S.locale).forEach(d=>{const st=scadStato(d);if(st!=='ok')it.push({st,data:d.scadenza,nome:d.nome,sub:(st==='exp'?'Scaduto il ':'Scade il ')+fmtDate(d.scadenza),az:`openDocModal(${d.id})`});});
+  (S.scadenze||[]).filter(x=>x.locale===S.locale).forEach(x=>{const st=scadStatoDate(x.data);if(st!=='ok')it.push({st,data:x.data,nome:x.nome,sub:(st==='exp'?'Scaduta il ':'Scade il ')+fmtDate(x.data),az:`go('scadenze')`});});
+  cassettaScadenze().filter(x=>x.locale===S.locale&&x.st!=='ok').forEach(x=>it.push({st:x.st,data:x.data,nome:x.nome,sub:(x.st==='exp'?'Da fare dal ':'Entro il ')+fmtDate(x.data),az:`go('cassetta')`}));
+  it.sort((a,b)=>(a.st===b.st?0:(a.st==='exp'?-1:1))||(a.data||'').localeCompare(b.data||''));
+  const nn=bollNuovi().length;
+  const righe=it.slice(0,nn?2:3).map(x=>`<button class="riga-av" onclick="${x.az}">
+      <span class="h-dot ${x.st==='exp'?'r':'a'}"></span>
+      <span class="ra-txt"><b>${esc(x.nome)}</b><span>${x.sub}</span></span>
+      <span class="fre">&#8250;</span></button>`);
+  if(nn)righe.push(`<button class="riga-av" onclick="go('bollettino')">
+      <span class="h-dot a"></span>
+      <span class="ra-txt"><b>${nn===1?'1 novità sulle norme':nn+' novità sulle norme'}</b><span>Riguardano il tuo locale</span></span>
+      <span class="fre">&#8250;</span></button>`);
+  if(!righe.length)return '';
+  const altre=it.length-(nn?2:3);
+  return `<div class="titolo">Da guardare</div>`+righe.join('')+(altre>0?`<button class="h-tutte" onclick="go('scadenze')">Vedi tutte le scadenze</button>`:'');
+}
+
+/* --- v42: è arrivato un controllo --- */
+function arrivaControllo(){
+  openModal(`<h3>È arrivato un controllo</h3>
+    <p style="font-size:14px;color:var(--ink2);margin:-6px 0 14px">Scegli come mostrare i documenti.</p>
+    <button class="h-scelta" onclick="closeModal();pickControllo()"><b>Li mostro dal telefono</b><span>Scegli chi sta controllando e apri solo i suoi documenti. Puoi anche lasciare il telefono all’ispettore, bloccato sui documenti.</span></button>
+    <button class="h-scelta" onclick="closeModal();apriLink()"><b>Mando un link all’ispettore</b><span>Gli mandi un link o un codice QR: vede solo i documenti che scegli, per il tempo che decidi tu.</span></button>
+    <div class="row" style="margin-top:14px"><button class="sm-btn" onclick="closeModal()">Annulla</button></div>`);
+}
+
+/* --- v42: Documenti e Altro --- */
+function vDocumenti(){
+  const docs=docsLocale();
+  return topbar()+`<div class="wrap">
+    <div class="sec-label" style="margin-top:6px">Documenti · ${esc(S.locali[S.locale]||'')}</div>
+    <button class="controllo-btn" style="background:var(--verde);margin-top:0;margin-bottom:16px" onclick="openDocModal()">${ICO.camera}Carica un documento</button>
+    <div class="titolo">Per chi ti controlla</div>${listaEnti()}
+    <div class="titolo">Tutti i documenti caricati (${docs.length})</div>
+    ${docs.length?docs.slice().sort((a,b)=>(a.nome||'').localeCompare(b.nome||'')).map(docRow).join(''):'<div class="empty">Non hai ancora caricato documenti.<br>Tocca «Carica un documento»: basta una foto.</div>'}
+  </div>`+navBar();
+}
+function vAltro(){
+  const c=profCompleto(),nn=bollNuovi().length,nIsp=ispLocale().length;
+  const r=(az,pal,ico,t,sub)=>`<button class="riga-av" onclick="${az}"><span class="pal ${pal}">${ico}</span><span class="ra-txt"><b>${t}</b><span>${sub}</span></span><span class="fre">&#8250;</span></button>`;
+  return topbar()+`<div class="wrap">
+    <div class="titolo" style="margin-top:6px">Il tuo locale</div>
+    ${r("go('profilo')",'v',ICO.locale,'Il mio locale',c.fatte<c.tot?c.fatte+' risposte su '+c.tot+': decidono quali documenti ti servono':'Profilo completo. È cambiato qualcosa?')}
+    ${r("go('etichette')",'v',ICO.esporre,'Da esporre','Etichette, listino prezzi e i cartelli obbligatori')}
+    ${r("go('ispezioni')",'v',ICO.registri,'Storico delle ispezioni',nIsp?nIsp+(nIsp===1?' controllo registrato':' controlli registrati'):'Registra i controlli che hai subito e tieni i verbali')}
+    ${rigaLink()}
+    <div class="titolo">Norme e aggiornamenti</div>
+    ${r("go('bollettino')",nn?'a':'v',ICO.campana,'Novità sulle norme',nn?nn+' da leggere':'Il controllo mensile delle norme che ti riguardano')}
+    ${rigaRichiami()}
+    ${r("S.caso=null;go('rischi')",'r','!','Cosa rischi se…',CASI.length+' situazioni di tutti i giorni: cosa rischi tu, cosa rischia il dipendente, cosa fare')}
+    <div class="titolo">App</div>
+    ${r("go('settings')",'v',ICO.settings,'Impostazioni','Account, avvisi delle scadenze, consulente, locali, backup')}
   </div>`+navBar();
 }
 
@@ -3357,10 +3440,6 @@ function vScadenze(){
   return topbar()+`<div class="wrap">
     <div class="sec-label" style="margin-top:6px">Scadenziario &middot; tutti i locali</div>
     <button class="controllo-btn" style="background:var(--verde);margin-top:0;margin-bottom:10px" onclick="openScadModal()">Aggiungi scadenza</button>
-    <button class="riga-av" onclick="go('etichette')">
-      <span class="pal v">${ICO.esporre}</span>
-      <span class="ra-txt"><b>Da esporre</b><span>Etichette, listino prezzi e i cinque cartelli obbligatori</span></span>
-      <span class="fre">&#8250;</span></button>
     ${items.length?'':'<div class="empty">Nessuna scadenza impostata.<br>Aggiungi una scadenza qui sopra, oppure metti una data ai documenti che hai caricato.</div>'}
     ${grp('Scaduti',items.filter(x=>x.st==='exp'))}
     ${grp('Entro 60 giorni',items.filter(x=>x.st==='warn'))}

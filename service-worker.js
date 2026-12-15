@@ -10,7 +10,7 @@
    I dispositivi scaricheranno la nuova versione e cancelleranno
    la cache vecchia al riavvio successivo.
    ========================================================= */
-const CACHE = 'inregola-v41b';
+const CACHE = 'inregola-v42';
 const ASSETS = [
   './',
   './index.html',

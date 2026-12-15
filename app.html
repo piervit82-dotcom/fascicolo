@@ -178,6 +178,8 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .cons-riga b{display:block;font-size:14.5px;word-break:break-all}.cons-riga span{font-size:12.5px;color:var(--ink2)}
 .cons-az{display:flex;gap:6px;flex-wrap:wrap}
 .cons-passi{margin:4px 0 12px;padding-left:20px}.cons-passi li{font-size:13.5px;line-height:1.5;margin:3px 0}
+.es-bar{background:var(--ambra-soft)!important;color:var(--ink)!important;flex-wrap:nowrap!important;padding:8px 14px!important}
+.es-bar button{padding:6px 14px!important}
 .cons-bar{position:sticky;top:0;z-index:40;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#b23427;color:#fff;padding:10px 14px;font-size:13.5px;font-weight:600;line-height:1.4}
 .cons-bar button{background:#fff;color:#b23427;border:none;border-radius:2px;padding:8px 12px;font:inherit;font-weight:800;cursor:pointer}
 body.sola-lettura [onclick^="openDocModal"],body.sola-lettura [onclick^="rispProf"],body.sola-lettura [onclick^="rimuoviVoce"],body.sola-lettura [onclick^="openScadModal"],body.sola-lettura [onclick^="openProdModal"],body.sola-lettura [onclick^="openOpModal"],body.sola-lettura [onclick^="openIspModal"],body.sola-lettura [onclick^="aggiungiVoce"],body.sola-lettura [onclick^="setPin"],body.sola-lettura [onclick^="save"],body.sola-lettura [onclick^="rinnova"],body.sola-lettura [onclick^="remove"],body.sola-lettura [onclick^="regTemp"],body.sola-lettura [onclick^="regPulizia"],body.sola-lettura [onclick^="delete"],body.sola-lettura [onclick^="del"],body.sola-lettura [onclick^="addPunto"],body.sola-lettura [onclick^="addLocale"],body.sola-lettura [onclick^="addArea"],body.sola-lettura [onclick^="clear"],body.sola-lettura [onclick^="resetAll"],body.sola-lettura [onclick^="salva"],body.sola-lettura [onclick^="openSocietaModal"],body.sola-lettura [onclick^="lockNow"],body.sola-lettura [onclick^="rimuoviApiKey"],body.sola-lettura input[type=file]{display:none!important}
@@ -800,6 +802,8 @@ textarea{border-radius:2px!important;border:1.5px solid var(--ink)!important;bac
 
 
 /* ===== v42: nuova Home ===== */
+.t-loc{display:none}
+@media (min-width:920px){.t-loc{display:block;flex:1;text-align:left;font-size:22px;font-weight:800;letter-spacing:-.02em;align-self:center}}
 .h-stato{display:flex;gap:16px;align-items:center;margin:4px 0 18px}
 .h-ring{width:84px;height:84px;flex:none;position:relative}
 .h-ring svg{width:84px;height:84px}
@@ -898,7 +902,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v42';
+const APP_VER='v43';
 const ENTI=[
  {id:'nas',sigla:'NAS · ULSS',nome:'Igienico-sanitario',
   nota:'Controlli ufficiali: Reg. UE 2017/625. Sanzioni HACCP: D.Lgs 193/2007 (1.000\u20136.000 \u20AC); rintracciabilit\u00E0: D.Lgs 190/2006; etichettatura/allergeni: D.Lgs 231/2017. NOVIT\u00C0: Accordo Stato-Regioni 10/09/2026 rep. 134/CSR (GU del 15/10/2026), nuove linee guida sui controlli ufficiali che sostituiscono quelle del 2013. Non aggiunge obblighi per te, ma la frequenza delle ispezioni ora tiene conto dello storico dei controlli e delle non conformit\u00E0 passate, le ispezioni sono di norma senza preavviso e il controllo va documentato per iscritto: chiedi sempre copia del verbale e tienila nello storico.',
@@ -1435,7 +1439,8 @@ const FB_CFG={apiKey:"AIzaSyBnSqOr27Hs8BjhhlkzKyegfBX2cdyfAqw",authDomain:"esser
 const FB_VER='10.14.1';
 const FB_RADICE='utenti';
 const VISTA=(()=>{try{return JSON.parse(sessionStorage.getItem('eir_cliente'))}catch(e){return null}})(); // consulente che guarda un cliente
-const DB_NOME=VISTA?'fascicolo_cliente':'fascicolo'; // nell'anteprima diventa 'prove', cosi' le prove non toccano i dati veri
+const ESEMPIO=/[?&]esempio(\b|=|&|$)/.test(location.search); // locale di esempio: dati finti, separati, mai online
+const DB_NOME=VISTA?'fascicolo_cliente':(ESEMPIO?'fascicolo_esempio':'fascicolo'); // nell'anteprima diventa 'prove', cosi' le prove non toccano i dati veri
 const SYNC_ST=['docs','logs','settings'];
 const NO_SYNC=new Set(['settings|app_prima']);
 const SY={fb:null,uid:null,email:'',caricato:false,errCarica:false,invio:false,errore:false,timer:null,ascolti:[],coda:Promise.resolve(),ric:null,dopo:false,entrando:false,blobMancanti:false};
@@ -1447,7 +1452,7 @@ function nuovoId(){let n=Date.now()*1000+Math.floor(Math.random()*1000);if(n<=_u
 
 /* ---- coda delle modifiche da mandare online ---- */
 function obSegna(s,k,op){
-  if(VISTA)return;
+  if(VISTA||ESEMPIO)return;
   if(!SYNC_ST.includes(s)||NO_SYNC.has(s+'|'+k))return;
   const o=lsJ('eir_ob',{}),ks=JSON.stringify([s,k]);
   o[ks]={op,n:(o[ks]?o[ks].n:0)+1};lsS('eir_ob',o);syncPresto();
@@ -1638,6 +1643,7 @@ async function caricaFirebase(){
   };
 }
 function avviaOnline(){
+  if(ESEMPIO)return;
   caricaFirebase().then(fb=>{
     SY.fb=fb;SY.caricato=true;SY.errCarica=false;
     fb.onUser(u=>{
@@ -1650,6 +1656,7 @@ window.addEventListener('online',()=>{if(SY.errCarica)avviaOnline();syncPresto(3
 window.addEventListener('offline',()=>statoSync());
 
 function entraGoogle(){
+  if(ESEMPIO)return toast('Questo è un locale di esempio: per usare l’app con i tuoi dati apri EssereInRegola normale');
   if(!SY.fb){toast('Un momento, mi sto collegando');return}
   SY.entrando=true;render();
   SY.fb.entra().catch(e=>{
@@ -1683,6 +1690,7 @@ function statoSync(){
 }
 function vAccount(){
   if(VISTA)return `<div class="set-card"><h4>Stai consultando un cliente</h4><p>Questi sono i documenti di <b>${esc(VISTA.nome)}</b>, in sola lettura. Puoi aprire, inviare e stampare tutto, ma non modificare. Per tornare ai tuoi tocca il pulsante qui sotto.</p><div class="row"><button class="sm-btn green" onclick="esciVista()">Torna ai tuoi</button></div></div>`;
+  if(ESEMPIO)return `<div class="set-card"><h4>Locale di esempio</h4><p>Qui i dati sono finti e restano su questo telefono. Per usare l’app con i tuoi documenti apri EssereInRegola normale ed entra con il tuo account Google.</p><button class="sm-btn green" onclick="location.href='app.html'">Apri EssereInRegola</button></div>`;
   if(!SY.uid)return `<div class="set-card"><h4>Salva tutto online</h4>
     <p>Entra con il tuo account Google: documenti, scadenze e registri si salvano online da soli. Se cambi telefono, o se togli l’icona, ritrovi tutto appena rientri.</p>
     <div class="row"><button class="sm-btn green" onclick="entraGoogle()">Entra con Google</button></div></div>`;
@@ -1926,6 +1934,7 @@ function vLink(){
 
 /* ---- schermata di accesso ---- */
 function vuoleAccesso(){
+  if(ESEMPIO)return false;
   if(SY.uid||SY.dopo)return false;
   if(!localStorage.getItem('eir_uid'))return true;
   return SY.caricato; // c'era un account ma la sessione non c'e' piu': si rientra
@@ -2060,6 +2069,7 @@ function render(){
   else if(S.screen==='documenti')app.innerHTML=vDocumenti();
   else if(S.screen==='altro')app.innerHTML=vAltro();
   if(VISTA)app.insertAdjacentHTML('afterbegin',barraVista());
+  if(ESEMPIO)app.insertAdjacentHTML('afterbegin',`<div class="cons-bar es-bar"><span><b>Locale di esempio</b> · i dati sono finti</span><button onclick="location.href='index.html'">Esci</button></div>`);
   bindNav();
 }
 
@@ -2083,6 +2093,7 @@ function topbar(){
   return `<div class="testata piccola">
     <div class="t-top">
       <div class="marchio"><div class="segno">${SEGNO}</div><b>EssereInRegola</b></div>
+      <span class="t-loc">${esc(S.locali[S.locale]||'')}</span>
       <button class="tonda" onclick="apriCerca()" aria-label="Cerca un documento">${ICO.cerca}</button>
     </div>
     
@@ -2340,9 +2351,9 @@ function listaEnti(perEnte){
 }
 
 /* --- v42: il prossimo passo, una cosa sola alla volta --- */
-function saltatiGet(){try{return JSON.parse(localStorage.getItem('eir_saltati_'+S.locale)||'[]')}catch(e){return[]}}
-function saltaPasso(k){const a=saltatiGet();if(!a.includes(k))a.push(k);try{localStorage.setItem('eir_saltati_'+S.locale,JSON.stringify(a))}catch(e){}render();}
-function riprendiSaltati(){try{localStorage.removeItem('eir_saltati_'+S.locale)}catch(e){}render();}
+function saltatiGet(){try{return JSON.parse(localStorage.getItem('eir_saltati_'+(ESEMPIO?'es_':'')+S.locale)||'[]')}catch(e){return[]}}
+function saltaPasso(k){const a=saltatiGet();if(!a.includes(k))a.push(k);try{localStorage.setItem('eir_saltati_'+(ESEMPIO?'es_':'')+S.locale,JSON.stringify(a))}catch(e){}render();}
+function riprendiSaltati(){try{localStorage.removeItem('eir_saltati_'+(ESEMPIO?'es_':'')+S.locale)}catch(e){}render();}
 function prossimoPasso(){
   const p=prof(),base=PROF_BLOCCHI[0].dom.filter(d=>!d.dipende||p[d.dipende[0]]===d.dipende[1]);
   const mancaBase=base.filter(d=>N(p[d.k])===null).length;
@@ -2432,7 +2443,8 @@ function vAltro(){
   return topbar()+`<div class="wrap">
     <div class="titolo" style="margin-top:6px">Il tuo locale</div>
     ${r("go('profilo')",'v',ICO.locale,'Il mio locale',c.fatte<c.tot?c.fatte+' risposte su '+c.tot+': decidono quali documenti ti servono':'Profilo completo. È cambiato qualcosa?')}
-    ${r("go('etichette')",'v',ICO.esporre,'Da esporre','Etichette, listino prezzi e i cartelli obbligatori')}
+    ${r("go('etichette')",'v',ICO.esporre,'Da esporre','Etichette dei prodotti e cartelli obbligatori')}
+    ${r("go('listino')",'v',ICO.esporre,'Listino prezzi','Compila i prezzi e stampa il listino col tuo logo, da esporre')}
     ${r("go('ispezioni')",'v',ICO.registri,'Storico delle ispezioni',nIsp?nIsp+(nIsp===1?' controllo registrato':' controlli registrati'):'Registra i controlli che hai subito e tieni i verbali')}
     ${rigaLink()}
     <div class="titolo">Norme e aggiornamenti</div>
@@ -2821,7 +2833,8 @@ function vNotifiche(){
   const sup=notifSupporto(),on=S.notifOn&&typeof Notification!=='undefined'&&Notification.permission==='granted';
   const ore=[7,8,9,10,11,12,14,16,18,20];
   let corpo;
-  if(!SY.uid)corpo=`<p>Per ricevere gli avvisi delle scadenze entra prima con il tuo account Google, qui sopra.</p>`;
+  if(ESEMPIO)corpo=`<p>Con il tuo account, l’app ti manda una notifica sul telefono prima che un documento scada: 30 giorni prima, 7 giorni prima e il giorno stesso.</p>`;
+  else if(!SY.uid)corpo=`<p>Per ricevere gli avvisi delle scadenze entra prima con il tuo account Google, qui sopra.</p>`;
   else if(sup==='installa')corpo=`<p>Su iPhone le notifiche arrivano solo se l’app è sulla schermata Home. Fai così:</p>${passiInstalla()}<p>Poi apri EssereInRegola dall’icona e torna qui.</p>`;
   else if(sup==='no')corpo=`<p>Questo browser non riceve notifiche. Le scadenze restano comunque nello Scadenziario.</p>`;
   else if(S.notifNegate||(typeof Notification!=='undefined'&&Notification.permission==='denied'))corpo=`<p>Le notifiche sono bloccate per questa app. Per sbloccarle apri le impostazioni del telefono, cerca EssereInRegola o il browser, poi consenti le notifiche. Dopo torna qui e tocca di nuovo «Attiva».</p>
@@ -3418,7 +3431,7 @@ function stampaReportCompleto(){
   const sezReg=`<div class="varea">3 · Registri di autocontrollo (ultimo mese)</div>${regBody}
     <p style="font-size:11px;color:#666;margin-top:6px">Lo storico completo delle registrazioni (fino a 2 anni) è esportabile dalla schermata Registri.</p>`;
 
-  apriStampa('Report compliance — '+S.locali[loc], sezEnti+sezScad+sezReg);
+  apriStampa('Stato del locale — '+S.locali[loc], sezEnti+sezScad+sezReg);
 }
 
 /* ---------- scadenze ---------- */
@@ -4087,10 +4100,6 @@ function vSettings(){
       <p>Le risposte che decidono quali documenti ti servono davvero. Aggiornale ogni volta che cambia qualcosa nel locale.</p>
       <button class="sm-btn green" onclick="go('profilo')">Apri il profilo &middot; ${profCompleto().fatte}/${profCompleto().tot} risposte</button></div>
 
-    <div class="sec-label">Documenti da esporre</div>
-    <div class="set-card"><h4>Listino prezzi</h4>
-      <p>Compila i prezzi del tuo locale e stampa un listino col tuo logo, pronto da esporre come richiede la legge.</p>
-      <button class="sm-btn green" onclick="go('listino')">Apri il listino prezzi</button></div>
 
     <div class="sec-label">Locali</div>
     ${S.locali.map((l,i)=>{const so=S.societa[i]||{};return `<div class="set-card"><div class="row" style="align-items:center">
@@ -4134,20 +4143,10 @@ function vSettings(){
         <option value="-1" ${S.lockMin==-1?'selected':''}>Mai (solo manuale)</option>
       </select></div>`:''}
 
-    <div class="sec-label">Intelligenza artificiale</div>
-    <div class="set-card"><h4>Lettura etichette con foto</h4>
-      <p>Con la chiave AI puoi fotografare l'etichetta di un prodotto e farti compilare il nome in automatico. La chiave resta salvata solo su questo dispositivo.</p>
-      <input type="password" id="setApiKey" value="${esc(S.apiKey||'')}" placeholder="Incolla qui la chiave (sk-ant-...)" style="width:100%;border:1.5px solid var(--line2);border-radius:6px;padding:11px;margin-bottom:8px">
-      <div class="row">
-        <button class="sm-btn green" onclick="salvaApiKey()">Salva chiave</button>
-        ${S.apiKey?'<button class="sm-btn red" onclick="rimuoviApiKey()">Rimuovi</button>':''}
-      </div>
-      <p style="font-size:12px;color:var(--ink2);margin-top:8px;margin-bottom:0">${S.apiKey?'\u2713 Chiave attiva. La funzione foto \u00E8 disponibile quando aggiungi un prodotto.':'Nessuna chiave inserita. La crei su console.anthropic.com \u2192 Chiavi API.'}</p></div>
-
-    <div class="sec-label">Report</div>
-    <div class="set-card"><h4>Report compliance del locale</h4>
+    <div class="sec-label">Stampa</div>
+    <div class="set-card"><h4>Lo stato del locale, da stampare</h4>
       <p>Genera un documento unico con lo stato dei documenti per ogni ente, le scadenze e i registri dell'ultimo mese, riferito a <b>${esc(S.locali[S.locale])}</b>. Utile da stampare, salvare in PDF o inviare al consulente. Per cambiare locale, selezionalo dalla barra in alto.</p>
-      <div class="row"><button class="sm-btn green" onclick="stampaReportCompleto()">Genera report</button></div></div>
+      <div class="row"><button class="sm-btn green" onclick="stampaReportCompleto()">Prepara la stampa</button></div></div>
 
     <div class="sec-label">Backup</div>
     <div class="set-card"><h4>Esporta tutto</h4>
@@ -4168,8 +4167,8 @@ function vSettings(){
       <p>Rivedi come funziona EssereInRegola e i suoi limiti.</p>
       <button class="sm-btn" onclick="S.discOk=false;render()">Mostra note legali</button></div>
 
-    <div class="sec-label">Zona pericolosa</div>
-    <div class="set-card"><h4>Azzeramento totale</h4>
+    <div class="sec-label">Cancella i dati</div>
+    <div class="set-card"><h4>Cancella tutto e ricomincia</h4>
       <p>Elimina definitivamente tutti i documenti e le impostazioni${SY.uid?' da questo dispositivo e dalla copia online':' da questo dispositivo'}.</p>
       <button class="sm-btn red" onclick="resetAll()">Cancella tutto</button></div>
     <div class="ver-line">EssereInRegola ${APP_VER}</div>
@@ -4637,9 +4636,64 @@ function opCorr(){return S.opCorrente?S.operatori.find(o=>o.id===S.opCorrente):n
 function siglaCorrente(){const o=opCorr();return o?o.sigla:'Titolare';}
 function bindNav(){}
 
+
+/* =========================================================
+   v43 — LOCALE DI ESEMPIO (app.html?esempio)
+   Una trattoria inventata, compilata per circa due terzi.
+   Sta in una banca dati a parte e non va mai online.
+   ========================================================= */
+function esempioImg(titolo,sotto){
+  const c=document.createElement('canvas');c.width=620;c.height=860;const g=c.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,620,860);g.fillStyle='#1d4634';g.fillRect(0,0,620,90);
+  g.fillStyle='#fff';g.font='bold 26px Arial';g.fillText('TRATTORIA DA MARIO',36,56);
+  g.fillStyle='#1a1d1b';g.font='bold 30px Arial';
+  const parole=titolo.split(' ');let riga='',y=170;
+  parole.forEach(w=>{if(g.measureText(riga+w).width>540){g.fillText(riga,36,y);riga='';y+=40}riga+=w+' '});g.fillText(riga,36,y);
+  g.font='20px Arial';g.fillStyle='#4b504c';g.fillText(sotto,36,y+50);
+  g.fillStyle='#e6e4da';for(let i=0;i<14;i++)g.fillRect(36,y+100+i*34,i%3===2?360:548,12);
+  g.save();g.translate(330,700);g.rotate(-0.2);g.strokeStyle='#b23427';g.lineWidth=4;g.strokeRect(-150,-46,300,92);
+  g.fillStyle='#b23427';g.font='bold 30px Arial';g.textAlign='center';g.fillText('DOCUMENTO',0,-6);g.fillText('DI ESEMPIO',0,30);g.restore();
+  return new Promise(r=>c.toBlob(b=>r(b),'image/jpeg',0.8));
+}
+async function preparaEsempio(){
+  for(const st of ['docs','settings','logs'])await dbClearRaw(st);
+  const oggi=new Date(),gg=n=>{const d=new Date(oggi.getTime()+n*864e5);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+  S.locali=['Trattoria Da Mario'];S.locale=0;S.discOk=true;S.benvenutoFatto=true;S.avvisoChiuso=1;
+  S.societa=[{}];S.loghi=[null];
+  S.profili=[{tipo:'ristorante',presenze:60,lavoratori:4,alcolici:true,kwgas:45,forma:'societa',immobile:'affitto',
+    acqua:'acquedotto',tratt_acqua:false,gpl:false,forno_legna:false,dehors:true,interrati:false,ascensore:false,insegna:true,
+    sorv_sanitaria:true,minori:false,gravidanza:false,stranieri:false,bonus_assunz:false,videosorv:false,
+    musica:'ambiente',intratt_prev:false,tv:true,dopo24:false,giochi:false,tabacchi:false,asporto:true,prod_propria:true,
+    pesce_crudo:false,funghi:false,surgelati:true,frittura:true,rifiuti_pericolosi:false,aff_azienda:false,pos:true}];
+  // documenti: carico circa due voci su tre, lasciando indietro qualcosa da mostrare
+  const lasciaFuori=new Set(['nas:scia-sanitaria','nas:acqua','vvf:piano-emergenza','itl:siisl','itl:videosorveglianza','plq:acustica','plq:suolo-pubblico','gdf:pos-rt','gen:claim-ambientali','gen:recensioni','gen:imballaggi-compostabili','gen:polizza-rc','itl:avvio-formazione','vvf:manutentore-qualificato']);
+  const scad={'itl:durc':gg(12),'vvf:estintori':gg(-4),'gdf:registratore':gg(210),'itl:idoneita':gg(95),'gen:polizza-cat':gg(170)};
+  let id=1;
+  for(const e of ENTI){for(const it of e.items){
+    const k=e.id+':'+it.id;if(lasciaFuori.has(k)||k==='itl:cassetta-ps')continue;
+    const st=voceStato(e.id,it.id);if(st.ril===false)continue;
+    const nome=it.t.replace(/\s*\(.*?\)\s*/g,' ').replace(/\s+—.*$/,'').trim();
+    await dbPutRaw('docs',{id:id++,nome,locale:0,scadenza:scad[k]||null,slots:[k],extraEnti:[],fileName:nome.replace(/[^\w]+/g,'-').toLowerCase()+'.jpg',blob:await esempioImg(nome,e.nome),updated:Date.now()});
+  }}
+  S.scadenze=[{id:'es1',nome:'Rinnovo contratto disinfestazione',data:gg(40),locale:0}];
+  // frigoriferi, aree e registrazioni degli ultimi giorni
+  S.punti=[{id:'p1',locale:0,nome:'Frigo cucina',min:0,max:4},{id:'p2',locale:0,nome:'Cella carni',min:0,max:3},{id:'p3',locale:0,nome:'Congelatore',min:-22,max:-18}];
+  S.aree=[{id:'a1',locale:0,nome:'Cucina'},{id:'a2',locale:0,nome:'Sala'},{id:'a3',locale:0,nome:'Bagni'}];
+  let lid=1;const val=[2.4,1.8,3.1,2.2,2.9,1.5,3.4,2.0];
+  for(let d=9;d>=0;d--){for(const [i,pt] of S.punti.entries()){const v=pt.min<0?-19.5+(d%3)*.5:+(pt.min+val[(d+i)%8]*(pt.max-pt.min)/4).toFixed(1);
+    await dbPutRaw('logs',{id:lid++,tipo:'temp',locale:0,punto:pt.nome,min:pt.min,max:pt.max,valore:v,conforme:true,azione:'',op:'Titolare',ts:oggi.getTime()-d*864e5-3600e3*(10-i)});}
+    for(const a of S.aree)await dbPutRaw('logs',{id:lid++,tipo:'pul',locale:0,area:a.nome,op:'Titolare',ts:oggi.getTime()-d*864e5-3600e3*2});}
+  await dbPutRaw('logs',{id:lid++,tipo:'isp',locale:0,enti:['nas'],data:gg(-160),esito:'ok',note:'Controllo NAS senza osservazioni.',fileName:'',blob:null,ts:oggi.getTime()-160*864e5});
+  // cassetta di pronto soccorso completa
+  const voci={};CASSETTA.A1.forEach(v=>{voci[v.id]={ok:true,scad:v.sc?gg(300):''}});
+  S.cassette={0:{tipo:'A1',voci,ultimo:gg(-12)}};
+  await dbPutRaw('settings',{k:'cassette',v:S.cassette});
+  await saveSettings();
+}
 /* ---------- avvio ---------- */
 (async()=>{
   await openDB();
+  if(ESEMPIO)await preparaEsempio();
   await loadState();
   startLockWatch();
   render();

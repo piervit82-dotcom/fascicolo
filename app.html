@@ -182,7 +182,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .es-bar button{padding:6px 14px!important}
 .cons-bar{position:sticky;top:0;z-index:40;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#b23427;color:#fff;padding:10px 14px;font-size:13.5px;font-weight:600;line-height:1.4}
 .cons-bar button{background:#fff;color:#b23427;border:none;border-radius:2px;padding:8px 12px;font:inherit;font-weight:800;cursor:pointer}
-body.sola-lettura [onclick^="openDocModal"],body.sola-lettura [onclick^="rispProf"],body.sola-lettura [onclick^="rimuoviVoce"],body.sola-lettura [onclick^="openScadModal"],body.sola-lettura [onclick^="openProdModal"],body.sola-lettura [onclick^="openOpModal"],body.sola-lettura [onclick^="openIspModal"],body.sola-lettura [onclick^="aggiungiVoce"],body.sola-lettura [onclick^="setPin"],body.sola-lettura [onclick^="save"],body.sola-lettura [onclick^="rinnova"],body.sola-lettura [onclick^="remove"],body.sola-lettura [onclick^="regTemp"],body.sola-lettura [onclick^="regPulizia"],body.sola-lettura [onclick^="delete"],body.sola-lettura [onclick^="del"],body.sola-lettura [onclick^="addPunto"],body.sola-lettura [onclick^="addLocale"],body.sola-lettura [onclick^="addArea"],body.sola-lettura [onclick^="clear"],body.sola-lettura [onclick^="resetAll"],body.sola-lettura [onclick^="salva"],body.sola-lettura [onclick^="openSocietaModal"],body.sola-lettura [onclick^="lockNow"],body.sola-lettura [onclick^="rimuoviApiKey"],body.sola-lettura input[type=file]{display:none!important}
+body.sola-lettura [onclick^="openDocModal"],body.sola-lettura [onclick^="rispProf"],body.sola-lettura [onclick^="rimuoviVoce"],body.sola-lettura [onclick^="openScadModal"],body.sola-lettura [onclick^="openProdModal"],body.sola-lettura [onclick^="openOpModal"],body.sola-lettura [onclick^="openIspModal"],body.sola-lettura [onclick^="aggiungiVoce"],body.sola-lettura [onclick^="setPin"],body.sola-lettura [onclick^="save"],body.sola-lettura [onclick^="rinnova"],body.sola-lettura [onclick^="remove"],body.sola-lettura [onclick^="regTemp"],body.sola-lettura [onclick^="regPulizia"],body.sola-lettura [onclick^="delete"],body.sola-lettura [onclick^="del"],body.sola-lettura [onclick^="addPunto"],body.sola-lettura [onclick^="addLocale"],body.sola-lettura [onclick^="addArea"],body.sola-lettura [onclick^="clear"],body.sola-lettura [onclick^="resetAll"],body.sola-lettura [onclick^="salva"],body.sola-lettura [onclick^="openSocietaModal"],body.sola-lettura [onclick^="lockNow"],body.sola-lettura [onclick^="rimuoviApiKey"],body.sola-lettura [onclick^="openPersonaModal"],body.sola-lettura [onclick^="openAttestato"],body.sola-lettura [onclick^="persCessa"],body.sola-lettura [onclick^="persRiattiva"],body.sola-lettura input[type=file]{display:none!important}
 .lock.acc{justify-content:center;gap:0}
 .acc-segno{width:64px;height:64px;color:#fff;margin-bottom:10px}.acc-segno svg{width:100%;height:100%}
 .lock h1.acc-tit{font-size:30px;margin-bottom:18px}
@@ -747,6 +747,27 @@ textarea{border-radius:2px!important;border:1.5px solid var(--ink)!important;bac
 .avv-data{font-family:var(--mono);font-size:11.5px;color:var(--ink3);letter-spacing:.06em}
 .cas-stato{border:1px solid var(--line2);border-left:5px solid var(--verde);background:var(--card);padding:14px 16px;margin:4px 0 14px}
 .cas-stato b{display:block;font-size:17px}.cas-stato span{font-size:14px;color:var(--ink2)}
+
+/* v44 il personale */
+.riga-pers{display:flex;align-items:center;gap:13px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:13px 15px;margin-bottom:9px;text-align:left;min-height:64px}
+.riga-pers .rp-txt{flex:1;min-width:0}.riga-pers b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.riga-pers .rp-txt span{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-top:2px}
+.riga-pers .fre{color:var(--ink3);font-size:19px}
+.pp{width:14px;height:14px;border-radius:50%;flex-shrink:0;display:inline-block;background:var(--verde)}
+.pp.warn{background:var(--ambra)}.pp.ko{background:var(--rosso)}
+.pv-info{font-size:13px;font-weight:600;color:var(--ink2);margin:4px 0 6px}
+.pv-avviso{background:var(--ambra-soft);border-left:4px solid var(--ambra);padding:10px 12px;font-size:13.5px;font-weight:600;margin-bottom:14px}
+.ps-voci{display:flex;flex-direction:column;gap:8px}
+.f-group .ps-voce{text-transform:none;font-family:inherit;letter-spacing:0;line-height:1.4;font-weight:500;margin:0;display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line2);background:#fff;padding:10px 12px;border-radius:2px;font-size:12.5px;color:var(--ink2)}
+.ps-voce input{width:20px;height:20px;margin-top:1px;flex-shrink:0;accent-color:var(--verde)}
+.f-group .ps-voce b{display:block;font-size:14px;font-weight:800;color:var(--ink);margin-bottom:2px}
+.pers-usciti{margin-top:16px;border:1px solid var(--line2);background:var(--card);padding:10px 14px}
+.pers-usciti summary{font-weight:800;font-size:14px;cursor:pointer}
+.pu-riga{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.ctl-pers{border:1px solid var(--line2);background:var(--card);margin-bottom:8px;padding:10px 12px}
+.ctl-pers summary{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px}
+.ctl-pers summary i{font-style:normal;font-size:12.5px;color:var(--ink2);margin-left:auto}
+.ctl-pv{padding:8px 0;border-top:1px solid var(--line)}.ctl-pv>span{display:block;font-size:13px;font-weight:800;margin-bottom:4px}
 .cas-stato.exp{border-left-color:var(--rosso)}.cas-stato.manca{border-left-color:var(--rosso)}.cas-stato.warn{border-left-color:var(--ambra)}
 .cas-lista{border-top:2px solid var(--ink)}
 .cas-voce{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line2);flex-wrap:wrap}
@@ -902,7 +923,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v43';
+const APP_VER='v44';
 const ENTI=[
  {id:'nas',sigla:'NAS · ULSS',nome:'Igienico-sanitario',
   nota:'Controlli ufficiali: Reg. UE 2017/625. Sanzioni HACCP: D.Lgs 193/2007 (1.000\u20136.000 \u20AC); rintracciabilit\u00E0: D.Lgs 190/2006; etichettatura/allergeni: D.Lgs 231/2017. NOVIT\u00C0: Accordo Stato-Regioni 10/09/2026 rep. 134/CSR (GU del 15/10/2026), nuove linee guida sui controlli ufficiali che sostituiscono quelle del 2013. Non aggiunge obblighi per te, ma la frequenza delle ispezioni ora tiene conto dello storico dei controlli e delle non conformit\u00E0 passate, le ispezioni sono di norma senza preavviso e il controllo va documentato per iscritto: chiedi sempre copia del verbale e tienila nello storico.',
@@ -1965,7 +1986,7 @@ let S={locali:['Il mio locale'],locale:0,pin:'',screen:'home',ente:null,query:''
   loghi:[null],scadenze:[],discOk:false,lockMin:5,role:null,lastActive:Date.now(),prodotti:[],etStorico:[],etTab:'prodotti',lastBackup:null,bkDismissed:0,storMese:'',benvenutoFatto:false,listini:null,apiKey:'',profili:[],boll:[],bollLetti:[],bollData:'',bollAgg:'2026-12-01'};
 async function loadState(){
   const st=await dbGet('settings','app');
-  if(st){S.locali=st.locali||S.locali;S.pin=st.pin||'';S.punti=st.punti||[];S.aree=st.aree||[];if(st.societa)S.societa=st.societa;if(st.loghi)S.loghi=st.loghi;if(st.scadenze)S.scadenze=st.scadenze;S.discOk=!!st.discOk;S.lockMin=(st.lockMin!==undefined?st.lockMin:5);S.prodotti=st.prodotti||[];S.etStorico=st.etStorico||[];S.operatori=st.operatori||[];S.lastBackup=st.lastBackup||null;S.benvenutoFatto=!!st.benvenutoFatto;S.apiKey=st.apiKey||'';S.profili=st.profili||[];S.boll=st.boll||[];S.bollLetti=st.bollLetti||[];S.bollData=st.bollData||'';S.bollAgg=st.bollAgg||'';S.notifOn=!!st.notifOn;S.notifOra=(st.notifOra!==undefined?st.notifOra:9);
+  if(st){S.locali=st.locali||S.locali;S.pin=st.pin||'';S.punti=st.punti||[];S.aree=st.aree||[];if(st.societa)S.societa=st.societa;if(st.loghi)S.loghi=st.loghi;if(st.scadenze)S.scadenze=st.scadenze;S.discOk=!!st.discOk;S.lockMin=(st.lockMin!==undefined?st.lockMin:5);S.prodotti=st.prodotti||[];S.etStorico=st.etStorico||[];S.operatori=st.operatori||[];S.personale=st.personale||[];S.lastBackup=st.lastBackup||null;S.benvenutoFatto=!!st.benvenutoFatto;S.apiKey=st.apiKey||'';S.profili=st.profili||[];S.boll=st.boll||[];S.bollLetti=st.bollLetti||[];S.bollData=st.bollData||'';S.bollAgg=st.bollAgg||'';S.notifOn=!!st.notifOn;S.notifOra=(st.notifOra!==undefined?st.notifOra:9);
     // migrazione: vecchio codice operatore unico -> un operatore generico sul primo locale
     if(st.opPin&&!S.operatori.length)S.operatori=[{id:uid(),nome:'Operatore',cognome:'',sigla:'OP',pin:st.opPin,locale:0}];}
   mergeBoll();
@@ -1997,7 +2018,7 @@ async function migrateSlots(){
   }
   if(changed)S.docs=await dbAll('docs');
 }
-const saveSettings=()=>dbPut('settings',{k:'app',locali:S.locali,pin:S.pin,punti:S.punti,aree:S.aree,societa:S.societa,loghi:S.loghi,scadenze:S.scadenze,discOk:S.discOk,operatori:S.operatori,lockMin:S.lockMin,prodotti:S.prodotti,etStorico:S.etStorico,lastBackup:S.lastBackup,benvenutoFatto:S.benvenutoFatto,apiKey:S.apiKey,profili:S.profili,boll:S.boll,bollLetti:S.bollLetti,bollData:S.bollData,bollAgg:S.bollAgg,notifOn:S.notifOn,notifOra:S.notifOra});
+const saveSettings=()=>dbPut('settings',{k:'app',locali:S.locali,pin:S.pin,punti:S.punti,aree:S.aree,societa:S.societa,loghi:S.loghi,scadenze:S.scadenze,discOk:S.discOk,operatori:S.operatori,personale:S.personale||[],lockMin:S.lockMin,prodotti:S.prodotti,etStorico:S.etStorico,lastBackup:S.lastBackup,benvenutoFatto:S.benvenutoFatto,apiKey:S.apiKey,profili:S.profili,boll:S.boll,bollLetti:S.bollLetti,bollData:S.bollData,bollAgg:S.bollAgg,notifOn:S.notifOn,notifOra:S.notifOra});
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -2022,7 +2043,7 @@ function enteStats(eid){
     const st=voceStato(eid,it.id);
     if(st.ril===false){esclusi++;return;}
     total++;
-    if(docs.some(d=>(d.slots||[]).includes(eid+':'+it.id))||(eid==='itl'&&it.id==='cassetta-ps'&&cassettaStato(S.locale).pronta))covered++;
+    if(slotFatto(eid+':'+it.id,docs))covered++;
   });
   return{covered,total,esclusi,pct:total?Math.round(covered/total*100):100};
 }
@@ -2058,6 +2079,8 @@ function render(){
   else if(S.screen==='etichette')app.innerHTML=vEtichette();
   else if(S.screen==='listino')app.innerHTML=vListino();
   else if(S.screen==='profilo')app.innerHTML=vProfilo();
+  else if(S.screen==='personale')app.innerHTML=vPersonale();
+  else if(S.screen==='persona')app.innerHTML=vPersona();
   else if(S.screen==='bollettino')app.innerHTML=vBollettino();
   else if(S.screen==='ispezioni')app.innerHTML=vIspezioni();
   else if(S.screen==='rischi')app.innerHTML=vRischi();
@@ -2362,7 +2385,7 @@ function prossimoPasso(){
   for(const e of ENTI){for(const it of e.items){
     const st=voceStato(e.id,it.id);if(st.ril===false)continue;
     const key=e.id+':'+it.id;
-    const fatto=docs.some(d=>(d.slots||[]).includes(key))||(key==='itl:cassetta-ps'&&cassettaStato(S.locale).pronta);
+    const fatto=slotFatto(key,docs);
     if(fatto)continue;
     if(salt.includes(key)){saltati++;continue;}
     return{tipo:'voce',e,it,key};
@@ -2383,6 +2406,7 @@ function cartaPasso(){
     <p>${esc(primaFrase(ps.it.s))}</p>
     <div class="h-passo-b">
       ${cas?`<button class="h-b1" onclick="go('cassetta')">Controlla la cassetta</button>`
+        :slotPersonale(ps.key)?`<button class="h-b1" onclick="go('personale')">Sistemalo nel personale</button>`
         :`<button class="h-b1" onclick="openDocModal(null,'${ps.key}')">${ICO.camera}Caricalo adesso</button>`}
       <button class="h-b2" onclick="go('ente','${ps.e.id}')">Cos’è</button>
       <button class="h-b2" onclick="saltaPasso('${ps.key}')">Salta per ora</button>
@@ -2445,6 +2469,7 @@ function vAltro(){
     ${r("go('profilo')",'v',ICO.locale,'Il mio locale',c.fatte<c.tot?c.fatte+' risposte su '+c.tot+': decidono quali documenti ti servono':'Profilo completo. È cambiato qualcosa?')}
     ${r("go('etichette')",'v',ICO.esporre,'Da esporre','Etichette dei prodotti e cartelli obbligatori')}
     ${r("go('listino')",'v',ICO.esporre,'Listino prezzi','Compila i prezzi e stampa il listino col tuo logo, da esporre')}
+    ${(()=>{const ps=persLocale(),ko=ps.filter(p=>persStato(p).st==='ko').length;return r("go('personale')",ko?'r':'v',ICO.persona||ICO.locale,'Il personale',!ps.length?'Corsi e visite mediche di ogni dipendente, con le scadenze':ko?(ko===1?'1 persona da sistemare':ko+' persone da sistemare'):'Tutti in regola: '+ps.length+(ps.length===1?' persona':' persone'));})()}
     ${r("go('ispezioni')",'v',ICO.registri,'Storico delle ispezioni',nIsp?nIsp+(nIsp===1?' controllo registrato':' controlli registrati'):'Registra i controlli che hai subito e tieni i verbali')}
     ${rigaLink()}
     <div class="titolo">Norme e aggiornamenti</div>
@@ -2652,7 +2677,9 @@ function vEnte(eid){
       const linked=inSlot(it.id);
       const vs=voceStato(eid,it.id);
       let badge;
+      const spv=slotPersonale(eid+':'+it.id);
       if(eid==='itl'&&it.id==='cassetta-ps'&&!linked.length){const cs=cassettaStato(S.locale);badge=cs.badge;}
+      else if(spv)badge=spv.pronta?'<span class="badge ok">OK</span>':'<span class="badge manca">'+(spv.tot-spv.ok)+' da sistemare</span>';
       else if(!linked.length)badge='<span class="badge manca">Manca</span>';
       else{
         const worst=linked.map(scadStato);
@@ -2672,6 +2699,7 @@ function vEnte(eid){
         <div class="ci-azioni">
           ${eid==='nas'&&(it.id==='temperature'||it.id==='pulizie')?`<button class="ci-link" onclick="go('registri')">Registro compilabile</button>`:''}
           ${eid==='itl'&&it.id==='cassetta-ps'?`<button class="ci-link forte" onclick="go('cassetta')">Controlla la cassetta</button>`:''}
+          ${rigaPersonaleVoce(eid+':'+it.id)}
           <button class="ci-link" onclick="openDocModal(null,'${eid}:${it.id}')">${linked.length?'Aggiungi documento':'Carica documento'}</button>
         </div>
       </div>`;}).join('')}</div>
@@ -2726,6 +2754,7 @@ function startControlloMulti(eids){
         ${l.map(docRow).join('')}
         ${eid==='nas'&&(it.id==='temperature'||it.id==='pulizie')?`<button class="link-btn" onclick="document.getElementById('controlloScreen').remove();go('registri')">Apri il registro digitale compilabile</button>`:''}
         ${eid==='itl'&&it.id==='cassetta-ps'?cassettaRigaControllo():''}</div>`;}).join('');
+    if(eid==='itl')corpo+=controlloPersonale();
   });
   div.innerHTML=`<div class="controllo-head">
     <button class="ch-close" onclick="document.getElementById('controlloScreen').remove()">Chiudi</button>
@@ -2758,6 +2787,7 @@ function startControllo(eid){
         ${l.map(docRow).join('')}
         ${eid==='nas'&&(it.id==='temperature'||it.id==='pulizie')?`<button class="link-btn" onclick="document.getElementById('controlloScreen').remove();go('registri')">Apri il registro digitale compilabile</button>`:''}
         ${eid==='itl'&&it.id==='cassetta-ps'?cassettaRigaControllo():''}</div>`;}).join('')}
+    ${eid==='itl'?controlloPersonale():''}
     ${extra.length?`<div class="sec-label">Altri documenti</div>${extra.map(docRow).join('')}`:''}
     <button class="isp-btn" onclick="chiediIspettore(['${eid}'])">Lascia il telefono all’ispettore</button>
     <button class="sm-btn green" style="width:100%;margin-top:8px;padding:14px" onclick="stampaControllo('${eid}')">Stampa o salva PDF della checklist</button>
@@ -4160,6 +4190,9 @@ function vSettings(){
       <div class="row"><button class="sm-btn green" onclick="exportBackup()">Scarica backup</button>
       <button class="sm-btn" onclick="document.getElementById('importFile').click()">Ripristina backup</button>
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(this.files[0])"></div></div>
+    <div class="set-card"><h4>Scarica tutti i documenti</h4>
+      <p>Un file zip con tutti i tuoi PDF e le foto, divisi in cartelle: una per ogni locale, dentro una per ogni ente, più quella del personale. Lo apri su qualsiasi computer o telefono, senza l’app. I documenti sono tuoi e te li porti via quando vuoi.</p>
+      <div class="row"><button class="sm-btn green" onclick="scaricaTuttoZip()">Scarica tutti i documenti</button></div></div>
     <div class="set-card"><h4>Spazio utilizzato</h4><p id="storageInfo">Calcolo in corso…</p></div>
 
     <div class="sec-label">Informazioni</div>
@@ -4512,7 +4545,7 @@ async function exportBackup(){
     if(l.tipo==='isp')logsOut.push({...rest,fileData:blob?await blobToB64(blob):null});
     else logsOut.push(rest);
   }
-  const data=JSON.stringify({v:3,exported:new Date().toISOString(),locali:S.locali,societa:S.societa,loghi:S.loghi,scadenze:S.scadenze,discOk:S.discOk,pin:S.pin,operatori:S.operatori,lockMin:S.lockMin,prodotti:S.prodotti,etStorico:S.etStorico,punti:S.punti,aree:S.aree,docs,logs:logsOut});
+  const data=JSON.stringify({v:3,exported:new Date().toISOString(),locali:S.locali,societa:S.societa,loghi:S.loghi,scadenze:S.scadenze,discOk:S.discOk,pin:S.pin,operatori:S.operatori,personale:S.personale||[],lockMin:S.lockMin,prodotti:S.prodotti,etStorico:S.etStorico,punti:S.punti,aree:S.aree,docs,logs:logsOut});
   const nomeFile='inregola-backup-'+new Date().toISOString().slice(0,10)+'.json';
   const blob=new Blob([data],{type:'application/json'});
 
@@ -4565,7 +4598,7 @@ async function importBackup(file){
       else await dbPut('logs',r);
     }
     S.locali=data.locali||S.locali;S.pin=data.pin||'';S.lockMin=(data.lockMin!==undefined?data.lockMin:5);S.prodotti=data.prodotti||[];S.etStorico=data.etStorico||[];
-    S.operatori=data.operatori||[];
+    S.operatori=data.operatori||[];S.personale=data.personale||[];
     if(data.opPin&&!S.operatori.length)S.operatori=[{id:uid(),nome:'Operatore',cognome:'',sigla:'OP',pin:data.opPin,locale:0}];
     S.lastBackup=data.lastBackup||null;
     S.punti=data.punti||[];S.aree=data.aree||[];
@@ -4676,6 +4709,20 @@ async function preparaEsempio(){
     await dbPutRaw('docs',{id:id++,nome,locale:0,scadenza:scad[k]||null,slots:[k],extraEnti:[],fileName:nome.replace(/[^\w]+/g,'-').toLowerCase()+'.jpg',blob:await esempioImg(nome,e.nome),updated:Date.now()});
   }}
   S.scadenze=[{id:'es1',nome:'Rinnovo contratto disinfestazione',data:gg(40),locale:0}];
+  // il personale di esempio
+  const tutte={gen:true,spec:true,haccp:true,visita:true,ps:false,ai:false,prep:false,rls:false};
+  S.personale=[
+    {id:'pe1',locale:0,nome:'Luca Ferri',mansione:'Cuoco',assunto:gg(-1400),voci:{...tutte,ai:true,prep:true}},
+    {id:'pe2',locale:0,nome:'Giulia Neri',mansione:'Cameriera',assunto:gg(-700),voci:{...tutte}},
+    {id:'pe3',locale:0,nome:'Sara Conti',mansione:'Aiuto cuoco',assunto:gg(-900),voci:{...tutte,ps:true}},
+    {id:'pe4',locale:0,nome:'Paolo Galli',mansione:'Lavapiatti',assunto:gg(-40),voci:{...tutte}}];
+  const att=[['pe1','gen',-1380,null],['pe1','spec',-1380,gg(445)],['pe1','haccp',-1380,null],['pe1','visita',-300,gg(65)],['pe1','ai',-1000,gg(825)],['pe1','prep',-200,gg(530)],
+    ['pe2','gen',-690,null],['pe2','spec',-690,gg(1135)],['pe2','haccp',-690,null],['pe2','visita',-250,gg(115)],
+    ['pe3','gen',-890,null],['pe3','spec',-890,gg(935)],['pe3','haccp',-890,null],['pe3','visita',-200,gg(165)],['pe3','ps',-1075,gg(20)],
+    ['pe4','gen',-38,null],['pe4','spec',-38,gg(1787)],['pe4','haccp',-38,null]];
+  for(const [pid,vid,dc,sc] of att){const pe=S.personale.find(x=>x.id===pid),v=VP(vid);
+    const nome=v.t.replace(/:.*$/,'')+(vid==='gen'?' (generale)':vid==='spec'?' (specifica)':'')+' · '+pe.nome;
+    await dbPutRaw('docs',{id:id++,nome,locale:0,scadenza:sc,slots:[v.slot],extraEnti:[],fileName:nome.replace(/[^\w]+/g,'-').toLowerCase()+'.jpg',blob:await esempioImg(nome,'Il personale'),pers:{p:pid,v:vid,data:gg(dc)},updated:Date.now()});}
   // frigoriferi, aree e registrazioni degli ultimi giorni
   S.punti=[{id:'p1',locale:0,nome:'Frigo cucina',min:0,max:4},{id:'p2',locale:0,nome:'Cella carni',min:0,max:3},{id:'p3',locale:0,nome:'Congelatore',min:-22,max:-18}];
   S.aree=[{id:'a1',locale:0,nome:'Cucina'},{id:'a2',locale:0,nome:'Sala'},{id:'a3',locale:0,nome:'Bagni'}];
@@ -4690,6 +4737,325 @@ async function preparaEsempio(){
   await dbPutRaw('settings',{k:'cassette',v:S.cassette});
   await saveSettings();
 }
+
+/* =========================================================
+   v44 — IL PERSONALE
+   Una scheda per ogni dipendente con corsi e visita medica.
+   L'elenco delle persone sta nelle impostazioni (S.personale),
+   ogni attestato e' un documento normale (store 'docs') con in
+   piu' il campo pers:{p:idPersona,v:idVoce,data:dataCorso}.
+   Cosi' le scadenze entrano da sole nello scadenziario, nelle
+   notifiche, nella Modalita' controllo e nel link all'ispettore.
+   Un attestato sostituito resta nello storico (pers.vecchio=true)
+   senza voci collegate e senza scadenza attiva.
+   ========================================================= */
+const VOCI_PERS=[
+ {id:'gen',b:'sicurezza generale',t:'Corso sicurezza: parte generale',anni:0,slot:'itl:formazione-sicurezza',def:()=>true,
+  s:'Il corso base di 4 ore che fa ogni lavoratore. Non scade: vale per sempre, anche se cambia locale.',
+  n:'D.Lgs 81/2008 art. 37 · Accordo Stato-Regioni 17/04/2025'},
+ {id:'spec',b:'sicurezza specifica',t:'Corso sicurezza: parte specifica',anni:5,slot:'itl:formazione-sicurezza',def:()=>true,
+  s:'La parte sui rischi del tuo locale, da fare quando la persona inizia. Va aggiornata almeno ogni 5 anni, con almeno 6 ore.',
+  n:'D.Lgs 81/2008 art. 37 · Accordo Stato-Regioni 17/04/2025: aggiornamento di 6 ore ogni 5 anni'},
+ {id:'haccp',b:'HACCP',t:'Formazione alimentarista (HACCP)',anni:0,slot:'nas:formazione-alimentaristi',def:()=>true,
+  s:'Serve a chi tocca il cibo, in cucina come in sala. In Veneto non c’è una scadenza fissa: la formazione si rinnova quando cambia il lavoro o quando lo prevede il tuo manuale HACCP. Se il tuo consulente ti ha dato una data, scrivila.',
+  n:'Reg. CE 852/2004 All. II cap. XII · Veneto: L.R. 2/2013 art. 5'},
+ {id:'visita',b:'visita medica',t:'Visita medica',anni:null,slot:'itl:idoneita',def:()=>voceStato('itl','idoneita').ril!==false,
+  s:'Il giudizio di idoneità che il medico competente rilascia dopo la visita. Carica solo il giudizio, mai la cartella sanitaria: quella la tiene il medico. La data della prossima visita la trovi scritta sul giudizio.',
+  n:'D.Lgs 81/2008 art. 41'},
+ {id:'ps',b:'primo soccorso',t:'Addetto primo soccorso',anni:3,slot:'itl:primo-soccorso',def:()=>false,
+  s:'Solo per chi è stato nominato addetto al primo soccorso. Il corso va aggiornato ogni 3 anni.',
+  n:'D.Lgs 81/2008 art. 45 · DM 388/2003 art. 3: aggiornamento almeno ogni 3 anni'},
+ {id:'ai',b:'antincendio',t:'Addetto antincendio',anni:5,slot:'vvf:addetti-antincendio',def:()=>false,
+  s:'Solo per chi è stato nominato addetto antincendio. Il corso va aggiornato ogni 5 anni.',
+  n:'D.Lgs 81/2008 art. 37 c. 9 · DM 2/09/2021: aggiornamento ogni 5 anni'},
+ {id:'prep',b:'preposto',t:'Preposto',anni:2,slot:'itl:formazione-sicurezza',def:()=>false,
+  s:'Solo per chi coordina il lavoro degli altri, per esempio il capo cuoco o il responsabile di sala. Il corso va aggiornato ogni 2 anni.',
+  n:'D.Lgs 81/2008 art. 37 · Accordo Stato-Regioni 17/04/2025: aggiornamento di 6 ore ogni 2 anni'},
+ {id:'rls',b:'RLS',t:'Rappresentante per la sicurezza (RLS)',anni:1,slot:'itl:rls',def:()=>false,cop:false,
+  s:'Solo per chi è stato eletto RLS. L’aggiornamento è di norma ogni anno: la durata la fissa il contratto collettivo.',
+  n:'D.Lgs 81/2008 art. 37 c. 11'}
+];
+const VP=id=>VOCI_PERS.find(v=>v.id===id);
+const SLOT_PERS=[...new Set(VOCI_PERS.filter(v=>v.cop!==false).map(v=>v.slot))];
+function persLocale(loc){return(S.personale||[]).filter(p=>p.locale===(loc===undefined?S.locale:loc)&&!p.cessato)}
+function persVoci(p){return VOCI_PERS.filter(v=>p.voci&&p.voci[v.id])}
+function persAtt(pid,vid,tutti){return S.docs.filter(d=>d.pers&&d.pers.p===pid&&d.pers.v===vid&&(tutti||!d.pers.vecchio))}
+function addAnni(data,anni){if(!data||!anni)return'';const d=new Date(data+'T12:00:00');d.setFullYear(d.getFullYear()+anni);return d.toISOString().slice(0,10)}
+/* stato di una voce per una persona: ok, warn, exp, manca */
+function persVoceStato(p,v){
+  const a=persAtt(p.id,v.id)[0];
+  if(!a)return{st:'manca',a:null};
+  return{st:scadStato(a),a};
+}
+function persStato(p){
+  const voci=persVoci(p).map(v=>({v,...persVoceStato(p,v)}));
+  const exp=voci.filter(x=>x.st==='exp'),manca=voci.filter(x=>x.st==='manca'),warn=voci.filter(x=>x.st==='warn');
+  const st=exp.length||manca.length?'ko':warn.length?'warn':'ok';
+  let frase='Tutto in regola';
+  if(exp.length)frase=exp[0].v.b.charAt(0).toUpperCase()+exp[0].v.b.slice(1)+': scaduto il '+fmtDate(exp[0].a.scadenza);
+  else if(manca.length)frase='Manca: '+manca.map(x=>x.v.b).join(', ');
+  else if(warn.length)frase=warn[0].v.b.charAt(0).toUpperCase()+warn[0].v.b.slice(1)+': scade il '+fmtDate(warn[0].a.scadenza);
+  if(exp.length+manca.length>1&&exp.length)frase+=', più altro';
+  return{st,frase,voci};
+}
+/* una voce della checklist legata al personale: null se nessuno la segue */
+function slotPersonale(key,loc){
+  if(!SLOT_PERS.includes(key))return null;
+  const ps=persLocale(loc);let tot=0,ok=0;
+  ps.forEach(p=>persVoci(p).filter(v=>v.slot===key&&v.cop!==false).forEach(v=>{tot++;const s=persVoceStato(p,v).st;if(s==='ok'||s==='warn')ok++;}));
+  if(!tot)return null;
+  return{tot,ok,pronta:ok===tot};
+}
+function slotFatto(key,docs){
+  const sp=slotPersonale(key);
+  if(sp)return sp.pronta;
+  return docs.some(d=>(d.slots||[]).includes(key))||(key==='itl:cassetta-ps'&&cassettaStato(S.locale).pronta);
+}
+function rigaPersonaleVoce(key){
+  const sp=slotPersonale(key);
+  if(!sp)return SLOT_PERS.includes(key)?`<button class="ci-link" onclick="go('personale')">Segui i corsi persona per persona</button>`:'';
+  return `<button class="ci-link forte" onclick="go('personale')">Il personale: ${sp.ok} su ${sp.tot} a posto</button>`;
+}
+
+/* ---------- vista: elenco ---------- */
+function vPersonale(){
+  const ps=persLocale(),stati=ps.map(p=>({p,...persStato(p)}));
+  const ko=stati.filter(x=>x.st==='ko').length,wa=stati.filter(x=>x.st==='warn').length,ok=stati.length-ko-wa;
+  const usciti=(S.personale||[]).filter(p=>p.locale===S.locale&&p.cessato);
+  const intro=!lsJ('eir_pers_guida',0);
+  return topbar()+`<div class="page-head">
+    <button class="back-btn" onclick="go('altro')">&#8592; Altro</button>
+    <h2>Il personale</h2>
+    <div class="ph-meta">${esc(S.locali[S.locale]||'')} &middot; corsi e visite di ogni dipendente</div>
+  </div>
+  <div class="wrap">
+    ${stati.length?`<div class="cas-stato ${ko?'manca':wa?'warn':'ok'}"><b>${ko?(ko===1?'1 persona da sistemare':ko+' persone da sistemare'):wa?'Quasi tutti in regola':'Tutti in regola'}</b><span>Su ${stati.length===1?'1 persona':stati.length+' persone'}: ${[ok?ok+' in regola':'',wa?wa+' con una scadenza vicina':'',ko?ko+' da sistemare':''].filter(Boolean).join(', ')}.</span></div>`:''}
+    ${intro||!stati.length?`<div class="rs-box chi"><b>Come funziona</b><ol class="rich-passi">
+      <li>Aggiungi i tuoi dipendenti, uno alla volta, e scegli quali corsi deve avere ognuno.</li>
+      <li>Per ogni corso scrivi la data e carica l’attestato: basta una foto. La scadenza la calcolo io.</li>
+      <li>Quando un corso sta per scadere ti arriva la notifica, come per gli altri documenti.</li>
+      <li>Al controllo dell’Ispettorato del Lavoro, l’ispettore vede gli attestati persona per persona.</li></ol>
+      ${stati.length?`<button class="link-btn" onclick="lsS('eir_pers_guida',1);render()">Ho capito, nascondi</button>`:''}</div>`:''}
+    <div class="row" style="margin:14px 0 6px">
+      <button class="sm-btn green" onclick="openPersonaModal()">Aggiungi un dipendente</button>
+      ${stati.length?`<button class="sm-btn" onclick="persInviaStampa()">Invia o stampa il riepilogo</button>`:''}
+    </div>
+    ${stati.length?`<div class="sec-label">I dipendenti</div><div class="lista">${stati.map(x=>`<button class="riga-pers" onclick="S.persona='${x.p.id}';go('persona')">
+      <span class="pp ${x.st}"></span><span class="rp-txt"><b>${esc(x.p.nome)}</b><span>${esc(x.p.mansione||'')}${x.p.mansione?' &middot; ':''}${esc(x.frase)}</span></span><span class="fre">&#8250;</span></button>`).join('')}</div>`
+      :`<div class="empty">Non hai ancora aggiunto nessun dipendente.</div>`}
+    ${usciti.length?`<details class="pers-usciti"><summary>Non lavorano più qui (${usciti.length})</summary>${usciti.map(p=>`<div class="pu-riga"><span>${esc(p.nome)}</span><button class="link-btn" onclick="persRiattiva('${p.id}')">Rimetti in elenco</button></div>`).join('')}</details>`:''}
+    <p class="prof-sub" style="margin-top:18px">Turni e presenze non si segnano qui: questa pagina serve per i corsi e le visite che l’ispettore ti chiede.</p>
+  </div>`+navBar();
+}
+
+/* ---------- vista: scheda della persona ---------- */
+function vPersona(){
+  const p=(S.personale||[]).find(x=>x.id===S.persona);
+  if(!p){S.screen='personale';return vPersonale();}
+  const ps=persStato(p);
+  const altre=VOCI_PERS.filter(v=>!p.voci[v.id]);
+  return topbar()+`<div class="page-head">
+    <button class="back-btn" onclick="go('personale')">&#8592; Il personale</button>
+    <h2>${esc(p.nome)}</h2>
+    <div class="ph-meta">${esc(p.mansione||'Dipendente')}${p.assunto?' &middot; assunto il '+fmtDate(p.assunto):''}</div>
+    <div class="row" style="margin-top:12px">
+      <button class="sm-btn" onclick="openPersonaModal('${p.id}')">Modifica</button>
+      <button class="sm-btn" onclick="persInviaStampa('${p.id}')">Invia o stampa la scheda</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="cas-stato ${ps.st==='ok'?'ok':ps.st==='warn'?'warn':'manca'}"><b>${ps.st==='ok'?'In regola':ps.st==='warn'?'Quasi tutto a posto':'Da sistemare'}</b><span>${esc(ps.frase)}.</span></div>
+    <div class="lista">${ps.voci.map(x=>{const v=x.v,a=x.a;
+      const badge=x.st==='manca'?'<span class="badge manca">Manca</span>':x.st==='exp'?'<span class="badge exp">Scaduto</span>':x.st==='warn'?'<span class="badge scad">In scadenza</span>':'<span class="badge ok">OK</span>';
+      const info=a?`<div class="pv-info">${a.pers.data?(v.id==='visita'?'Visita del ':'Corso del ')+fmtDate(a.pers.data)+' &middot; ':''}${a.scadenza?(v.id==='visita'?'prossima visita entro il ':'scade il ')+fmtDate(a.scadenza):'non scade'}</div>`:'';
+      const storico=persAtt(p.id,v.id,true).filter(d=>d.pers.vecchio);
+      return `<div class="check-item">
+        <div class="ci-top"><h4>${esc(v.t)}</h4>${badge}</div>
+        ${info}
+        ${a?docRow(a):''}
+        <details class="ci-norma-box"><summary>Cos’è</summary><div class="ci-spiega" style="margin-top:6px">${esc(v.s)}</div><div class="ci-norma">${esc(v.n)}</div></details>
+        ${storico.length?`<details class="ci-norma-box"><summary>Attestati precedenti (${storico.length})</summary>${storico.map(docRow).join('')}</details>`:''}
+        <div class="ci-azioni">
+          ${a?`<button class="sm-btn" onclick="openAttestato('${p.id}','${v.id}',true)">${v.id==='visita'?'Ha fatto la nuova visita':'Ha rifatto il corso'}</button>`
+             :`<button class="sm-btn green" onclick="openAttestato('${p.id}','${v.id}')">${v.id==='visita'?'Carica il giudizio':'Carica l’attestato'}</button>`}
+        </div></div>`;}).join('')}</div>
+    ${altre.some(v=>['ps','ai','prep','rls'].includes(v.id))?`<p class="prof-sub" style="margin-top:14px">Se questa persona fa anche da addetto al primo soccorso, addetto antincendio, preposto o RLS, tocca <b>Modifica</b> e aggiungi il corso.</p>`:''}
+    <button class="link-btn" style="margin-top:18px" onclick="persCessa('${p.id}')">Non lavora più qui</button>
+  </div>`+navBar();
+}
+
+/* ---------- aggiungi o modifica una persona ---------- */
+function openPersonaModal(id){
+  const p=id?(S.personale||[]).find(x=>x.id===id):null;
+  const voci=p?p.voci:Object.fromEntries(VOCI_PERS.map(v=>[v.id,v.def()]));
+  $('#layer').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">
+    <h3>${p?'Modifica dipendente':'Nuovo dipendente'}</h3>
+    <div class="f-group"><label>Nome e cognome</label><input type="text" id="psNome" value="${esc(p?p.nome:'')}" placeholder="Es. Marco Rossi"></div>
+    <div class="f-group"><label>Mansione</label><input type="text" id="psMans" list="psMansList" value="${esc(p?p.mansione:'')}" placeholder="Es. Cameriere"><datalist id="psMansList">${['Cameriere','Cuoco','Aiuto cuoco','Pizzaiolo','Barista','Lavapiatti','Responsabile di sala'].map(x=>`<option value="${x}">`).join('')}</datalist></div>
+    <div class="f-group"><label>Data di assunzione (facoltativa)</label><input type="date" id="psAss" value="${p&&p.assunto?p.assunto:''}"></div>
+    <div class="f-group"><label>Cosa deve avere questa persona</label>
+      <div class="ps-voci">${VOCI_PERS.map(v=>`<label class="ps-voce"><input type="checkbox" data-v="${v.id}" ${voci[v.id]?'checked':''}><span><b>${esc(v.t)}</b>${esc(primaFrase(v.s))}</span></label>`).join('')}</div></div>
+    <div class="m-actions">
+      <button class="btn ghost" onclick="closeModal()">Annulla</button>
+      <button class="btn primary" onclick="salvaPersona(${p?`'${p.id}'`:'null'})">Salva</button>
+    </div></div></div>`;
+}
+function salvaPersona(id){
+  const nome=$('#psNome').value.trim();
+  if(!nome)return toast('Scrivi il nome e cognome');
+  const voci={};document.querySelectorAll('.ps-voce input').forEach(c=>voci[c.dataset.v]=c.checked);
+  if(!S.personale)S.personale=[];
+  let p=id?S.personale.find(x=>x.id===id):null;
+  if(!p){p={id:'pe'+nuovoId(),locale:S.locale};S.personale.push(p);}
+  Object.assign(p,{nome,mansione:$('#psMans').value.trim(),assunto:$('#psAss').value||'',voci});
+  saveSettings();closeModal();
+  if(!id){S.persona=p.id;go('persona');}else render();
+  toast('Salvato');
+}
+async function persCessa(id){
+  const p=S.personale.find(x=>x.id===id);if(!p)return;
+  if(!confirm(p.nome+' non lavora più qui? Lo tolgo dall’elenco e le sue scadenze non ti arrivano più. Gli attestati restano salvati e puoi rimetterlo in elenco quando vuoi.'))return;
+  p.cessato=true;saveSettings();
+  for(const d of S.docs.filter(d=>d.pers&&d.pers.p===id&&!d.pers.vecchio)){
+    d.pers.sospeso={slots:d.slots,scadenza:d.scadenza};d.slots=[];d.scadenza=null;await dbPut('docs',d);
+  }
+  S.docs=await dbAll('docs');go('personale');toast('Fatto');
+}
+async function persRiattiva(id){
+  const p=S.personale.find(x=>x.id===id);if(!p)return;
+  p.cessato=false;saveSettings();
+  for(const d of S.docs.filter(d=>d.pers&&d.pers.p===id&&d.pers.sospeso)){
+    d.slots=d.pers.sospeso.slots||[];d.scadenza=d.pers.sospeso.scadenza||null;delete d.pers.sospeso;await dbPut('docs',d);
+  }
+  S.docs=await dbAll('docs');render();toast('Rimesso in elenco');
+}
+
+/* ---------- carica o rinnova un attestato ---------- */
+function openAttestato(pid,vid,rinnovo){
+  const p=S.personale.find(x=>x.id===pid),v=VP(vid);modalFile=null;
+  const vis=vid==='visita';
+  $('#layer').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">
+    <h3>${esc(v.t)}</h3>
+    <p style="font-size:13.5px;color:var(--ink2);margin:-6px 0 14px">${esc(p.nome)}${rinnovo?' &middot; l’attestato di prima resta nello storico':''}</p>
+    ${vis?'<div class="pv-avviso">Carica solo il giudizio di idoneità. La cartella sanitaria la tiene il medico competente e non va caricata qui.</div>':''}
+    <div class="f-group"><label>${vis?'Data della visita':'Data del corso'}</label><input type="date" id="atData" onchange="attCalcola('${vid}')"></div>
+    <div class="f-group"><label>${vis?'Data della prossima visita':'Scadenza'}</label><input type="date" id="atScad">
+      <div class="f-help" id="atAiuto">${vis?'La trovi scritta sul giudizio del medico.':v.anni?'La calcolo io dalla data del corso: '+v.anni+(v.anni===1?' anno':' anni')+'. Se sull’attestato c’è scritto diverso, correggila.':'Questo corso non ha una scadenza fissa. Lasciala vuota, oppure scrivi la data che ti ha dato il consulente.'}</div></div>
+    <div class="f-group"><label>${vis?'Il giudizio di idoneità':'L’attestato'} (foto o PDF)</label>
+      <input type="file" id="docFile" accept="application/pdf,image/*" style="display:none" onchange="pickFileAtt(this)">
+      <button class="file-drop" id="fileDrop" style="width:100%" onclick="document.getElementById('docFile').click()">Tocca per scattare una foto o scegliere un file</button></div>
+    <div class="m-actions">
+      <button class="btn ghost" onclick="closeModal()">Annulla</button>
+      <button class="btn primary" onclick="salvaAttestato('${pid}','${vid}')">Salva</button>
+    </div></div></div>`;
+}
+function attCalcola(vid){const v=VP(vid),d=$('#atData').value;if(v.anni&&d)$('#atScad').value=addAnni(d,v.anni);}
+function pickFileAtt(inp){if(!inp.files.length)return;modalFile=inp.files[0];const b=$('#fileDrop');b.classList.add('has-file');b.textContent=modalFile.name;}
+async function salvaAttestato(pid,vid){
+  const p=S.personale.find(x=>x.id===pid),v=VP(vid);
+  const data=$('#atData').value,scad=$('#atScad').value;
+  if(!data)return toast(vid==='visita'?'Scrivi la data della visita':'Scrivi la data del corso');
+  if(!modalFile)return toast('Fai una foto o scegli il file');
+  for(const d of persAtt(pid,vid)){d.pers.vecchio=true;d.pers.scadVecchia=d.scadenza;d.scadenza=null;d.slots=[];await dbPut('docs',d);}
+  const nome=v.t.replace(/:.*$/,'')+(vid==='gen'?' (generale)':vid==='spec'?' (specifica)':'')+' · '+p.nome;
+  await dbPut('docs',{nome,locale:p.locale,scadenza:scad||null,slots:[v.slot],extraEnti:[],fileName:modalFile.name,blob:modalFile,pers:{p:pid,v:vid,data},updated:Date.now()});
+  S.docs=await dbAll('docs');closeModal();render();toast('Salvato');
+}
+
+/* ---------- invio e stampa ---------- */
+function persTesto(lista){
+  return lista.map(p=>{const s=persStato(p);
+    return p.nome.toUpperCase()+(p.mansione?' — '+p.mansione:'')+'\n'+s.voci.map(x=>'  '+x.v.t+': '+(x.st==='manca'?'MANCA':(x.a.pers.data?'del '+fmtDate(x.a.pers.data)+', ':'')+(x.a.scadenza?(x.st==='exp'?'SCADUTO il ':'scade il ')+fmtDate(x.a.scadenza):'non scade'))).join('\n');
+  }).join('\n\n');
+}
+async function persInviaStampa(pid){
+  const lista=pid?[S.personale.find(x=>x.id===pid)]:persLocale();
+  $('#layer').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">
+    <h3>${pid?'La scheda di '+esc(lista[0].nome):'Il riepilogo del personale'}</h3>
+    <p style="font-size:14px;color:var(--ink2);margin:-4px 0 16px">Puoi stamparlo o salvarlo in PDF, oppure mandarlo come messaggio al consulente.</p>
+    <div class="m-actions" style="flex-wrap:wrap">
+      <button class="btn ghost" onclick="closeModal()">Chiudi</button>
+      <button class="btn ghost" onclick="persInvia(${pid?`'${pid}'`:'null'})">Invia</button>
+      <button class="btn primary" onclick="persStampa(${pid?`'${pid}'`:'null'})">Stampa o salva PDF</button>
+    </div></div></div>`;
+}
+async function persInvia(pid){
+  const lista=pid?[S.personale.find(x=>x.id===pid)]:persLocale();
+  const t='Corsi e visite del personale — '+S.locali[S.locale]+'\n\n'+persTesto(lista);
+  try{if(navigator.share){await navigator.share({title:'Il personale',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);toast('Testo copiato: incollalo dove vuoi')}catch(e){toast('Usa Stampa per salvarlo in PDF')}
+}
+function persStampa(pid){
+  const lista=pid?[S.personale.find(x=>x.id===pid)]:persLocale();
+  const corpo=lista.map(p=>{const s=persStato(p);
+    return `<div class="varea">${esc(p.nome)}${p.mansione?' — '+esc(p.mansione):''}${p.assunto?' · assunto il '+fmtDate(p.assunto):''}</div>
+    <table><thead><tr><th>Corso o visita</th><th>Data</th><th>Scadenza</th><th>Stato</th></tr></thead><tbody>${s.voci.map(x=>`<tr><td>${esc(x.v.t)}</td><td>${x.a&&x.a.pers.data?fmtDate(x.a.pers.data):'—'}</td><td>${x.a?(x.a.scadenza?fmtDate(x.a.scadenza):'non scade'):'—'}</td><td class="${x.st==='ok'||x.st==='warn'?'ok':'ko'}">${x.st==='manca'?'MANCA':x.st==='exp'?'SCADUTO':x.st==='warn'?'in scadenza':'in regola'}</td></tr>`).join('')}</tbody></table>`;}).join('');
+  closeModal();apriStampa((pid?'Scheda di '+lista[0].nome:'Il personale')+' — corsi e visite',corpo);
+}
+
+/* ---------- Modalita' controllo: il personale persona per persona ---------- */
+function controlloPersonale(){
+  const ps=persLocale();if(!ps.length)return'';
+  return `<div class="grp-ente">Il personale, persona per persona</div>${ps.map(p=>{const s=persStato(p);
+    return `<details class="ctl-pers"><summary><span class="pp ${s.st}"></span><b>${esc(p.nome)}</b><i>${esc(p.mansione||'')}</i></summary>
+      ${s.voci.map(x=>`<div class="ctl-pv"><span>${esc(x.v.t)}</span>${x.a?docRow(x.a):'<span class="badge manca">Manca</span>'}</div>`).join('')}</details>`;}).join('')}`;
+}
+
+/* =========================================================
+   v44 — SCARICA TUTTI I DOCUMENTI (zip)
+   Un file zip senza compressione, fatto qui nel telefono:
+   una cartella per locale, dentro una per ente, con i file
+   chiamati come i documenti. Gli attestati vanno in
+   «Il personale/<nome>».
+   ========================================================= */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zipCrea(files){
+  const enc=new TextEncoder(),parti=[],centr=[];let off=0;
+  const now=new Date(),dt=((now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1)),dd=(((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate());
+  for(const f of files){
+    const nome=enc.encode(f.nome),crc=crc32(f.dati),n=f.dati.length;
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);
+    h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,crc,true);h.setUint32(18,n,true);h.setUint32(22,n,true);
+    h.setUint16(26,nome.length,true);h.setUint16(28,0,true);
+    parti.push(new Uint8Array(h.buffer),nome,f.dati);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);
+    c.setUint16(12,dt,true);c.setUint16(14,dd,true);c.setUint32(16,crc,true);c.setUint32(20,n,true);c.setUint32(24,n,true);
+    c.setUint16(28,nome.length,true);c.setUint32(42,off,true);
+    centr.push(new Uint8Array(c.buffer),nome);
+    off+=30+nome.length+n;
+  }
+  const lenC=centr.reduce((s,x)=>s+x.length,0);
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,lenC,true);e.setUint32(16,off,true);
+  return new Blob([...parti,...centr,new Uint8Array(e.buffer)],{type:'application/zip'});
+}
+const nomeFileOk=s=>String(s||'documento').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim().slice(0,90)||'documento';
+async function scaricaTuttoZip(){
+  const docs=S.docs.filter(d=>d.blob);
+  if(!docs.length)return toast('Non ci sono ancora documenti da scaricare');
+  toast('Preparo il file con tutti i documenti…');
+  const usati=new Set(),files=[];
+  for(const d of docs){
+    const loc=nomeFileOk(S.locali[d.locale]||'Locale');
+    let cart;
+    if(d.pers){const p=(S.personale||[]).find(x=>x.id===d.pers.p);cart='Il personale/'+nomeFileOk(p?p.nome:'Dipendente')+(d.pers.vecchio?'/Precedenti':'');}
+    else{const e=docEnti(d)[0];cart=e?nomeFileOk(ENTE(e).nome):'Altri documenti';}
+    const ext=((d.fileName||'').match(/\.[a-z0-9]{2,5}$/i)||[(d.blob.type||'').includes('pdf')?'.pdf':'.jpg'])[0].toLowerCase();
+    let base=loc+'/'+cart+'/'+nomeFileOk(d.nome),nome=base+ext,i=2;
+    while(usati.has(nome.toLowerCase()))nome=base+' ('+(i++)+')'+ext;
+    usati.add(nome.toLowerCase());
+    files.push({nome,dati:new Uint8Array(await d.blob.arrayBuffer())});
+  }
+  const zip=zipCrea(files),nf='EssereInRegola-documenti-'+fmtDate(new Date().toISOString().slice(0,10)).replace(/\//g,'-')+'.zip';
+  try{const f=new File([zip],nf,{type:'application/zip'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'I miei documenti'});return;}}catch(e){if(e&&e.name==='AbortError')return}
+  const url=URL.createObjectURL(zip),a=document.createElement('a');a.href=url;a.download=nf;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);toast('File scaricato');
+}
+
 /* ---------- avvio ---------- */
 (async()=>{
   await openDB();

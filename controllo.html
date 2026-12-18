@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Controllo gratuito del tuo locale · EssereInRegola</title>
+<meta name="description" content="Rispondi a 10 domande e scopri subito quali documenti servono al tuo bar o ristorante, ente per ente, con la legge accanto. Gratis, senza registrarti, senza che nessuno ti chiami.">
+<meta name="theme-color" content="#1d4634">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="Controllo gratuito del tuo locale">
+<meta property="og:description" content="10 domande, 3 minuti: scopri quali documenti servono al tuo locale. Senza registrarti, senza che nessuno ti chiami.">
+<meta property="og:image" content="https://essereinregola.it/img/app-controllo.jpg">
+<link rel="preload" href="fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Archivo';font-weight:400;font-display:swap;src:url(fonts/archivo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:500;font-display:swap;src:url(fonts/archivo-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:600;font-display:swap;src:url(fonts/archivo-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:700;font-display:swap;src:url(fonts/archivo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:800 900;font-display:swap;src:url(fonts/archivo-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500 900;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --ink:#1a1d1b;--ink2:#4a4f4b;--ink3:#767b76;
+  --bg:#ecebe2;--card:#f7f6f0;--card2:#e3e1d6;
+  --verde:#1d4634;--verde2:#2d6a50;--rosso:#b23427;--rosso-bg:#f3dcd7;
+  --line:#c9c7bb;--line2:#b9b7ab;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --sans:'Archivo',-apple-system,system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;min-height:100vh}
+button{font-family:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.barra{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--ink);padding:calc(10px + env(safe-area-inset-top)) 20px 10px}
+.barra-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em;text-decoration:none}
+.logo i{width:28px;height:28px;background:var(--verde);display:grid;place-items:center;border-radius:2px}
+.barra a.esci{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.etic{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.etic.verde{color:var(--verde)}
+h1{font-size:40px;line-height:1.04;font-weight:800;letter-spacing:-.035em;margin-top:12px}
+.intro{font-size:18px;color:var(--ink2);margin-top:14px;max-width:600px}
+.punti{list-style:none;margin-top:22px;display:grid;gap:10px}
+.punti li{display:flex;gap:11px;align-items:flex-start;font-size:16.5px;font-weight:600}
+.punti li i{width:24px;height:24px;border-radius:50%;background:var(--verde);display:grid;place-items:center;flex-shrink:0;margin-top:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:2px;font-size:17px;font-weight:800;letter-spacing:-.01em;text-decoration:none;border:2px solid var(--verde);background:var(--verde);color:#fff}
+.btn.vuoto{background:transparent;color:var(--verde)}
+.btn.grande{width:100%;max-width:420px}
+.nota{font-size:14px;color:var(--ink3);margin-top:14px;max-width:560px}
+.nota b{color:var(--ink2)}
+/* domande */
+.prog{margin-top:22px}
+.prog-t{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+.prog-b{height:8px;background:var(--card2);margin-top:8px;border-radius:999px;overflow:hidden}
+.prog-b span{display:block;height:100%;background:var(--verde);border-radius:999px;transition:width .3s}
+.dom{margin-top:30px}
+.dom h2{font-size:29px;line-height:1.12;font-weight:800;letter-spacing:-.025em}
+.dom .aiuto{font-size:15.5px;color:var(--ink2);margin-top:10px}
+.opz{display:grid;gap:10px;margin-top:22px}
+.opz button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:62px;padding:14px 18px;text-align:left;background:var(--card);border:2px solid var(--line2);border-radius:2px;font-size:17.5px;font-weight:700}
+.opz button:hover{border-color:var(--verde)}
+.opz button.on{border-color:var(--verde);background:#e2ebe5}
+.opz button small{display:block;font-size:13.5px;font-weight:500;color:var(--ink2);margin-top:2px}
+.opz button .fr{font-size:22px;color:var(--ink3)}
+.nav-dom{display:flex;justify-content:space-between;margin-top:20px}
+.link{background:none;border:0;font-size:15px;font-weight:700;color:var(--verde);padding:10px 0;text-decoration:underline;text-underline-offset:3px}
+/* risultato */
+.ris-top{margin-top:26px;background:var(--verde);color:#fff;padding:26px 22px;border-radius:2px}
+.ris-top .etic{color:#bfd3c7}
+.ris-top h2{font-size:34px;line-height:1.08;font-weight:800;letter-spacing:-.03em;margin-top:8px}
+.ris-top h2 b{color:#fff;background:rgba(255,255,255,.14);padding:0 6px}
+.ris-top p{font-size:16px;color:#dbe6df;margin-top:10px}
+.enti-mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.enti-mini span{font-size:13px;font-weight:700;background:rgba(255,255,255,.12);padding:5px 10px;border-radius:999px}
+.sez{margin-top:34px}
+.sez h3{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.sez>p{font-size:16px;color:var(--ink2);margin-top:8px}
+.conta{margin-top:16px;display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line2);padding:14px 16px;border-radius:2px}
+.conta b{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--verde);min-width:70px}
+.conta span{font-size:15px;font-weight:600;color:var(--ink2)}
+.voci{display:grid;gap:10px;margin-top:14px}
+.voce{background:var(--card);border:1px solid var(--line2);border-left:5px solid var(--rosso);padding:15px 16px;border-radius:2px}
+.voce.ok{border-left-color:var(--verde);opacity:.78}
+.voce-t{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.voce h4{font-size:16.5px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.voce .ente{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.voce p{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.voce .multa{font-size:14.5px;font-weight:800;color:var(--rosso);margin-top:8px}
+.voce .legge{font-family:var(--mono);font-size:11.5px;color:var(--ink3);margin-top:6px;letter-spacing:.02em}
+.ce{flex-shrink:0;display:flex;align-items:center;gap:7px;background:#fff;border:2px solid var(--line2);border-radius:999px;padding:6px 12px 6px 8px;font-size:13.5px;font-weight:800;white-space:nowrap}
+.ce i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center}
+.voce.ok .ce{border-color:var(--verde);color:var(--verde)}
+.voce.ok .ce i{background:var(--verde);border-color:var(--verde)}
+details.ente-box{background:var(--card);border:1px solid var(--line2);margin-top:10px;border-radius:2px}
+details.ente-box summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 16px;font-weight:800;font-size:16.5px;cursor:pointer}
+details.ente-box summary::-webkit-details-marker{display:none}
+details.ente-box summary small{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink3);letter-spacing:.04em}
+details.ente-box summary .fr{transition:transform .2s;color:var(--ink3)}
+details.ente-box[open] summary .fr{transform:rotate(90deg)}
+.el{padding:0 16px 10px}
+.el div{padding:10px 0;border-top:1px solid var(--line);font-size:15px;font-weight:600}
+.el div span{display:block;font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--ink3);margin-top:3px}
+.azioni{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cta{margin-top:36px;background:var(--card);border:2px solid var(--verde);padding:24px 20px;border-radius:2px}
+.cta h3{font-size:25px;line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.cta p{font-size:16px;color:var(--ink2);margin-top:8px}
+.cta .azioni{margin-top:18px}
+.vuoto-msg{font-size:16px;color:var(--ink2);margin-top:12px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding:22px 20px calc(30px + env(safe-area-inset-bottom));font-size:13px;color:var(--ink3);text-align:center}
+footer a{color:var(--ink2)}
+.schermo{padding-bottom:20px}
+@media(min-width:760px){
+  h1{font-size:52px}
+  .dom h2{font-size:34px}
+  .ris-top{padding:32px 30px}
+  .ris-top h2{font-size:42px}
+  .opz.due{grid-template-columns:1fr 1fr}
+}
+@media print{.barra,.azioni,.cta,.ce,footer,.nav-dom{display:none!important}body{background:#fff}.voce,.ris-top{break-inside:avoid}.ris-top{background:#fff;color:#000;border:2px solid #000}.ris-top *{color:#000!important}details.ente-box{display:block}details.ente-box .el{display:block}}
+</style>
+</head>
+<body>
+<header class="barra"><div class="barra-in">
+  <a class="logo" href="index.html"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>EssereInRegola</a>
+  <a class="esci" href="index.html">Torna al sito</a>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer>Le risposte restano su questo telefono: non le mandiamo da nessuna parte. · <a href="privacy.html">Informativa privacy</a></footer>
+
+<script src="regole.js?v=45"></script>
+<script>
+/* =========================================================
+   CONTROLLO GRATUITO
+   10 domande, poi l'elenco dei documenti che servono al locale.
+   Usa le stesse regole dell'app (regole.js), cosi' il risultato
+   e' uguale a quello che l'app mostrera' dopo l'accesso.
+   Niente viene mandato online: le risposte stanno nel telefono
+   e passano all'app (localStorage 'eir_controllo') solo se
+   la persona tocca «Mettiti in regola».
+   ========================================================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SPUNTA='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const opzTipo=PROF_BLOCCHI[0].dom.find(d=>d.k==='tipo').opt;
+const DOMANDE=[
+ {t:'Che tipo di locale hai?',opz:opzTipo.map(([v,l])=>({l,r:{tipo:v}})),eti:r=>(opzTipo.find(o=>o[0]===r.tipo)||[])[1]},
+ {t:'Quante persone ci lavorano?',aiuto:'Conta dipendenti, soci che lavorano, familiari e stagionali. Il titolare di una ditta individuale non si conta.',
+  opz:[{l:'Nessuno, lavoro da solo',r:{lavoratori:0}},{l:'Da 1 a 9',r:{lavoratori:5}},{l:'10 o più',r:{lavoratori:12}}],
+  eti:r=>r.lavoratori===0?'senza dipendenti':r.lavoratori===5?'da 1 a 9 persone al lavoro':'10 o più persone al lavoro'},
+ {t:'Quante persone ci sono dentro al massimo, nello stesso momento?',aiuto:'Clienti e personale insieme, nella serata più piena.',
+  opz:[{l:'Fino a 50',r:{presenze:40}},{l:'Più di 50',r:{presenze:80}}],eti:r=>r.presenze>50?'più di 50 persone dentro':'fino a 50 persone dentro'},
+ {t:'Vendi alcolici?',sino:'alcolici',eti:r=>r.alcolici?'con alcolici':''},
+ {t:'Hai tavolini all’esterno?',aiuto:'Dehors, plateatico, anche solo qualche tavolino sul marciapiede.',sino:'dehors',eti:r=>r.dehors?'con tavolini fuori':''},
+ {t:'Metti musica o hai la TV accesa in sala?',
+  opz:[{l:'No, niente',r:{musica:'no',tv:false}},{l:'Musica di sottofondo, radio o TV',r:{musica:'ambiente',tv:true}},{l:'Musica dal vivo, karaoke o si balla',sub:'Anche solo qualche sera',r:{musica:'dalvivo',tv:true}}],
+  eti:r=>r.musica==='no'?'':r.musica==='ambiente'?'con musica o TV':'con musica dal vivo'},
+ {t:'Hai telecamere?',sino:'videosorv',eti:r=>r.videosorv?'con telecamere':''},
+ {t:'Friggi?',sino:'frittura',eti:r=>r.frittura?'con frittura':''},
+ {t:'Hai GPL in bombole o serbatoio?',sino:'gpl',eti:r=>r.gpl?'con GPL':''},
+ {t:'Hai un forno a legna o una canna fumaria?',sino:'forno_legna',eti:r=>r.forno_legna?'con forno a legna o canna fumaria':''}
+];
+/* i documenti di base, in ordine di importanza: si mostrano i primi 10 che riguardano il locale */
+const PRIORITA=['itl:dvr','nas:haccp','plq:scia-somministrazione','nas:allergeni','itl:formazione-sicurezza','nas:formazione-alimentaristi','itl:unilav','itl:idoneita','vvf:rischio-incendio','vvf:estintori','nas:tracciabilita','nas:temperature','itl:rspp','itl:primo-soccorso','itl:durc','gen:polizza-cat','plq:siae'];
+let passo=-1,R={},spunte={};
+try{const v=JSON.parse(sessionStorage.getItem('eir_ck_stato')||'null');if(v){passo=v.passo;R=v.R||{};spunte=v.spunte||{};}}catch(e){}
+function salvaStato(){try{sessionStorage.setItem('eir_ck_stato',JSON.stringify({passo,R,spunte}))}catch(e){}}
+
+/* stato di una voce con le risposte date: stessa logica dell'app */
+function riguarda(eid,itId){
+  const r=REGOLE[eid+':'+itId];if(!r)return true;
+  let v;try{v=r.ril(R);}catch(e){v=null;}
+  return v!==false;
+}
+/* la cifra piu' alta in euro scritta nella sanzione */
+function euroMax(z){
+  if(!z)return 0;let m=0;
+  String(z).replace(/(\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?\s*(?:€|euro)/g,(t,n)=>{const v=parseInt(n.replace(/\./g,''),10);if(v>m)m=v;return t;});
+  return m;
+}
+const fmtEuro=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €';
+function vociLocale(){
+  const out=[];
+  ENTI.forEach(e=>e.items.forEach(it=>{if(riguarda(e.id,it.id))out.push({e,it,key:e.id+':'+it.id,eur:euroMax(it.z),arr:/arresto/i.test(it.z||'')});}));
+  return out;
+}
+function titolo(t){return String(t).replace(/\s*\((se applicabile|solo se[^)]*)\)\s*$/i,'');}
+
+function vIntro(){
+  return `<section class="schermo" style="padding-top:34px">
+    <div class="etic verde">Controllo gratuito</div>
+    <h1>Scopri cosa serve al tuo locale.</h1>
+    <p class="intro">Rispondi a 10 domande. Alla fine vedi l’elenco dei documenti che servono al tuo bar o ristorante, ente per ente, con la legge accanto e la multa che rischi se mancano.</p>
+    <ul class="punti">
+      <li><i>${SPUNTA}</i>Ci vogliono 3 minuti</li>
+      <li><i>${SPUNTA}</i>Non serve registrarsi</li>
+      <li><i>${SPUNTA}</i>Nessuno ti chiama: il risultato lo vedi subito, qui</li>
+    </ul>
+    <div style="margin-top:28px"><button class="btn grande" onclick="vai(0)">Inizia il controllo</button></div>
+    <p class="nota">Il controllo usa le stesse regole dell’app EssereInRegola, verificate sulle leggi nazionali e del Veneto. Non sostituisce il tuo consulente: ti dice cosa chiedergli.</p>
+  </section>`;
+}
+function vDomanda(i){
+  const d=DOMANDE[i],tot=DOMANDE.length;
+  const opz=d.sino?[{l:'Sì',r:{[d.sino]:true}},{l:'No',r:{[d.sino]:false}}]:d.opz;
+  const scelta=o=>Object.entries(o.r).every(([k,v])=>R[k]===v);
+  return `<section class="schermo">
+    <div class="prog"><div class="prog-t"><span>Domanda ${i+1} di ${tot}</span><span>${Math.round(i/tot*100)}%</span></div><div class="prog-b"><span style="width:${i/tot*100}%"></span></div></div>
+    <div class="dom"><h2>${esc(d.t)}</h2>${d.aiuto?`<p class="aiuto">${esc(d.aiuto)}</p>`:''}
+      <div class="opz ${d.sino?'due':''}">${opz.map((o,k)=>`<button class="${scelta(o)?'on':''}" onclick="rispondi(${i},${k})"><span>${esc(o.l)}${o.sub?`<small>${esc(o.sub)}</small>`:''}</span><span class="fr">&#8250;</span></button>`).join('')}</div>
+    </div>
+    <div class="nav-dom"><button class="link" onclick="vai(${i-1})">&#8592; Indietro</button><button class="link" onclick="salta(${i})">Non lo so, vai avanti</button></div>
+  </section>`;
+}
+function rispondi(i,k){
+  const d=DOMANDE[i];const o=d.sino?[{r:{[d.sino]:true}},{r:{[d.sino]:false}}][k]:d.opz[k];
+  Object.assign(R,o.r);vai(i+1);
+}
+function salta(i){const d=DOMANDE[i];(d.sino?[d.sino]:Object.keys(d.opz[0].r)).forEach(k=>delete R[k]);vai(i+1);}
+function vai(i){passo=Math.max(-1,i);salvaStato();render();window.scrollTo(0,0);}
+
+function vRisultato(){
+  const voci=vociLocale(),enti=ENTI.map(e=>({e,v:voci.filter(x=>x.e.id===e.id)})).filter(x=>x.v.length);
+  const top=PRIORITA.map(k=>voci.find(x=>x.key===k)).filter(Boolean).slice(0,10);
+  const fatte=top.filter(x=>spunte[x.key]).length;
+  const etich=DOMANDE.map(d=>d.eti&&d.eti(R)).filter(Boolean);
+  return `<section class="schermo">
+    <div class="ris-top">
+      <div class="etic">Il risultato del controllo</div>
+      <h2>Al tuo locale servono <b>${voci.length} documenti</b> per ${enti.length} enti.</h2>
+      ${etich.length?`<p>Calcolato per: ${esc(etich.join(', '))}.</p>`:''}
+      <div class="enti-mini">${enti.map(x=>`<span>${esc(x.e.sigla)}: ${x.v.length}</span>`).join('')}</div>
+    </div>
+    <div class="sez">
+      <div class="etic">Da controllare per primi</div>
+      <h3>I 10 documenti più importanti</h3>
+      <p>Sono i documenti di base che ti possono chiedere già al primo controllo. Tocca «Ce l’ho» su quelli che hai: quelli che restano sono i primi da chiedere al tuo consulente.</p>
+      <div class="conta"><b>${fatte} su ${top.length}</b><span>${fatte===top.length?'Bene: questi li hai tutti. Ora tienili in ordine e pronti da mostrare.':fatte?'Ti mancano ancora '+(top.length-fatte)+' documenti importanti.':'Spunta quelli che hai già.'}</span></div>
+      <div class="voci">${top.map(x=>`<div class="voce ${spunte[x.key]?'ok':''}">
+        <div class="voce-t"><div><div class="ente">${esc(x.e.sigla)}</div><h4>${esc(titolo(x.it.t))}</h4></div>
+          <button class="ce" onclick="spunta('${x.key}')"><i>${spunte[x.key]?SPUNTA:''}</i>Ce l’ho</button></div>
+        <p>${esc(primaFrase(x.it.s))}</p>
+        ${x.eur?`<div class="multa">Sanzione fino a ${fmtEuro(x.eur)}${x.arr?', nei casi più gravi anche l’arresto':''}</div>`:''}
+        <div class="legge">${esc(x.it.rz||x.it.n)}</div></div>`).join('')}</div>
+    </div>
+    <div class="sez">
+      <div class="etic">L’elenco completo</div>
+      <h3>Tutti i documenti, ente per ente</h3>
+      ${enti.map(x=>`<details class="ente-box"><summary><span>${esc(x.e.nome)} <small>${esc(x.e.sigla)}</small></span><span><small>${x.v.length}</small> <span class="fr">&#8250;</span></span></summary>
+        <div class="el">${x.v.map(v=>`<div>${esc(titolo(v.it.t))}<span>${esc(v.it.n)}</span></div>`).join('')}</div></details>`).join('')}
+      <div class="azioni"><button class="btn vuoto" onclick="stampa()">Stampa o salva in PDF</button><button class="btn vuoto" onclick="invia()">Invia l’elenco</button></div>
+    </div>
+    <div class="cta">
+      <h3>Mettiti in regola, un documento alla volta.</h3>
+      <p>Entra con la tua Gmail: le risposte di questo controllo le trovi già nell’app. Ti dico da quale documento partire, li carichi con una foto e ti avviso prima che scadano.</p>
+      <div class="azioni"><button class="btn" onclick="allApp()">Mettiti in regola con l’app</button><a class="btn vuoto" href="app.html?esempio">Guarda un locale di esempio</a></div>
+      <p class="nota">È gratis per il lancio. Nessun vincolo.</p>
+    </div>
+    <div class="nav-dom" style="margin-top:22px"><button class="link" onclick="vai(${DOMANDE.length-1})">&#8592; Cambia le risposte</button><button class="link" onclick="ricomincia()">Ricomincia da capo</button></div>
+  </section>`;
+}
+function primaFrase(s){const m=String(s||'').match(/^.*?[.!?](\s|$)/);return m?m[0].trim():String(s||'');}
+function spunta(k){if(spunte[k])delete spunte[k];else spunte[k]=1;salvaStato();const y=window.scrollY;render();window.scrollTo(0,y);}
+function ricomincia(){R={};spunte={};vai(-1);}
+function allApp(){
+  try{localStorage.setItem('eir_controllo',JSON.stringify({risposte:R,data:new Date().toISOString().slice(0,10)}))}catch(e){}
+  location.href='app.html';
+}
+function testoElenco(){
+  const voci=vociLocale();
+  return 'Documenti che servono al mio locale (Controllo gratuito di EssereInRegola)\n\n'+ENTI.map(e=>{const v=voci.filter(x=>x.e.id===e.id);if(!v.length)return'';
+    return e.nome.toUpperCase()+' ('+e.sigla+')\n'+v.map(x=>'- '+titolo(x.it.t)+(spunte[x.key]?' [ce l’ho]':'')).join('\n');}).filter(Boolean).join('\n\n')+'\n\nFai anche tu il controllo: https://essereinregola.it/controllo.html';
+}
+async function invia(){
+  const t=testoElenco();
+  try{if(navigator.share){await navigator.share({title:'I documenti del mio locale',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);alertBreve('Elenco copiato: incollalo dove vuoi')}catch(e){stampa()}
+}
+function alertBreve(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;top:calc(80px + env(safe-area-inset-top));transform:translateX(-50%);background:#1a1d1b;color:#fff;padding:12px 18px;font-weight:700;font-size:15px;border-radius:2px;z-index:99';document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
+function stampa(){document.querySelectorAll('details.ente-box').forEach(d=>d.open=true);setTimeout(()=>window.print(),100);}
+
+function render(){
+  $('#app').innerHTML=passo<0?vIntro():passo>=DOMANDE.length?vRisultato():vDomanda(passo);
+}
+render();
+</script>
+</body>
+</html>

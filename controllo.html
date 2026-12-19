@@ -87,6 +87,7 @@ h1{font-size:40px;line-height:1.04;font-weight:800;letter-spacing:-.035em;margin
 .voce h4{font-size:16.5px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
 .voce .ente{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
 .voce p{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.voce .verif{font-size:13.5px;line-height:1.5;color:#7a5410;background:rgba(232,161,58,.13);border-left:3px solid #e8a13a;padding:9px 11px;margin-top:9px;border-radius:2px}
 .voce .multa{font-size:14.5px;font-weight:800;color:var(--rosso);margin-top:8px}
 .voce .legge{font-family:var(--mono);font-size:11.5px;color:var(--ink3);margin-top:6px;letter-spacing:.02em}
 .ce{flex-shrink:0;display:flex;align-items:center;gap:7px;background:#fff;border:2px solid var(--line2);border-radius:999px;padding:6px 12px 6px 8px;font-size:13.5px;font-weight:800;white-space:nowrap}
@@ -129,7 +130,7 @@ footer a{color:var(--ink2)}
 <main class="wrap" id="app"></main>
 <footer>Le risposte restano su questo telefono: non le mandiamo da nessuna parte. · <a href="privacy.html">Informativa privacy</a></footer>
 
-<script src="regole.js?v=45"></script>
+<script src="regole.js?v=46"></script>
 <script>
 /* =========================================================
    CONTROLLO GRATUITO
@@ -146,7 +147,7 @@ const SPUNTA='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke
 const opzTipo=PROF_BLOCCHI[0].dom.find(d=>d.k==='tipo').opt;
 const DOMANDE=[
  {t:'Che tipo di locale hai?',opz:opzTipo.map(([v,l])=>({l,r:{tipo:v}})),eti:r=>(opzTipo.find(o=>o[0]===r.tipo)||[])[1]},
- {t:'Quante persone ci lavorano?',aiuto:'Conta dipendenti, soci che lavorano, familiari e stagionali. Il titolare di una ditta individuale non si conta.',
+ {t:'Quante persone ci lavorano?',aiuto:'Conta dipendenti, soci che lavorano, apprendisti, stagionali. Il titolare di una ditta individuale non si conta. I familiari contali solo se sono assunti o soci.',
   opz:[{l:'Nessuno, lavoro da solo',r:{lavoratori:0}},{l:'Da 1 a 9',r:{lavoratori:5}},{l:'10 o più',r:{lavoratori:12}}],
   eti:r=>r.lavoratori===0?'senza dipendenti':r.lavoratori===5?'da 1 a 9 persone al lavoro':'10 o più persone al lavoro'},
  {t:'Quante persone ci sono dentro al massimo, nello stesso momento?',aiuto:'Clienti e personale insieme, nella serata più piena.',
@@ -172,6 +173,12 @@ function riguarda(eid,itId){
   const r=REGOLE[eid+':'+itId];if(!r)return true;
   let v;try{v=r.ril(R);}catch(e){v=null;}
   return v!==false;
+}
+/* se la voce è "da verificare" con le risposte date, il perché */
+function daVerificare(key){
+  const r=REGOLE[key];if(!r)return '';
+  let v;try{v=r.ril(R);}catch(e){v=null;}
+  return v===null&&r.forse?r.forse:'';
 }
 /* la cifra piu' alta in euro scritta nella sanzione */
 function euroMax(z){
@@ -241,7 +248,8 @@ function vRisultato(){
         <div class="voce-t"><div><div class="ente">${esc(x.e.sigla)}</div><h4>${esc(titolo(x.it.t))}</h4></div>
           <button class="ce" onclick="spunta('${x.key}')"><i>${spunte[x.key]?SPUNTA:''}</i>Ce l’ho</button></div>
         <p>${esc(primaFrase(x.it.s))}</p>
-        ${x.eur?`<div class="multa">Sanzione fino a ${fmtEuro(x.eur)}${x.arr?', nei casi più gravi anche l’arresto':''}</div>`:''}
+        ${daVerificare(x.key)?`<div class="verif">Da verificare: ${esc(daVerificare(x.key))}</div>`:''}
+        ${x.eur?`<div class="multa">${daVerificare(x.key)?'Se ti riguarda, sanzione':'Sanzione'} fino a ${fmtEuro(x.eur)}${x.arr?', nei casi più gravi anche l’arresto':''}</div>`:''}
         <div class="legge">${esc(x.it.rz||x.it.n)}</div></div>`).join('')}</div>
     </div>
     <div class="sez">

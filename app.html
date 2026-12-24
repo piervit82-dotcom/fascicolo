@@ -873,7 +873,7 @@ body{touch-action:pan-y pinch-zoom}
 @media (min-width:920px){.fab{bottom:34px;right:34px;height:54px;font-size:16px;padding:0 22px 0 18px}}
 </style>
 <script src="qrcode.js"></script>
-<script src="regole.js?v=49"></script>
+<script src="regole.js?v=50"></script>
 </head>
 <body>
 <!-- v37: niente più codice d'accesso, si entra con la Gmail -->
@@ -924,7 +924,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v49';
+const APP_VER='v50';
 /* ENTI, PROF_BLOCCHI, REGOLE: stanno in regole.js (file comune con controllo.html) */
 /* --- profilo del locale corrente --- */
 function prof(){
@@ -3539,9 +3539,24 @@ async function regTemp(pid){
   if(isNaN(v))return toast('Inserisci la temperatura');
   const conforme=v>=p.min&&v<=p.max;
   let azione=null;
-  if(!conforme)azione=prompt('\u26A0\uFE0F Temperatura FUORI RANGE!\nDescrivi l\u2019azione correttiva adottata (es. spostato i prodotti, chiamato il tecnico):')||'';
+  if(!conforme){azione=await chiediAzione(p,v);if(azione===null)return;}
   await dbPut('logs',{tipo:'temp',locale:S.locale,punto:p.nome,min:p.min,max:p.max,valore:v,conforme,azione,op:siglaCorrente(),ts:Date.now()});
   S.logs=await dbAll('logs');render();toast(conforme?'Temperatura registrata \u2713':'Registrata con non conformit\u00E0');
+}
+/* temperatura fuori dai limiti: chiedo con calma cosa è stato fatto */
+function chiediAzione(p,v){
+  return new Promise(ok=>{
+    window._azOk=r=>{closeModal();ok(r)};
+    $('#layer').innerHTML=`<div class="modal-bg"><div class="modal">
+      <h3>${esc(p.nome)}: ${String(v).replace('.',',')} °C</h3>
+      <p style="font-size:14.5px;color:var(--ink2);margin:6px 0 14px">È fuori dai limiti che hai fissato, da ${String(p.min).replace('.',',')} a ${String(p.max).replace('.',',')} °C. Succede: basta scrivere cosa hai fatto, così nel registro resta tutto in ordine.</p>
+      <div class="f-group"><label>Cosa hai fatto</label><input type="text" id="azTxt" placeholder="Es. spostato i prodotti, chiamato il tecnico"></div>
+      <div class="m-actions">
+        <button class="btn ghost" onclick="_azOk(null)">Annulla</button>
+        <button class="btn primary" onclick="_azOk(document.getElementById('azTxt').value.trim())">Registra</button>
+      </div></div></div>`;
+    setTimeout(()=>{const i=document.getElementById('azTxt');if(i)i.focus()},50);
+  });
 }
 async function regPulizia(aid){
   const a=S.aree.find(x=>x.id===aid);if(!a)return;

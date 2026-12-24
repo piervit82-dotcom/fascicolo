@@ -225,6 +225,15 @@ footer a:hover{color:#fff}
 .chips-t{font-size:15px;font-weight:700;margin-top:18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;max-width:520px}
 .chips span{font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line2);padding:6px 11px;border-radius:999px;color:var(--ink)}
+/* le cose che nessuno ti dice */
+.bento{display:grid;gap:18px;margin-top:30px}
+.bc{background:var(--card);border:1px solid var(--line2);border-radius:2px;overflow:hidden;display:flex;flex-direction:column}
+.bc .peek{height:300px;overflow:hidden;display:flex;justify-content:center;padding-top:28px;background:linear-gradient(180deg,#e2e6dc,#d6ddd2)}
+.bc .peek .telefono{width:240px;margin:0;border-bottom:0;border-radius:36px 36px 0 0;box-shadow:0 20px 40px -18px rgba(0,0,0,.35)}
+.bc .peek .telefono img{border-radius:26px 26px 0 0}
+.bc-t{padding:22px 22px 26px}
+.bc-t h3{font-size:22px;line-height:1.18;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.bc-t p{font-size:16px;color:var(--ink2);margin-top:10px}
 /* cosa fa per te */
 .funz{display:grid;gap:44px;margin-top:34px}
 .f{display:grid;gap:22px;align-items:center}
@@ -263,6 +272,7 @@ footer a:hover{color:#fff}
   .f .telefono{width:280px}
   .f h3{font-size:28px}
 }
+@media(min-width:1000px){.bento{grid-template-columns:repeat(3,1fr);gap:22px}.bc .peek{height:340px}.bc .peek .telefono{width:260px}.bc-t h3{font-size:24px}}
 @media(min-width:1000px){.prot{grid-template-columns:repeat(4,1fr)}.pr{grid-template-columns:1fr;gap:12px}.pr i{grid-row:auto}}
 
 /* nessun vincolo */
@@ -410,6 +420,32 @@ footer a:hover{color:#fff}
       <div class="f">
         <div><div class="etic verde">Tutto in ordine</div><h3>Vedi subito cosa ti manca.</h3><p>I documenti sono divisi per ente, con la percentuale di quelli già pronti. Se hai più locali, ognuno ha la sua lista. Quando serve, stampi o invii lo stato del locale con un tocco.</p></div>
         <div class="telefono"><img src="img/f-documenti.jpg?v=1" alt="I documenti divisi per ente, con la percentuale di quelli pronti" width="390" height="844" loading="lazy"></div>
+      </div>
+      <div class="f">
+        <div><div class="etic verde">Il personale</div><h3>Ogni dipendente, la sua scheda.</h3><p>Corsi sulla sicurezza, HACCP, antincendio, primo soccorso e visita medica di ogni persona, con gli attestati. La scadenza la calcola l’app dalla data del corso, poi ti avvisa prima che arrivi.</p><p>Quando arriva l’ispettore del lavoro li trovi in Modalità controllo, persona per persona: un pallino verde, giallo o rosso ti dice subito chi è a posto.</p></div>
+        <div class="telefono"><img src="img/f-personale.jpg?v=1" alt="Il personale nell'app: ogni dipendente con lo stato dei suoi corsi" width="390" height="844" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5a · LE COSE CHE DI SOLITO NESSUNO TI DICE -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="etic verde">E poi</div>
+    <h2 class="tit">Le cose che di solito nessuno ti dice.</h2>
+    <div class="bento">
+      <div class="bc">
+        <div class="peek"><div class="telefono"><img src="img/f-richiami.jpg?v=1" alt="I prodotti richiamati nell'app" width="390" height="844" loading="lazy"></div></div>
+        <div class="bc-t"><div class="etic verde">Prodotti richiamati</div><h3>Sai se un prodotto è stato ritirato.</h3><p>Una volta alla settimana l’app ti ricorda di guardare i richiami del Ministero della Salute e ti porta alla pagina ufficiale. Se un prodotto ce l’hai anche tu, ti dice passo passo cosa fare. Puoi stamparlo o inviarlo.</p></div>
+      </div>
+      <div class="bc">
+        <div class="peek"><div class="telefono"><img src="img/f-rischi.jpg?v=1" alt="Cosa rischi se, nell'app" width="390" height="844" loading="lazy"></div></div>
+        <div class="bc-t"><div class="etic verde">Cosa rischi se…</div><h3>Le situazioni di tutti i giorni, spiegate.</h3><p>Ventitré casi, dalla prova senza contratto all’uscita di sicurezza bloccata. Per ognuno trovi cosa rischi tu, cosa rischia il dipendente, cosa fare per essere in regola.</p></div>
+      </div>
+      <div class="bc">
+        <div class="peek"><div class="telefono"><img src="img/f-cartelli.jpg?v=1" alt="I cartelli obbligatori da stampare nell'app" width="390" height="844" loading="lazy"></div></div>
+        <div class="bc-t"><div class="etic verde">Da esporre</div><h3>Cartelli e listino, pronti da stampare.</h3><p>I cartelli obbligatori, come il divieto di fumo o l’estratto della legge di pubblica sicurezza. Il listino prezzi sul modello delle associazioni di categoria, con prezzo al banco e al tavolo. Tutto col tuo logo.</p></div>
       </div>
     </div>
   </div>

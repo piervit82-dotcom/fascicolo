@@ -873,7 +873,7 @@ body{touch-action:pan-y pinch-zoom}
 @media (min-width:920px){.fab{bottom:34px;right:34px;height:54px;font-size:16px;padding:0 22px 0 18px}}
 </style>
 <script src="qrcode.js"></script>
-<script src="regole.js?v=48"></script>
+<script src="regole.js?v=49"></script>
 </head>
 <body>
 <!-- v37: niente più codice d'accesso, si entra con la Gmail -->
@@ -924,7 +924,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v48';
+const APP_VER='v49';
 /* ENTI, PROF_BLOCCHI, REGOLE: stanno in regole.js (file comune con controllo.html) */
 /* --- profilo del locale corrente --- */
 function prof(){
@@ -1056,7 +1056,6 @@ const dbClear=async s=>{if(VISTA)return avvisoSolaLettura();const ks=await dbKey
    account da un altro telefono o dal computer.
    Online:  Firestore  utenti/{uid}/{docs|logs|settings}/{chiave}
             Storage    utenti/{uid}/{docs|logs}/{chiave}  (PDF e foto)
-   La chiave AI non va online: resta solo su questo dispositivo.
    ========================================================= */
 const FB_CFG={apiKey:"AIzaSyBnSqOr27Hs8BjhhlkzKyegfBX2cdyfAqw",authDomain:"essereinregola.firebaseapp.com",projectId:"essereinregola",storageBucket:"essereinregola.firebasestorage.app",messagingSenderId:"754454381840",appId:"1:754454381840:web:0d666d0e8d5a0b938c1195"};
 const FB_VER='10.14.1';
@@ -1086,7 +1085,7 @@ function syncPresto(ms){clearTimeout(SY.timer);SY.timer=setTimeout(syncInvia,ms=
 
 function versoCloud(s,rec){
   const{blob,...r}=rec;
-  if(s==='settings'&&r.k==='app')delete r.apiKey;
+  if(s==='settings'&&r.k==='app')delete r.apiKey; /* vecchia chiave AI: non va mai online */
   return{j:JSON.stringify(r),b:blob?1:0,bt:blob?(blob.type||''):'',bn:blob&&blob.name?blob.name:'',ts:Date.now(),dev:DEV};
 }
 async function cancellaOnline(s,k){await SY.fb.del(s,String(k));if(s!=='settings')await SY.fb.delBlob(s+'/'+k)}
@@ -1131,7 +1130,6 @@ async function applicaRemoto(s,id,data,rimosso){
   let j=data.j;
   if(data.big){const b=await SY.fb.getBlob('json/'+s+'/'+k+'.json');j=await b.text()}
   const rec=JSON.parse(j);
-  if(s==='settings'&&k==='app'){const loc=await dbGet('settings','app');if(loc&&loc.apiKey)rec.apiKey=loc.apiKey}
   let completo=true;
   if(data.b){
     try{
@@ -1585,10 +1583,10 @@ function renderAccesso(){
 /* ---------- stato ---------- */
 let S={locali:['Il mio locale'],locale:0,pin:'',screen:'home',ente:null,query:'',docs:[],logs:[],punti:[],aree:[],operatori:[],opCorrente:null,
   societa:[{}],
-  loghi:[null],scadenze:[],discOk:false,lockMin:5,role:null,lastActive:Date.now(),prodotti:[],etStorico:[],etTab:'prodotti',lastBackup:null,bkDismissed:0,storMese:'',benvenutoFatto:false,listini:null,apiKey:'',profili:[],boll:[],bollLetti:[],bollData:'',bollAgg:'2026-12-01'};
+  loghi:[null],scadenze:[],discOk:false,lockMin:5,role:null,lastActive:Date.now(),prodotti:[],etStorico:[],etTab:'prodotti',lastBackup:null,bkDismissed:0,storMese:'',benvenutoFatto:false,listini:null,profili:[],boll:[],bollLetti:[],bollData:'',bollAgg:'2026-12-01'};
 async function loadState(){
   const st=await dbGet('settings','app');
-  if(st){S.locali=st.locali||S.locali;S.pin=st.pin||'';S.punti=st.punti||[];S.aree=st.aree||[];if(st.societa)S.societa=st.societa;if(st.loghi)S.loghi=st.loghi;if(st.scadenze)S.scadenze=st.scadenze;S.discOk=!!st.discOk;S.lockMin=(st.lockMin!==undefined?st.lockMin:5);S.prodotti=st.prodotti||[];S.etStorico=st.etStorico||[];S.operatori=st.operatori||[];S.personale=st.personale||[];S.lastBackup=st.lastBackup||null;S.benvenutoFatto=!!st.benvenutoFatto;S.apiKey=st.apiKey||'';S.profili=st.profili||[];S.boll=st.boll||[];S.bollLetti=st.bollLetti||[];S.bollData=st.bollData||'';S.bollAgg=st.bollAgg||'';S.notifOn=!!st.notifOn;S.notifOra=(st.notifOra!==undefined?st.notifOra:9);
+  if(st){S.locali=st.locali||S.locali;S.pin=st.pin||'';S.punti=st.punti||[];S.aree=st.aree||[];if(st.societa)S.societa=st.societa;if(st.loghi)S.loghi=st.loghi;if(st.scadenze)S.scadenze=st.scadenze;S.discOk=!!st.discOk;S.lockMin=(st.lockMin!==undefined?st.lockMin:5);S.prodotti=st.prodotti||[];S.etStorico=st.etStorico||[];S.operatori=st.operatori||[];S.personale=st.personale||[];S.lastBackup=st.lastBackup||null;S.benvenutoFatto=!!st.benvenutoFatto;S.profili=st.profili||[];S.boll=st.boll||[];S.bollLetti=st.bollLetti||[];S.bollData=st.bollData||'';S.bollAgg=st.bollAgg||'';S.notifOn=!!st.notifOn;S.notifOra=(st.notifOra!==undefined?st.notifOra:9);
     // migrazione: vecchio codice operatore unico -> un operatore generico sul primo locale
     if(st.opPin&&!S.operatori.length)S.operatori=[{id:uid(),nome:'Operatore',cognome:'',sigla:'OP',pin:st.opPin,locale:0}];}
   mergeBoll();
@@ -1625,7 +1623,7 @@ async function migrateSlots(){
   }
   if(changed)S.docs=await dbAll('docs');
 }
-const saveSettings=()=>dbPut('settings',{k:'app',locali:S.locali,pin:S.pin,punti:S.punti,aree:S.aree,societa:S.societa,loghi:S.loghi,scadenze:S.scadenze,discOk:S.discOk,operatori:S.operatori,personale:S.personale||[],lockMin:S.lockMin,prodotti:S.prodotti,etStorico:S.etStorico,lastBackup:S.lastBackup,benvenutoFatto:S.benvenutoFatto,apiKey:S.apiKey,profili:S.profili,boll:S.boll,bollLetti:S.bollLetti,bollData:S.bollData,bollAgg:S.bollAgg,notifOn:S.notifOn,notifOra:S.notifOra});
+const saveSettings=()=>dbPut('settings',{k:'app',locali:S.locali,pin:S.pin,punti:S.punti,aree:S.aree,societa:S.societa,loghi:S.loghi,scadenze:S.scadenze,discOk:S.discOk,operatori:S.operatori,personale:S.personale||[],lockMin:S.lockMin,prodotti:S.prodotti,etStorico:S.etStorico,lastBackup:S.lastBackup,benvenutoFatto:S.benvenutoFatto,profili:S.profili,boll:S.boll,bollLetti:S.bollLetti,bollData:S.bollData,bollAgg:S.bollAgg,notifOn:S.notifOn,notifOra:S.notifOra});
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -3312,12 +3310,6 @@ function openProdModal(pid){
   const p=pid?S.prodotti.find(x=>x.id===pid):null;
   $('#layer').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">
     <h3>${p?'Modifica prodotto':'Nuovo prodotto'}</h3>
-    ${!p?`<div class="f-group">
-      <input type="file" id="prFoto" accept="image/*" capture="environment" style="display:none" onchange="leggiEtichettaAI(this)">
-      <button class="btn ghost" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px" onclick="document.getElementById('prFoto').click()">
-        <span style="font-size:18px">\u{1F4F7}</span> Fotografa l'etichetta (AI)</button>
-      <p id="aiStato" style="font-size:12px;color:var(--ink2);margin-top:6px;text-align:center"></p>
-    </div>`:''}
     <div class="f-group"><label>Nome prodotto</label>
       <input type="text" id="prNome" value="${p?esc(p.nome):''}" placeholder="Es. Funghi porcini"></div>
     <div class="f-group"><label>Giorni di conservazione dopo apertura</label>
@@ -3345,71 +3337,6 @@ function saveProd(pid){
 function delProd(pid){
   if(!confirm('Eliminare questo prodotto?'))return;
   S.prodotti=S.prodotti.filter(x=>x.id!==pid);saveSettings();closeModal();render();toast('Prodotto eliminato');
-}
-function salvaApiKey(){
-  const v=($('#setApiKey').value||'').trim();
-  S.apiKey=v;saveSettings();render();
-  toast(v?'Chiave AI salvata':'Chiave rimossa');
-}
-function rimuoviApiKey(){
-  if(!confirm('Rimuovere la chiave AI da questo dispositivo?'))return;
-  S.apiKey='';saveSettings();render();toast('Chiave rimossa');
-}
-// legge l'etichetta dalla foto con l'AI (Claude) e compila i campi
-async function leggiEtichettaAI(input){
-  if(!input.files||!input.files[0])return;
-  if(!S.apiKey){
-    toast('Prima inserisci la chiave AI nelle Impostazioni');
-    return;
-  }
-  const file=input.files[0];
-  const stato=$('#aiStato');
-  if(stato)stato.textContent='Lettura in corso\u2026 attendi qualche secondo';
-  try{
-    // converto la foto in base64
-    const b64=await new Promise((res,rej)=>{
-      const r=new FileReader();
-      r.onload=()=>res(r.result.split(',')[1]);
-      r.onerror=rej;r.readAsDataURL(file);
-    });
-    const media=file.type||'image/jpeg';
-    const resp=await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',
-      headers:{
-        'content-type':'application/json',
-        'x-api-key':S.apiKey,
-        'anthropic-version':'2023-06-01',
-        'anthropic-dangerous-direct-browser-access':'true'
-      },
-      body:JSON.stringify({
-        model:'claude-haiku-4-5-20251001',
-        max_tokens:300,
-        messages:[{role:'user',content:[
-          {type:'image',source:{type:'base64',media_type:media,data:b64}},
-          {type:'text',text:'Questa \u00E8 la foto dell\'etichetta di un prodotto alimentare. Leggi e restituisci SOLO un oggetto JSON con questi campi (stringa vuota se non presente): {"nome":"nome del prodotto","lotto":"numero di lotto","scadenza":"data di scadenza in formato AAAA-MM-GG"}. Non aggiungere altro testo, solo il JSON.'}
-        ]}]
-      })
-    });
-    if(!resp.ok){
-      const e=await resp.text();
-      if(stato)stato.textContent='Errore AI. Controlla la chiave nelle Impostazioni.';
-      console.log('AI error',e);
-      return;
-    }
-    const data=await resp.json();
-    let txt=(data.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('').trim();
-    txt=txt.replace(/```json|```/g,'').trim();
-    let info={};
-    try{info=JSON.parse(txt);}catch(e){info={};}
-    if(info.nome&&$('#prNome'))$('#prNome').value=info.nome;
-    if(stato)stato.textContent=info.nome?('Letto: '+info.nome):'Non sono riuscito a leggere il nome, scrivilo a mano.';
-    // memorizzo lotto/scadenza letti, da riusare quando si fa l'etichetta
-    S._aiLetto={lotto:info.lotto||'',scadenza:info.scadenza||''};
-    toast('Etichetta letta');
-  }catch(err){
-    if(stato)stato.textContent='Errore di connessione. Riprova.';
-    console.log(err);
-  }
 }
 // compilazione etichetta: precompila con l'ultima etichetta fatta per questo prodotto
 function apriEtichetta(pid){

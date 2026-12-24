@@ -578,7 +578,7 @@ body{background:var(--bg)}
 .lista .check-item.fuori{opacity:.55}
 
 /* --- la spiegazione in parole semplici: e' lei la protagonista --- */
-.ci-spiega{font-size:13.5px;font-weight:400;color:var(--ink2);line-height:1.55;margin-top:7px}
+.ci-spiega{font-size:13.5px;font-weight:400;color:var(--ink2);line-height:1.55;margin-top:7px;white-space:pre-line}
 
 /* --- il riferimento di legge si apre solo se lo cerchi --- */
 /* --- v29: sanzione sempre visibile, norma da leggere, regola regionale --- */
@@ -873,7 +873,7 @@ body{touch-action:pan-y pinch-zoom}
 @media (min-width:920px){.fab{bottom:34px;right:34px;height:54px;font-size:16px;padding:0 22px 0 18px}}
 </style>
 <script src="qrcode.js"></script>
-<script src="regole.js?v=47"></script>
+<script src="regole.js?v=48"></script>
 </head>
 <body>
 <!-- v37: niente più codice d'accesso, si entra con la Gmail -->
@@ -924,7 +924,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v47';
+const APP_VER='v48';
 /* ENTI, PROF_BLOCCHI, REGOLE: stanno in regole.js (file comune con controllo.html) */
 /* --- profilo del locale corrente --- */
 function prof(){
@@ -3974,6 +3974,7 @@ function openDocModal(docId=null,preSlot=null){
       <input type="text" id="docNome" value="${d?esc(d.nome):''}" placeholder="Es. Manuale HACCP 2026"></div>
     <div class="f-group"><label>Locale</label>
       <select id="docLocale">${S.locali.map((l,i)=>`<option value="${i}" ${ (d?d.locale:S.locale)===i?'selected':''}>${esc(l)}</option>`).join('')}</select></div>
+    ${aggCorsoHTML(slots)}
     <div class="f-group"><label>Scadenza (facoltativa)</label>
       <input type="date" id="docScad" value="${d&&d.scadenza?d.scadenza:''}"></div>
     ${slotConfirmHTML(preSlot,d)}
@@ -3992,6 +3993,16 @@ function openDocModal(docId=null,preSlot=null){
     </div>
    </div></div>`;
 }
+/* corsi che vanno aggiornati: dalla data del corso calcolo la scadenza */
+const AGG_CORSI={'itl:formazione-datore':5};
+function aggCorsoHTML(slots){
+  const k=[...slots].find(x=>AGG_CORSI[x]);if(!k)return'';
+  const a=AGG_CORSI[k];
+  return `<div class="f-group"><label>Data del corso (la trovi sull’attestato)</label>
+      <input type="date" id="docCorso" onchange="calcScadCorso(this.value,${a})">
+      <div class="f-help">L’aggiornamento va fatto entro ${a} anni: la scadenza la calcolo io. Se sull’attestato c’è scritto diverso, correggila.</div></div>`;
+}
+function calcScadCorso(v,a){const e=$('#docScad');if(e&&v)e.value=addAnni(v,a);}
 function closeModal(){$('#layer').innerHTML='';modalFile=null}
 function pickFile(inp){
   if(!inp.files.length)return;

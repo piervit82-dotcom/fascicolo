@@ -10,7 +10,7 @@
    I dispositivi scaricheranno la nuova versione e cancelleranno
    la cache vecchia al riavvio successivo.
    ========================================================= */
-const CACHE = 'inregola-v47';
+const CACHE = 'inregola-v48';
 const ASSETS = [
   './',
   './index.html',
@@ -19,7 +19,7 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './qrcode.js',
-  './regole.js?v=47'
+  './regole.js?v=48'
 ];
 
 // installazione: precarico i file dell'app

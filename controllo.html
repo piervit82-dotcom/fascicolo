@@ -272,6 +272,7 @@ function primaFrase(s){const m=String(s||'').match(/^.*?[.!?](\s|$)/);return m?m
 function spunta(k){if(spunte[k])delete spunte[k];else spunte[k]=1;salvaStato();const y=window.scrollY;render();window.scrollTo(0,y);}
 function ricomincia(){R={};spunte={};vai(-1);}
 function allApp(){
+  conta('app');
   try{localStorage.setItem('eir_controllo',JSON.stringify({risposte:R,data:new Date().toISOString().slice(0,10)}))}catch(e){}
   location.href='app.html';
 }
@@ -288,9 +289,21 @@ async function invia(){
 function alertBreve(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;top:calc(80px + env(safe-area-inset-top));transform:translateX(-50%);background:#1a1d1b;color:#fff;padding:12px 18px;font-weight:700;font-size:15px;border-radius:2px;z-index:99';document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
 function stampa(){document.querySelectorAll('details.ente-box').forEach(d=>d.open=true);setTimeout(()=>window.print(),100);}
 
+/* contatore anonimo: solo tre numeri al giorno, niente cookie, niente dati personali.
+   Ogni evento si conta una volta per visita (il segno sta in sessionStorage e sparisce chiudendo la pagina). */
+function conta(cosa){
+  try{if(sessionStorage.getItem('eir_ck_'+cosa))return;sessionStorage.setItem('eir_ck_'+cosa,'1')}catch(e){}
+  if(/^(localhost|127\.)/.test(location.hostname))return;
+  const g=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome'}).format(new Date());
+  const doc='projects/essereinregola/databases/(default)/documents/statistiche/'+g;
+  const corpo=JSON.stringify({writes:[{transform:{document:doc,fieldTransforms:[{fieldPath:cosa,increment:{integerValue:'1'}}]}}]});
+  try{fetch('https://firestore.googleapis.com/v1/projects/essereinregola/databases/(default)/documents:commit?key=AIzaSyBnSqOr27Hs8BjhhlkzKyegfBX2cdyfAqw',{method:'POST',headers:{'Content-Type':'application/json'},body:corpo,keepalive:true}).catch(()=>{})}catch(e){}
+}
 function render(){
   $('#app').innerHTML=passo<0?vIntro():passo>=DOMANDE.length?vRisultato():vDomanda(passo);
+  if(passo>=DOMANDE.length)conta('finiti');
 }
+conta('aperti');
 render();
 </script>
 </body>

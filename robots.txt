@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /app.html
+Disallow: /vedi.html
+Disallow: /prove/
+Disallow: /materiali/
+
+Sitemap: https://essereinregola.it/sitemap.xml

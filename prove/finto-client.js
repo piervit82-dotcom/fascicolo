@@ -47,14 +47,16 @@ window.FBX_VEDI=async()=>{
   };
 };
 
-// finto per titolare.html
-window.FBX_TITOLARE=async()=>{
+// finto per banco.html
+window.FBX_BANCO=async()=>{
   const U='http://localhost:8099';let cb=null;const post=(p,o)=>fetch(U+p,{method:'POST',body:JSON.stringify(o)});
   return{
     onUser:f=>{cb=f;setTimeout(()=>f(window.PROVA_TITOLARE===false?null:{email:'titolare@prova.it'}),50)},
     entra:async()=>cb({email:'titolare@prova.it'}),esci:async()=>cb(null),
     leggiIscritti:async()=>{if(window.PROVA_NEGATO){const e=new Error('no');e.code='permission-denied';throw e}const m=await fetch(U+'/all?uid=iscritti&s=tutti').then(r=>r.json());return Object.entries(m).map(([uid,d])=>({uid,...d}))},
     leggiAVita:()=>fetch(U+'/all?uid=avita&s=tutti').then(r=>r.json()),
+    leggiBanco:async k=>{const m=await fetch(U+'/all?uid=banco&s=tutti').then(r=>r.json());return m[k]||null},
+    scriviBanco:(k,v)=>post('/set',{uid:'banco',s:'tutti',id:k,d:v}),
     dai:(em,d)=>post('/set',{uid:'avita',s:'tutti',id:em,d}),
     togli:em=>post('/del',{uid:'avita',s:'tutti',id:em})
   };

@@ -1,0 +1,14 @@
+{
+  "name": "Banco · EssereInRegola",
+  "short_name": "Banco",
+  "start_url": "./banco.html",
+  "scope": "./banco.html",
+  "display": "standalone",
+  "background_color": "#1f1f1f",
+  "theme_color": "#1d4634",
+  "lang": "it",
+  "icons": [
+    { "src": "banco-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "banco-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

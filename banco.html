@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1d4634">
+<meta name="description" content="Area riservata.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Banco">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="banco.webmanifest">
+<link rel="apple-touch-icon" href="banco-apple.png">
+<link rel="icon" href="banco-192.png">
+<title>Banco · EssereInRegola</title>
+<style>
+@font-face{font-family:'Archivo';font-weight:400;font-display:swap;src:url(fonts/archivo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:600;font-display:swap;src:url(fonts/archivo-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:700;font-display:swap;src:url(fonts/archivo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:800 900;font-display:swap;src:url(fonts/archivo-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+:root{--verde:#1d4634;--rosso:#b23427;--carta:#ecebe2;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--carta);color:#1f1f1f;font-family:'Archivo',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--verde);color:#fff;padding:max(14px,env(safe-area-inset-top)) 18px 0;position:sticky;top:0;z-index:5}
+.testa{display:flex;align-items:center;gap:12px;padding-bottom:12px}
+.testa i{width:30px;height:30px;background:#fff;color:var(--verde);display:grid;place-items:center;font-style:normal;font-weight:800}
+.testa b{font-size:19px;font-weight:800}
+.testa span{margin-left:auto;font-family:var(--mono);font-size:12px;letter-spacing:.08em;opacity:.85;text-transform:uppercase}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 12px}
+@media(min-width:900px){nav{max-width:860px;margin:0 auto;padding:0}.testa{max-width:860px;margin:0 auto}}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:1;min-width:max-content;background:none;border:none;color:rgba(255,255,255,.75);font:inherit;font-size:15px;font-weight:700;padding:12px 10px 13px;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:#fff;border-bottom-color:#fff}
+main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+.riga1{font-size:16px;color:#4a4943;margin:0 0 18px;line-height:1.45}
+.num{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.num div{background:#fff;border:1px solid #d8d6c8;padding:14px}
+.num b{display:block;font-size:28px;font-weight:800}
+.num div{padding:12px}
+.num span{font-size:14px;color:#55544c}
+input{font:inherit;font-size:16px;padding:13px 12px;border:1.5px solid #b9b7aa;background:#fff;color:#1f1f1f;border-radius:0;width:100%}
+input:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(29,70,52,.18)}
+.cerca{margin-bottom:12px}
+.voce{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #d8d6c8;padding:14px;margin-bottom:8px}
+.chi{flex:1;min-width:0}
+.chi b{display:block;font-size:17px;overflow-wrap:anywhere}
+.chi span{display:block;font-size:14px;color:#55544c;margin-top:3px;overflow-wrap:anywhere}
+.stato{display:inline-block!important;font-size:13px!important;font-weight:700;padding:3px 8px;margin-top:7px!important;border:1px solid}
+.stato.vita{background:#e3efe7;color:var(--verde)!important;border-color:#9cc1aa}
+.stato.attesa{background:#f6f1df;color:#6b5410!important;border-color:#d9c27a}
+.btn{font:inherit;font-size:15px;font-weight:700;padding:11px 14px;border:1.5px solid var(--verde);background:#fff;color:var(--verde);cursor:pointer;border-radius:0;white-space:nowrap}
+.btn.v{background:var(--verde);color:#fff}.btn.r{border-color:var(--rosso);color:var(--rosso)}
+.agg{display:flex;gap:8px;margin-bottom:22px}
+.agg .btn{flex:none}
+.sotto{font-size:14px;color:#6b6a60;margin:-12px 0 20px;line-height:1.45}
+.costo{display:flex;justify-content:space-between;gap:12px;align-items:baseline;background:#fff;border:1px solid #d8d6c8;padding:14px;margin-bottom:8px}
+.costo b{font-size:17px}.costo span{display:block;font-size:14px;color:#55544c;margin-top:3px}
+.costo em{font-style:normal;font-size:20px;font-weight:800;white-space:nowrap}
+.costo em.no{font-size:15px;font-weight:700;color:#6b5410}
+.totale{display:flex;justify-content:space-between;padding:14px 2px;font-size:18px;font-weight:800;border-top:2px solid #1f1f1f;margin-top:6px}
+.fatto{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #d8d6c8;padding:14px;margin-bottom:8px;cursor:pointer}
+.fatto input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--verde)}
+.fatto b{font-size:16.5px;font-weight:600;line-height:1.4}
+.fatto.ok b{text-decoration:line-through;color:#8a887d}
+.fatto span{display:block;font-size:13.5px;color:#6b6a60;margin-top:3px}
+.vuoto{padding:20px;text-align:center;color:#6b6a60;font-size:15.5px;background:#fff;border:1px dashed #c9c7b8}
+.centro{max-width:440px;margin:40px auto;text-align:center;background:#fff;border:1px solid #d8d6c8;padding:26px 20px}
+.centro h2{margin:0 0 10px}.centro p{line-height:1.5;color:#3a3a35}
+.centro .btn{margin-top:8px;padding:14px 20px;font-size:16px}
+.piede{margin-top:28px;text-align:center;font-size:13.5px;color:#6b6a60}
+.piede a{color:inherit}
+#toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f1f1f;color:#fff;padding:12px 16px;font-size:15px;max-width:90vw;display:none;z-index:9}
+@media(min-width:900px){h1{font-size:30px}.riga1{font-size:17px}main{padding-top:30px}}
+</style>
+</head>
+<body>
+<header><div class="testa"><i>&#10003;</i><b>Banco</b><span>EssereInRegola</span></div>
+<nav id="nav" hidden><button data-v="clienti">Clienti</button><button data-v="vita">A vita</button><button data-v="costi">Costi</button><button data-v="manca">Cosa manca</button></nav></header>
+<main id="m"><div class="centro"><p>Un momento…</p></div></main>
+<div id="toast"></div>
+<script>
+/* Il Banco: la pagina riservata al titolare di EssereInRegola.
+   Chi può entrare lo decidono le regole di Firebase (nella console, non in questo file).
+   Qui non ci sono email, codici, costi o liste: si leggono dal database, solo se il server lo permette.
+   Raccolte lette: iscritti (nome, email, date), avita, banco/costi, banco/manca. Mai i documenti delle persone. */
+const FB_VER='10.14.1';
+const FB_CFG={apiKey:"AIzaSyBnSqOr27Hs8BjhhlkzKyegfBX2cdyfAqw",authDomain:"essereinregola.firebaseapp.com",projectId:"essereinregola",storageBucket:"essereinregola.firebasestorage.app",messagingSenderId:"754454381840",appId:"1:754454381840:web:0d666d0e8d5a0b938c1195"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const data=ms=>{if(!ms)return '';const d=new Date(ms);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
+const euro=n=>n.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+const emailOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',3200)}
+const B={vista:'clienti',iscritti:[],avita:{},costi:null,manca:[],cerca:''};
+function caricaScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function avvia(){
+  if(window.FBX_BANCO){Object.assign(B,await window.FBX_BANCO());}
+  else{
+    const b='https://www.gstatic.com/firebasejs/'+FB_VER+'/';
+    await caricaScript(b+'firebase-app-compat.js');
+    await Promise.all(['auth','firestore'].map(m=>caricaScript(b+'firebase-'+m+'-compat.js')));
+    firebase.initializeApp(FB_CFG);
+    const auth=firebase.auth(),fs=firebase.firestore();auth.languageCode='it';
+    B.onUser=cb=>auth.onAuthStateChanged(cb);
+    B.entra=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return auth.signInWithPopup(p).catch(e=>{if(/popup-blocked|operation-not-supported/.test(e.code||''))return auth.signInWithRedirect(p);throw e})};
+    B.esci=()=>auth.signOut();
+    B.leggiIscritti=async()=>{const q=await fs.collection('iscritti').get();const a=[];q.forEach(d=>a.push({uid:d.id,...d.data()}));return a};
+    B.leggiAVita=async()=>{const q=await fs.collection('avita').get();const m={};q.forEach(d=>m[d.id]=d.data());return m};
+    B.leggiBanco=async k=>{const d=await fs.collection('banco').doc(k).get();return d.exists?d.data():null};
+    B.scriviBanco=(k,v)=>fs.collection('banco').doc(k).set(v);
+    B.dai=(email,d)=>fs.collection('avita').doc(email).set(d);
+    B.togli=email=>fs.collection('avita').doc(email).delete();
+  }
+  B.onUser(u=>{B.utente=u;if(u)carica();else schermataEntra()});
+}
+function schermataEntra(){
+  $('#nav').hidden=true;
+  $('#m').innerHTML=`<div class="centro"><h2>Area riservata</h2><p>Il Banco è solo per il titolare di EssereInRegola. Entra con il tuo account Google.</p>
+    <button class="btn v" onclick="B.entra().catch(()=>toast('L’accesso non è andato a buon fine: riprova'))">Entra con Google</button></div>`;
+}
+async function carica(){
+  try{
+    const [i,a,c,m]=await Promise.all([B.leggiIscritti(),B.leggiAVita(),B.leggiBanco('costi'),B.leggiBanco('manca')]);
+    B.iscritti=i;B.avita=a;B.costi=c;B.manca=(m&&m.voci)||[];
+  }catch(e){
+    $('#nav').hidden=true;
+    $('#m').innerHTML=`<div class="centro"><h2>Area riservata</h2><p>Il Banco è solo per il titolare di EssereInRegola. L’account con cui sei entrato non ha il permesso di vederlo.</p>
+      <button class="btn" onclick="B.esci()">Entra con un altro account</button></div>`;
+    return;
+  }
+  $('#nav').hidden=false;
+  document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{B.vista=b.dataset.v;disegna();scrollTo(0,0)});
+  disegna();
+}
+function disegna(){
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===B.vista));
+  const corpo={clienti:vClienti,vita:vVita,costi:vCosti,manca:vManca}[B.vista]();
+  $('#m').innerHTML=corpo+`<p class="piede">Sei entrato come ${esc(B.utente.email)} · <a href="#" onclick="B.esci();return false">Esci</a></p>`;
+}
+
+/* ---- 1. Clienti ---- */
+function elenco(){
+  const per={};B.iscritti.forEach(i=>{if(i.email)per[String(i.email).toLowerCase()]=1});
+  const tutte=B.iscritti.map(i=>({...i,em:String(i.email||'').toLowerCase()}));
+  Object.keys(B.avita).forEach(em=>{if(!per[em])tutte.push({em,email:em,attesa:true})});
+  const q=B.cerca.trim().toLowerCase();
+  return tutte.filter(r=>!q||r.em.includes(q)||String(r.nome||'').toLowerCase().includes(q)).sort((a,b)=>(b.dal||0)-(a.dal||0));
+}
+function vClienti(){
+  const sett=Date.now()-7*864e5,iscr=B.iscritti.length;
+  const nuovi=B.iscritti.filter(i=>(i.dal||0)>sett).length;
+  const vita=B.iscritti.filter(i=>B.avita[String(i.email||'').toLowerCase()]).length;
+  return `<h1>Clienti</h1><p class="riga1">Chi usa EssereInRegola e da quando. Oggi il servizio è gratuito: prove e pagamenti compariranno qui quando ci saranno.</p>
+  <div class="num"><div><b>${iscr}</b><span>iscritti</span></div><div><b>${nuovi}</b><span>nuovi in 7 giorni</span></div><div><b>${vita}</b><span>a vita</span></div></div>
+  <input class="cerca" id="cerca" placeholder="Cerca per nome o email" value="${esc(B.cerca)}" oninput="B.cerca=this.value;$('#lista').innerHTML=htmlClienti()">
+  <div id="lista">${htmlClienti()}</div>
+  <p class="sotto" style="margin-top:12px">Una persona compare qui dalla prima volta che apre l’app aggiornata. I suoi documenti da qui non si vedono.</p>`;
+}
+function htmlClienti(){
+  const l=elenco().filter(r=>!r.attesa);
+  if(!l.length)return `<div class="vuoto">${B.cerca?'Nessuno corrisponde alla ricerca.':'Ancora nessun iscritto.'}</div>`;
+  return l.map(r=>{const av=B.avita[r.em];
+    return `<div class="voce"><div class="chi"><b>${esc(r.nome||r.email)}</b>${r.nome?`<span>${esc(r.email)}</span>`:''}
+      <span>Iscrizione del ${data(r.dal)}${r.ultimo?' · ultimo accesso '+data(r.ultimo):''}</span>
+      ${av?`<span class="stato vita">A vita dal ${data(av.dal)}</span>`:''}</div></div>`}).join('');
+}
+
+/* ---- 2. A vita ---- */
+function vVita(){
+  const l=Object.keys(B.avita).map(em=>{const i=B.iscritti.find(x=>String(x.email||'').toLowerCase()===em);return{em,nome:i&&i.nome,iscritto:!!i,dal:B.avita[em].dal}}).sort((a,b)=>b.dal-a.dal);
+  const altri=B.iscritti.filter(i=>!B.avita[String(i.email||'').toLowerCase()]);
+  return `<h1>A vita</h1><p class="riga1">Chi è a vita usa tutto per sempre, senza scadenze né inviti a pagare, anche quando arriveranno gli abbonamenti.</p>
+  <form class="agg" onsubmit="event.preventDefault();daiNuova()"><input id="nuova" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Email della persona"><button class="btn v" type="submit">A vita</button></form>
+  <p class="sotto">Va bene anche chi non è ancora iscritto: quando entra con questa email, è già a vita.</p>
+  ${l.length?l.map(r=>`<div class="voce"><div class="chi"><b>${esc(r.nome||r.em)}</b>${r.nome?`<span>${esc(r.em)}</span>`:''}
+    <span class="stato ${r.iscritto?'vita':'attesa'}">${r.iscritto?'A vita dal '+data(r.dal):'Dal '+data(r.dal)+' · non ancora iscritto'}</span></div>
+    <button class="btn r" onclick="togli('${esc(r.em)}')">Togli</button></div>`).join(''):'<div class="vuoto">Ancora nessuno è a vita.</div>'}
+  ${altri.length?`<h2 style="font-size:19px;margin:26px 0 10px">Gli altri iscritti</h2>`+altri.sort((a,b)=>(b.dal||0)-(a.dal||0)).map(i=>`<div class="voce"><div class="chi"><b>${esc(i.nome||i.email)}</b>${i.nome?`<span>${esc(i.email)}</span>`:''}</div>
+    <button class="btn v" onclick="dai('${esc(String(i.email||'').toLowerCase())}')">A vita</button></div>`).join(''):''}`;
+}
+async function dai(email){
+  if(!emailOk(email))return toast('Controlla l’email: sembra scritta male');
+  if(B.avita[email])return toast('Questa email è già a vita');
+  if(!confirm('Vuoi dare l’accesso a vita a '+email+'? Potrà usare tutto per sempre, senza pagare.'))return;
+  try{const d={dal:Date.now()};await B.dai(email,d);B.avita[email]=d;disegna();toast('Fatto: '+email+' è a vita')}
+  catch(e){toast(navigator.onLine?'Non ci sono riuscito: riprova fra un momento':'Serve la connessione')}
+}
+function daiNuova(){dai(($('#nuova').value||'').trim().toLowerCase())}
+async function togli(email){
+  if(!confirm('Vuoi togliere l’accesso a vita a '+email+'? Potrà continuare a usare l’app come tutti gli altri.'))return;
+  try{await B.togli(email);delete B.avita[email];disegna();toast('Accesso a vita tolto')}
+  catch(e){toast(navigator.onLine?'Non ci sono riuscito: riprova fra un momento':'Serve la connessione')}
+}
+
+/* ---- 3. Costi ----
+   In banco/costi: {mese:'2026-12', voci:[{nome, nota, euro|null, letto}]}. euro null = «non lo so ancora».
+   Si mostrano solo numeri letti davvero (bollette, console): mai stime. */
+function vCosti(){
+  const c=B.costi,ora=new Date(),meseOra=ora.getFullYear()+'-'+String(ora.getMonth()+1).padStart(2,'0');
+  const voci=(c&&c.voci)||[];
+  const vecchio=c&&c.mese&&c.mese!==meseOra;
+  const noti=voci.filter(v=>typeof v.euro==='number'),ignoti=voci.length-noti.length;
+  const tot=noti.reduce((s,v)=>s+v.euro,0);
+  return `<h1>Costi</h1><p class="riga1">Quanto spende EssereInRegola ${vecchio?'nel mese di '+MESI[+c.mese.slice(5)-1]:'a '+MESI[ora.getMonth()]}: solo numeri letti davvero, mai stime.</p>
+  ${vecchio?`<p class="sotto" style="margin-top:0">Questi numeri sono del mese scorso: quelli di ${MESI[ora.getMonth()]} non li ho ancora letti.</p>`:''}
+  ${voci.length?voci.map(v=>`<div class="costo"><div><b>${esc(v.nome)}</b>${v.nota?`<span>${esc(v.nota)}</span>`:''}${v.letto?`<span>Letto il ${data(v.letto)}</span>`:''}</div>
+    ${typeof v.euro==='number'?`<em>${euro(v.euro)}</em>`:'<em class="no">non lo so ancora</em>'}</div>`).join('')
+    +`<div class="totale"><span>Totale${ignoti?' di quello che so':''}</span><span>${euro(tot)}</span></div>`
+    :'<div class="vuoto">Non lo so ancora: nessun costo è stato letto.</div>'}`;
+}
+
+/* ---- 4. Cosa manca ----
+   In banco/manca: {voci:[{t, dal, fatto}]}. Si aggiungono e si spuntano da qui. */
+function vManca(){
+  const da=B.manca.filter(v=>!v.fatto),ok=B.manca.filter(v=>v.fatto);
+  return `<h1>Cosa manca</h1><p class="riga1">Le cose da fare per EssereInRegola. Tocca una voce quando è fatta.</p>
+  <form class="agg" onsubmit="event.preventDefault();aggiungi()"><input id="nuovaVoce" placeholder="Scrivi una cosa da fare"><button class="btn v" type="submit">Aggiungi</button></form>
+  ${da.length?da.map(v=>rigaManca(v)).join(''):'<div class="vuoto">Niente da fare: tutto fatto.</div>'}
+  ${ok.length?`<h2 style="font-size:19px;margin:26px 0 10px">Fatte</h2>`+ok.slice(-10).reverse().map(v=>rigaManca(v)).join(''):''}`;
+}
+function rigaManca(v){const i=B.manca.indexOf(v);
+  return `<label class="fatto ${v.fatto?'ok':''}"><input type="checkbox" ${v.fatto?'checked':''} onchange="spunta(${i},this.checked)"><div><b>${esc(v.t)}</b><span>${v.fatto?'Fatta il '+data(v.fatto):'Dal '+data(v.dal)}</span></div></label>`}
+async function salvaManca(){try{await B.scriviBanco('manca',{voci:B.manca})}catch(e){toast(navigator.onLine?'Non ci sono riuscito: riprova fra un momento':'Serve la connessione')}}
+async function aggiungi(){const t=($('#nuovaVoce').value||'').trim();if(!t)return;B.manca.push({t:t.slice(0,200),dal:Date.now(),fatto:0});disegna();await salvaManca()}
+async function spunta(i,s){B.manca[i].fatto=s?Date.now():0;disegna();await salvaManca()}
+
+avvia().catch(()=>{$('#m').innerHTML='<div class="centro"><h2>Non riesco a collegarmi</h2><p>Controlla la connessione e ricarica la pagina.</p></div>'});
+</script>
+</body>
+</html>

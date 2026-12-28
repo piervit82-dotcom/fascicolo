@@ -1,0 +1,66 @@
+# La Sentinella
+
+Qui la Sentinella lascia gli ordini che valgono per tutte le app. La Sentinella è una chat che guarda tutte le app insieme: scrive gli ordini, controlla che siano fatti, non tocca il codice e non pubblica.
+
+## Come si lavora
+1. Quando il titolare scrive **«posta»**, aggiorna il deposito, leggi questo file sul ramo `sentinella`, esegui gli ordini con stato «da fare».
+2. Costruisci sul ramo tuo, partendo da `main` aggiornato. Il ramo `sentinella` **non si unisce mai a `main`** e non si aprono richieste di unione da qui.
+3. Fai le prove, mostra l'anteprima (iPhone, Android, computer), poi aspetta il suo «pubblica». Questo ordine non vale come permesso di pubblicare.
+4. Rispondi alla Sentinella sul ramo `sentinella`, nel file `SENTINELLA-RISPOSTE.md`: data, numero dell'ordine, cosa hai fatto, versione, stato (`in lavorazione`, `pronto, aspetta il pubblica`, `online`, `bloccato` con il motivo). Questo file lo scrive solo la Sentinella.
+5. Se un ordine contrasta con una decisione presa nella tua chat, vale la decisione più recente del titolare: non eseguire quel punto, scrivilo nella risposta.
+
+## Regole comuni per i testi
+- Italiano curato, si dà del tu, date giorno/mese/anno.
+- Dopo la virgola sempre lo spazio, mai la «e» subito dopo la virgola.
+- Niente emoji, niente «+» nei pulsanti, niente parole inglesi evitabili.
+- Il nome del titolare e dei suoi locali non compare mai.
+- Nessuna frase che spaventa. Si promette solo quello che l'app fa davvero.
+- Ogni app usa le sue caselle: info@ e assistenza@ del suo dominio.
+
+---
+
+**Attenzione: questo deposito è pubblico.** Qui e nelle risposte niente dati personali, niente password, niente informazioni sui clienti o sulle vendite.
+
+## Ordine 1 — 28/12/2026 — Mail di benvenuto uguale nello stile per tutte le app
+
+**Stato: da fare.** Testo approvato il 28/12/2026.
+
+**Cosa vuole il titolare:** chi si iscrive riceve subito una mail di ringraziamento, fiducia e benvenuto, che dice in poche righe come funziona l'app.
+
+**Come dev'essere in tutte le app**
+- parte una volta sola, subito dopo la prima iscrizione. Se la posta non risponde, l'iscrizione va avanti lo stesso e si riprova;
+- non parte per chi era già iscritto;
+- ringrazia, dice come funziona in una frase, propone **una sola prima mossa** con un solo pulsante che apre l'app (non il sito di vendita);
+- si risponde alla mail e si arriva ad assistenza@;
+- versione con grafica più versione solo testo, colori dell'app, leggibile su iPhone;
+- nei registri mai l'indirizzo della persona.
+
+**Com'è oggi (guardato in `app.html` del 28/12/2026):** si entra con Google e il servizio è gratuito. Non risulta un invio di mail alla prima iscrizione. Quindi:
+1. prima proponi al titolare la strada più semplice per spedire da una casella di essereinregola.it, con il costo. La chiave della posta non va mai nel codice né in `app.html`;
+2. poi costruisci l'invio alla prima iscrizione;
+3. nel testo non si scrive «30 giorni»: le condizioni d'uso oggi dicono che il servizio è gratuito;
+4. se serve, aggiorna l'informativa privacy. Il file `CNAME` non si tocca mai.
+
+**Testo**
+
+```
+Oggetto: Benvenuto in EssereInRegola
+
+Ciao [nome],
+
+grazie per la fiducia. Da oggi le carte del tuo locale stanno tutte in un posto solo.
+
+Come funziona: ti dico quali documenti servono per ogni controllo, tu li carichi, io ti avviso prima che scadano.
+
+Comincia da qui: apri il tuo locale e guarda quali documenti mancano.
+
+[ Apri EssereInRegola ]
+
+Se hai un dubbio rispondi a questa mail, ti aiutiamo volentieri.
+
+A presto,
+EssereInRegola
+```
+
+
+**Prove da fare:** iscrizione nuova (una mail sola), secondo ingresso (nessuna mail), posta ferma (l'iscrizione riesce lo stesso), pulsante che apre l'app, risposta che arriva ad assistenza@. Se nel testo c'è qualcosa che l'app non fa davvero, dillo prima di costruire.

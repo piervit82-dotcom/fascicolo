@@ -8,6 +8,12 @@ window.FBX_PROVA=async()=>{
     onUser:cb=>{cbUser=cb;setTimeout(()=>cb(user),50)},
     entra:async()=>{user={uid:window.PROVA_UID||'u1',email:window.PROVA_EMAIL||'pier@prova.it'};localStorage.setItem('prova_user',JSON.stringify(user));cbUser(user)},
     esci:async()=>{user=null;localStorage.removeItem('prova_user')},
+    // accesso con email e password (v51): password giusta = 'giusta123', email gia' usata = gia@prova.it
+    entraEmail:async(e,p)=>{if(p!=='giusta123'){const x=new Error('no');x.code='auth/invalid-credential';throw x}user={uid:'pw-'+e,email:e,emailVerified:false,providerData:[{providerId:'password'}]};localStorage.setItem('prova_user',JSON.stringify(user));cbUser(user)},
+    creaEmail:async(e,p)=>{if(e==='gia@prova.it'){const x=new Error('no');x.code='auth/email-already-in-use';throw x}user={uid:'pw-'+e,email:e,emailVerified:false,providerData:[{providerId:'password'}]};localStorage.setItem('prova_user',JSON.stringify(user));window.PROVA_VERIFICA=(window.PROVA_VERIFICA||0)+1;cbUser(user)},
+    nuovaPassword:async e=>{window.PROVA_RESET=e},
+    confermaDiNuovo:async()=>{window.PROVA_VERIFICA=(window.PROVA_VERIFICA||0)+1},
+    ricarica:async()=>{if(window.PROVA_CONFERMATA&&user)user.emailVerified=true;return user},
     set:(s,id,d)=>post('/set',{uid:user.uid,s,id,d}),
     del:(s,id)=>post('/del',{uid:user.uid,s,id}),
     tutti:s=>fetch(U+'/all?uid='+user.uid+'&s='+s).then(r=>r.json()),

@@ -197,12 +197,36 @@ body.sola-lettura [onclick^="openDocModal"],body.sola-lettura [onclick^="rispPro
 .lock p.acc-nota{max-width:420px;margin:22px 0 0;font-size:15px;font-weight:600;text-transform:none;letter-spacing:0;opacity:1;background:rgba(0,0,0,.18);border-radius:2px;padding:14px}
 .lock p.acc-priv a{color:inherit;text-decoration:underline}
 a.sm-btn{text-decoration:none;display:inline-flex;align-items:center}
+.acc-o{display:flex;align-items:center;gap:12px;width:100%;max-width:420px;margin:18px 0 0;color:rgba(255,255,255,.7);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.acc-o::before,.acc-o::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.25)}
+.acc-mail{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:420px;margin-top:18px;padding:14px 20px;border:1.5px solid rgba(255,255,255,.85);border-radius:2px;background:transparent;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.acc-mail:disabled{opacity:.6;cursor:default}
+.lock p.acc-sotto{max-width:420px;margin:12px 0 0;font-size:13.5px;font-weight:500;text-transform:none;letter-spacing:0;opacity:.85}
+.acc-form{width:100%;max-width:420px;margin-top:22px;text-align:left;background:#fff;color:#1f1f1f;border-radius:2px;padding:22px 20px 16px;display:flex;flex-direction:column;box-sizing:border-box}
+.acc-ftit{font-size:19px;color:#1d4634;margin-bottom:6px}
+.lock .acc-form p.acc-fp{font-size:14.5px;font-weight:500;line-height:1.5;text-transform:none;letter-spacing:0;opacity:1;margin:0 0 12px;color:#3a3a35}
+.acc-lab{font-size:13px;font-weight:700;margin:6px 0;color:#1f1f1f;text-transform:none;letter-spacing:0}
+.lock .acc-form input.acc-inp{width:100%;box-sizing:border-box;font:inherit;font-size:16px;font-weight:500;text-align:left;padding:13px 12px;border:1.5px solid #b9b7aa;border-radius:2px;background:#fff;color:#1f1f1f;margin-bottom:8px;text-transform:none;letter-spacing:0}
+.lock .acc-form input.acc-inp::placeholder{color:#8a887d}
+.lock .acc-form input.acc-inp:focus{outline:none;border-color:#1d4634;box-shadow:0 0 0 3px rgba(29,70,52,.18)}
+.acc-pw{position:relative}
+.lock .acc-pw input.acc-inp{padding-right:110px}
+.acc-occhio{position:absolute;right:6px;top:6px;height:36px;padding:0 12px;border:none;background:#ecebe2;color:#1d4634;font:inherit;font-size:13.5px;font-weight:700;border-radius:2px;cursor:pointer;text-transform:none;letter-spacing:0}
+.lock .acc-form p.acc-err{margin:4px 0 6px;padding:11px 12px;background:#fbeee9;border-left:3px solid #b23427;color:#5a1f18;font-size:14px;font-weight:600;line-height:1.45;text-transform:none;letter-spacing:0;opacity:1}
+.acc-vai{margin-top:10px;width:100%;padding:15px 20px;border:none;border-radius:2px;background:#1d4634;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-transform:none;letter-spacing:0}
+.acc-vai:disabled{opacity:.6;cursor:default}
+.acc-link{background:none;border:none;padding:6px 2px;font:inherit;font-size:14.5px;font-weight:700;color:#1d4634;text-decoration:underline;cursor:pointer;text-transform:none;letter-spacing:0}
+.acc-form>.acc-link{align-self:center;margin-top:8px}
+.acc-cambio{text-align:center;font-size:14.5px;margin-top:6px;color:#3a3a35;text-transform:none;letter-spacing:0}
+.acc-form .acc-indietro{align-self:center;color:#6b6a60;font-weight:600;margin-top:4px}
+.acc-conf{margin:4px 0 12px;padding:12px 14px;background:#f6f1df;border-left:3px solid #c9a227;font-size:14.5px;line-height:1.5}
+.acc-conf b{display:block;margin-bottom:4px}
 .lock p.acc-priv{max-width:420px;margin:18px 0 0;font-size:12.5px;font-weight:500;text-transform:none;letter-spacing:0;opacity:.75}
 .sync-stato{border-radius:2px;padding:11px 13px;font-size:14px;font-weight:700;margin:4px 0 12px;background:var(--bg)}
 .sync-stato.ok{color:#1d4634;background:#e3efe6}
 .sync-stato.invio,.sync-stato.attesa{color:#6b5a1e;background:#f6efd9}
 .sync-stato.spento{color:var(--ink2)}
-@media (min-width:900px){.acc-box,.acc-google,.lock p.acc-nota,.lock p.acc-priv{max-width:480px}.lock .acc-box p{font-size:16.5px}}
+@media (min-width:900px){.acc-box,.acc-google,.acc-mail,.acc-o,.acc-form,.lock p.acc-sotto,.lock p.acc-nota,.lock p.acc-priv{max-width:480px}.lock .acc-box p{font-size:16.5px}}
 .lock .sm-btn{background:rgba(255,255,255,.18);border:none;color:#fff}
 
 /* ---------- settings & misc ---------- */
@@ -875,7 +899,7 @@ body{touch-action:pan-y pinch-zoom}
 @media (min-width:920px){.fab{bottom:34px;right:34px;height:54px;font-size:16px;padding:0 22px 0 18px}}
 </style>
 <script src="qrcode.js"></script>
-<script src="regole.js?v=50"></script>
+<script src="regole.js?v=51"></script>
 </head>
 <body>
 <!-- v37: niente più codice d'accesso, si entra con la Gmail -->
@@ -926,7 +950,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v50';
+const APP_VER='v51';
 /* ENTI, PROF_BLOCCHI, REGOLE: stanno in regole.js (file comune con controllo.html) */
 /* --- profilo del locale corrente --- */
 function prof(){
@@ -1172,7 +1196,9 @@ function ricaricaDaOnline(){
 
 /* ---- accesso ---- */
 async function dopoAccesso(user){
-  SY.uid=user.uid;SY.email=user.email||'';SY.entrando=false;
+  SY.uid=user.uid;SY.email=user.email||'';SY.entrando=false;SY.accForza=false;SY.accModo=null;SY.accErr='';
+  SY.conPassword=(user.providerData||[]).some(x=>x&&x.providerId==='password')&&!(user.providerData||[]).some(x=>x&&x.providerId==='google.com');
+  SY.verificata=!!user.emailVerified;
   try{localStorage.setItem('eir_email',SY.email)}catch(e){}
   if(VISTA)return scaricaCliente();
   const prima=localStorage.getItem('eir_uid');
@@ -1224,6 +1250,7 @@ async function caricaFirebase(){
   await Promise.all(['auth','firestore','storage'].map(m=>caricaScript(b+'firebase-'+m+'-compat.js')));
   firebase.initializeApp(FB_CFG);
   const auth=firebase.auth(),fs=firebase.firestore(),st=firebase.storage();
+  auth.languageCode='it'; // le email di Firebase (conferma, nuova password) arrivano in italiano
   auth.getRedirectResult().catch(()=>{});
   const col=s=>fs.collection(FB_RADICE).doc(SY.uid).collection(s);
   const ref=p=>st.ref(FB_RADICE+'/'+SY.uid+'/'+p);
@@ -1236,6 +1263,12 @@ async function caricaFirebase(){
         throw e;
       });
     },
+    // v51: si entra anche con email e password, per chi non ha Google
+    entraEmail:(e,p)=>auth.signInWithEmailAndPassword(e,p),
+    creaEmail:async(e,p)=>{const r=await auth.createUserWithEmailAndPassword(e,p);try{await r.user.sendEmailVerification()}catch(x){}return r},
+    nuovaPassword:e=>auth.sendPasswordResetEmail(e),
+    confermaDiNuovo:()=>auth.currentUser?auth.currentUser.sendEmailVerification():Promise.resolve(),
+    ricarica:async()=>{if(!auth.currentUser)return null;await auth.currentUser.reload();await auth.currentUser.getIdToken(true);return auth.currentUser},
     esci:()=>auth.signOut(),
     set:(s,id,d)=>col(s).doc(id).set(d),
     tokenNotifiche:async(vapid,reg)=>{await caricaScript(b+'firebase-messaging-compat.js');const m=firebase.messaging();return m.getToken({vapidKey:vapid,serviceWorkerRegistration:reg});},
@@ -1285,6 +1318,7 @@ function entraGoogle(){
   SY.fb.entra().catch(e=>{
     SY.entrando=false;render();
     if(/popup-closed|cancelled-popup/.test(e.code||''))return;
+    if(/account-exists-with-different-credential/.test(e.code||''))return toast('Con questa email avevi scelto una password: tocca «Entra con la tua email»');
     toast(navigator.onLine?'L’accesso non è andato a buon fine: riprova':'Serve la connessione per entrare');
   });
 }
@@ -1313,13 +1347,15 @@ function statoSync(){
 }
 function vAccount(){
   if(VISTA)return `<div class="set-card"><h4>Stai consultando un cliente</h4><p>Questi sono i documenti di <b>${esc(VISTA.nome)}</b>, in sola lettura. Puoi aprire, inviare e stampare tutto, ma non modificare. Per tornare ai tuoi tocca il pulsante qui sotto.</p><div class="row"><button class="sm-btn green" onclick="esciVista()">Torna ai tuoi</button></div></div>`;
-  if(ESEMPIO)return `<div class="set-card"><h4>Locale di esempio</h4><p>Qui i dati sono finti e restano su questo telefono. Per usare l’app con i tuoi documenti apri EssereInRegola normale ed entra con il tuo account Google.</p><button class="sm-btn green" onclick="location.href='app.html'">Apri EssereInRegola</button></div>`;
+  if(ESEMPIO)return `<div class="set-card"><h4>Locale di esempio</h4><p>Qui i dati sono finti e restano su questo telefono. Per usare l’app con i tuoi documenti apri EssereInRegola normale ed entra con il tuo account.</p><button class="sm-btn green" onclick="location.href='app.html'">Apri EssereInRegola</button></div>`;
   if(!SY.uid)return `<div class="set-card"><h4>Salva tutto online</h4>
-    <p>Entra con il tuo account Google: documenti, scadenze e registri si salvano online da soli. Se cambi telefono, o se togli l’icona, ritrovi tutto appena rientri.</p>
-    <div class="row"><button class="sm-btn green" onclick="entraGoogle()">Entra con Google</button></div></div>`;
+    <p>Entra con Google o con la tua email: documenti, scadenze e registri si salvano online da soli. Se cambi telefono, o se togli l’icona, ritrovi tutto appena rientri.</p>
+    <div class="row"><button class="sm-btn green" onclick="apriAccesso()">Entra</button></div></div>`;
   const[c,t]=testoSync();
   return `<div class="set-card"><h4>Il tuo account</h4>
     <p>Sei entrato come <b>${esc(SY.email)}</b>. Ogni modifica si salva online da sola: la ritrovi su ogni telefono o computer dove entri con lo stesso account. Una copia resta anche qui, così i documenti si aprono pure senza linea.</p>
+    ${SY.conPassword&&!SY.verificata?`<div class="acc-conf"><b>Conferma la tua email</b>Ti ho mandato un messaggio a ${esc(SY.email)}: apri il link che trovi dentro. Serve se un giorno dimentichi la password, o se ti danno l’accesso come consulente. Se non lo trovi, guarda nella posta indesiderata.
+      <div class="row"><button class="sm-btn" onclick="confermaEmail(true)">Mandamelo di nuovo</button><button class="sm-btn green" onclick="confermaEmail(false)">Ho confermato</button></div></div>`:''}
     <div id="syncStato" class="sync-stato ${c}">${t}</div>
     <div class="row"><button class="sm-btn" onclick="esciAccount()">Esci dall’account</button></div></div>`;
 }
@@ -1327,7 +1363,8 @@ function vAccount(){
 
 /* =========================================================
    v34 — IL CONSULENTE VEDE I DOCUMENTI (SOLO LETTURA)
-   Il titolare scrive l'email Google del consulente: online nascono
+   Il titolare scrive l'email del consulente (Google o con password,
+   in quel caso confermata): online nascono
      utenti/{titolare}/accessi/{email}          (lo scrive solo il titolare)
      consulenti/{email}/clienti/{titolare}       (l'elenco che vede il consulente)
    Le regole di Firebase permettono al consulente solo di leggere.
@@ -1351,11 +1388,11 @@ function vConsulente(){
   if(!SY.uid||VISTA)return '';
   const lista=(SY.accessi||[]);
   return `<div class="set-card"><h4>Il tuo consulente</h4>
-    <p>Puoi far vedere i documenti, i registri e le scadenze al tuo consulente, senza mandargli niente. Lui entra con il suo account Google e consulta tutto da casa sua: può aprire, scaricare, inviare e stampare, ma non può modificare né cancellare niente. Gli togli l'accesso quando vuoi.</p>
+    <p>Puoi far vedere i documenti, i registri e le scadenze al tuo consulente, senza mandargli niente. Lui entra con la sua email, o con Google, e consulta tutto da casa sua: può aprire, scaricare, inviare e stampare, ma non può modificare né cancellare niente. Gli togli l'accesso quando vuoi.</p>
     ${lista.length?`<div class="cons-lista">${lista.map(a=>`<div class="cons-riga"><div><b>${esc(a.email)}</b><span>${esc(RUOLI_CONS[a.ruolo]||'Consulente')} · dal ${esc(a.dalTxt||'')}</span></div>
       <div class="cons-az"><button class="sm-btn" onclick="inviaInvito('${esc(a.email)}')">Manda il link</button><button class="sm-btn red" onclick="togliConsulente('${esc(a.email)}')">Togli l’accesso</button></div></div>`).join('')}</div>`:''}
-    <ol class="cons-passi"><li>Scrivi l’email Google del consulente, quella con cui entrerà.</li><li>Scegli di chi si tratta e tocca <b>Dai l’accesso</b>.</li><li>Mandagli il link che ti preparo: lo apre, entra con Google e vede tutto.</li></ol>
-    <input class="inp" id="consEmail" type="email" inputmode="email" autocapitalize="none" placeholder="Email Google del consulente">
+    <ol class="cons-passi"><li>Scrivi l’email del consulente, quella con cui entrerà.</li><li>Scegli di chi si tratta e tocca <b>Dai l’accesso</b>.</li><li>Mandagli il link che ti preparo: lo apre, entra con quella email e vede tutto.</li></ol>
+    <input class="inp" id="consEmail" type="email" inputmode="email" autocapitalize="none" placeholder="Email del consulente">
     <select class="inp" id="consRuolo" style="margin-top:8px">${Object.entries(RUOLI_CONS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
     <div class="row"><button class="sm-btn green" onclick="invitaConsulente()">Dai l’accesso</button></div></div>`;
 }
@@ -1365,6 +1402,16 @@ function vMieiClienti(){
     <p>Questi locali ti hanno dato l’accesso ai loro documenti. Tocca <b>Apri</b> per consultarli: puoi aprire, inviare e stampare tutto, ma non modificare.</p>
     <div class="cons-lista">${SY.clienti.map(c=>`<div class="cons-riga"><div><b>${esc((c.locali||[]).join(' · ')||c.titolareEmail)}</b><span>${esc(c.titolareEmail||'')}</span></div>
       <div class="cons-az"><button class="sm-btn green" onclick="apriCliente('${esc(c.uid)}')">Apri</button></div></div>`).join('')}</div></div>`;
+}
+function vConsAttesa(){
+  return `<div class="wrap" style="padding-top:28px">
+    <div class="sec-label">EssereInRegola · consulenti</div>
+    <div class="set-card"><h4>Conferma la tua email</h4>
+    <p>Prima di farti vedere i documenti dei tuoi clienti devo essere sicuro che l’email <b>${esc(SY.email)}</b> sia proprio tua. Ti ho mandato un messaggio: apri il link che trovi dentro, poi torna qui e tocca <b>Ho confermato</b>.</p>
+    <p>Non lo trovi? Guarda nella posta indesiderata: il mittente è EssereInRegola.</p>
+    <div class="row"><button class="sm-btn green" onclick="confermaEmail(false)">Ho confermato</button><button class="sm-btn" onclick="confermaEmail(true)">Mandamelo di nuovo</button></div></div>
+    <div class="set-card"><h4>Hai anche un locale tuo?</h4><p>Se vuoi usare EssereInRegola anche per i documenti di un locale tuo, tocca qui sotto e prepariamolo insieme.</p>
+    <div class="row"><button class="sm-btn" onclick="SY.saltaClienti=true;render()">Prepara il mio locale</button></div></div></div>`;
 }
 function vClienti(){
   return `<div class="wrap" style="padding-top:28px">
@@ -1387,7 +1434,7 @@ async function invitaConsulente(){
   }catch(e){console.warn(e);toast('Non sono riuscito a dare l’accesso: riprova fra un momento')}
 }
 async function inviaInvito(email){
-  const t='Ciao, ti ho dato accesso ai documenti del mio locale su EssereInRegola, in sola lettura.\n\nApri questo link ed entra con il tuo account Google '+email+':\nhttps://essereinregola.it/app.html?consulente=1\n\nTroverai il locale in «I tuoi clienti».';
+  const t='Ciao, ti ho dato accesso ai documenti del mio locale su EssereInRegola, in sola lettura.\n\nApri questo link ed entra con la tua email '+email+', con Google oppure creando una password:\nhttps://essereinregola.it/app.html?consulente=1\n\nTroverai il locale in «I tuoi clienti».';
   try{if(navigator.share){await navigator.share({title:'Accesso a EssereInRegola',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(t);toast('Messaggio copiato: incollalo su WhatsApp o in una email')}catch(e){location.href='mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent('Accesso a EssereInRegola')+'&body='+encodeURIComponent(t)}
 }
@@ -1475,7 +1522,7 @@ function qrSvg(testo){
   try{const q=qrcode(0,'M');q.addData(testo);q.make();return q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){return ''}
 }
 async function creaLink(){
-  if(!SY.uid)return toast('Per creare il link entra prima con il tuo account Google');
+  if(!SY.uid)return toast('Per creare il link entra prima con il tuo account');
   if(!navigator.onLine)return toast('Serve la connessione per creare il link');
   const scelti=docsLocale().filter(d=>d.blob&&S.linkSel[d.id]);
   if(!scelti.length)return toast('Scegli almeno un documento');
@@ -1512,7 +1559,7 @@ function stampaLink(codice){
 }
 function vLink(){
   if(!SY.uid)return topbar()+`<div class="page-head"><button class="back-btn" onclick="go('home')">&#8592; Home</button><h2>Link per l’ispettore</h2></div>
-    <div class="wrap"><div class="rs-box tu"><b>Prima entra con il tuo account</b>Il link funziona con i documenti salvati online. Vai in Impostazioni e tocca «Entra con Google».</div>
+    <div class="wrap"><div class="rs-box tu"><b>Prima entra con il tuo account</b>Il link funziona con i documenti salvati online. Vai in Impostazioni e tocca «Entra».</div>
     <button class="btn primary" style="width:100%" onclick="go('settings')">Vai alle Impostazioni</button></div>`+navBar();
   const docs=docsLocale().filter(d=>d.blob);
   const nSel=docs.filter(d=>S.linkSel[d.id]).length;
@@ -1559,27 +1606,114 @@ function vLink(){
 function vuoleAccesso(){
   if(ESEMPIO)return false;
   if(SY.uid||SY.dopo)return false;
+  if(SY.accForza)return true;
   if(!localStorage.getItem('eir_uid'))return true;
   return SY.caricato; // c'era un account ma la sessione non c'e' piu': si rientra
 }
+function apriAccesso(){SY.dopo=false;SY.accForza=true;SY.accModo=null;SY.accErr='';render()}
 function renderAccesso(){
+  // tengo quello che la persona stava scrivendo, se nel frattempo la schermata si ridisegna
+  const vecchiaEmail=(document.getElementById('accEmail')||{}).value,vecchiaPw=(document.getElementById('accPw')||{}).value;
   $('#app').innerHTML='';
   const ciSonoDati=!!(S.docs.length||S.logs.length||S.benvenutoFatto);
   const senzaLinea=SY.errCarica||!navigator.onLine;
   const G='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.6 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.1-13.4-9.7l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
+  const M='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>';
+  const modo=SY.accModo, occ=SY.entrando||!SY.fb;
+  const err=SY.accErr?`<p class="acc-err" role="alert">${SY.accErr}</p>`:'';
+  let corpo;
+  if(senzaLinea)corpo=`<p class="acc-nota">Per entrare serve la connessione. Appena torna la linea puoi accedere da qui.</p>`;
+  else if(!modo)corpo=`
+    <button class="acc-google" onclick="entraGoogle()" ${occ?'disabled':''}>${G}<span>${SY.entrando?'Sto entrando…':SY.fb?'Continua con Google':'Un momento…'}</span></button>
+    <div class="acc-o"><span>oppure</span></div>
+    <button class="acc-mail" onclick="SY.accModo='entra';SY.accErr='';render()" ${!SY.fb?'disabled':''}>${M}<span>Entra con la tua email</span></button>
+    <p class="acc-sotto">Non hai Gmail? Nessun problema: va bene qualsiasi email, anche quella del lavoro.</p>`;
+  else if(modo==='mandata')corpo=`<div class="acc-form">
+    <b class="acc-ftit">Controlla la posta</b>
+    <p class="acc-fp">Se <b>${esc(SY.accEmail||'')}</b> è registrata, ti ho appena mandato un messaggio con il link per scegliere una nuova password. Aprilo, scegli la password, poi torna qui ed entra.</p>
+    <p class="acc-fp">Non lo trovi? Guarda nella posta indesiderata: il mittente è EssereInRegola.</p>
+    <button class="acc-vai" onclick="SY.accModo='entra';SY.accErr='';render()">Torna ad Entra</button></div>`;
+  else{
+    const crea=modo==='crea',reset=modo==='reset';
+    const tit=crea?'Crea il tuo account':reset?'Scegli una nuova password':'Entra con la tua email';
+    const spiega=crea?'Scrivi la tua email e scegli una password. Ti mando un messaggio per confermare che l’email è tua.'
+      :reset?'Scrivi l’email con cui ti sei registrato: ti mando un link per scegliere una nuova password.'
+      :'Scrivi l’email e la password che hai scelto quando ti sei registrato.';
+    corpo=`<form class="acc-form" onsubmit="event.preventDefault();accInvia()" novalidate>
+      <b class="acc-ftit">${tit}</b>
+      <p class="acc-fp">${spiega}</p>
+      <label class="acc-lab" for="accEmail">Email</label>
+      <input class="acc-inp" id="accEmail" name="email" type="email" inputmode="email" autocomplete="${crea?'email':'username'}" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="nome@esempio.it">
+      ${reset?'':`<label class="acc-lab" for="accPw">Password</label>
+      <div class="acc-pw"><input class="acc-inp" id="accPw" name="password" type="password" autocomplete="${crea?'new-password':'current-password'}" placeholder="${crea?'Almeno 8 caratteri':'La tua password'}"><button type="button" class="acc-occhio" onclick="accOcchio(this)" aria-label="Mostra la password">Mostra</button></div>`}
+      ${err}
+      <button class="acc-vai" type="submit" ${occ?'disabled':''}>${SY.entrando?'Un momento…':crea?'Crea l’account':reset?'Mandami il link':'Entra'}</button>
+      ${modo==='entra'?`<button type="button" class="acc-link" onclick="accCambia('reset')">Password dimenticata?</button>`:''}
+      <div class="acc-cambio">${modo==='entra'?`Sei nuovo? <button type="button" class="acc-link" onclick="accCambia('crea')">Crea il tuo account</button>`
+        :crea?`Hai già un account? <button type="button" class="acc-link" onclick="accCambia('entra')">Entra</button>`
+        :`<button type="button" class="acc-link" onclick="accCambia('entra')">Torna ad Entra</button>`}</div>
+      <button type="button" class="acc-link acc-indietro" onclick="SY.accModo=null;SY.accErr='';render()">Torna indietro</button>
+    </form>`;
+  }
   $('#layer').innerHTML=`<div class="lock acc" style="overflow-y:auto">
     <div class="acc-segno">${SEGNO}</div>
     <h1 class="acc-tit">EssereInRegola</h1>
-    <div class="acc-box">
+    ${modo?'':`<div class="acc-box">
       <b>I tuoi documenti, sempre al sicuro</b>
-      <p>Entra con il tuo account Google. Documenti, scadenze e registri si salvano online da soli: se cambi telefono, o se togli l’icona, ritrovi tutto appena rientri.</p>
+      <p>Entra con Google o con la tua email. Documenti, scadenze e registri si salvano online da soli: se cambi telefono, o se togli l’icona, ritrovi tutto appena rientri.</p>
       ${ciSonoDati&&!localStorage.getItem('eir_uid')?'<p>Quello che hai già in questo telefono lo porto online io, al primo accesso. Tu non devi fare niente.</p>':''}
-    </div>
-    ${senzaLinea?`<p class="acc-nota">Per entrare serve la connessione. Appena torna la linea puoi accedere da qui.</p>`
-      :`<button class="acc-google" onclick="entraGoogle()" ${SY.entrando||!SY.fb?'disabled':''}>${G}<span>${SY.entrando?'Sto entrando…':SY.fb?'Entra con Google':'Un momento…'}</span></button>`}
-    ${ciSonoDati?`<button class="acc-dopo" onclick="SY.dopo=true;render()">Intanto apri i miei documenti</button>`:''}
+    </div>`}
+    ${corpo}
+    ${ciSonoDati&&!modo?`<button class="acc-dopo" onclick="SY.dopo=true;SY.accForza=false;render()">Intanto apri i miei documenti</button>`:''}
     <p class="acc-priv">Usiamo l’account solo per salvare i tuoi dati. Ognuno vede soltanto i propri.<br>Entrando accetti le <a href="condizioni.html" target="_blank" rel="noopener">Condizioni d’uso</a> e confermi di aver letto l’<a href="privacy.html" target="_blank" rel="noopener">Informativa privacy</a>.</p>
   </div>`;
+  const e=document.getElementById('accEmail'),pw=document.getElementById('accPw');
+  if(e){e.value=vecchiaEmail!==undefined?vecchiaEmail:(SY.accEmail||'');if(pw&&vecchiaPw!==undefined)pw.value=vecchiaPw;}
+}
+function accCambia(m){const e=document.getElementById('accEmail');if(e)SY.accEmail=e.value.trim();SY.accModo=m;SY.accErr='';render();const n=document.getElementById(m==='reset'||!SY.accEmail?'accEmail':'accPw');if(n)setTimeout(()=>n.focus(),50)}
+function accOcchio(b){const i=document.getElementById('accPw');if(!i)return;const vedi=i.type==='password';i.type=vedi?'text':'password';b.textContent=vedi?'Nascondi':'Mostra';b.setAttribute('aria-label',vedi?'Nascondi la password':'Mostra la password')}
+function accErrore(e){
+  const c=(e&&e.code)||'';
+  if(/network-request-failed/.test(c)||!navigator.onLine)return 'Serve la connessione per entrare. Controlla la linea e riprova.';
+  if(/too-many-requests/.test(c))return 'Hai fatto diversi tentativi di fila: aspetta qualche minuto e riprova.';
+  if(/invalid-email|missing-email/.test(c))return 'Controlla l’email: sembra scritta male.';
+  if(/email-already-in-use/.test(c))return 'Con questa email c’è già un account. Tocca «Entra» qui sotto. Se l’avevi creato con Google, torna indietro e usa «Continua con Google».';
+  if(/weak-password/.test(c))return 'Scegli una password di almeno 8 caratteri.';
+  if(/user-disabled/.test(c))return 'Questo account non è attivo. Scrivici ad assistenza@essereinregola.it e lo sistemiamo.';
+  if(/invalid-credential|invalid-login-credentials|wrong-password|user-not-found|missing-password/.test(c))
+    return 'Email o password non corrette. Riprova, oppure tocca «Password dimenticata?». Se di solito entri con Google, torna indietro e usa «Continua con Google».';
+  return 'Non sono riuscito a completare l’accesso. Riprova fra un momento.';
+}
+async function accInvia(){
+  if(!SY.fb||SY.entrando)return;
+  const modo=SY.accModo;
+  const email=((document.getElementById('accEmail')||{}).value||'').trim(),pw=(document.getElementById('accPw')||{}).value||'';
+  SY.accEmail=email;
+  if(!emailOk(email)){SY.accErr='Controlla l’email: sembra scritta male.';render();return}
+  if(modo!=='reset'&&!pw){SY.accErr='Scrivi la password.';render();return}
+  if(modo==='crea'&&pw.length<8){SY.accErr='Scegli una password di almeno 8 caratteri.';render();return}
+  SY.accErr='';SY.entrando=true;render();
+  try{
+    if(modo==='reset'){
+      try{await SY.fb.nuovaPassword(email)}catch(e){if(!/user-not-found/.test(e.code||''))throw e}
+      SY.entrando=false;SY.accModo='mandata';render();return;
+    }
+    if(modo==='crea')await SY.fb.creaEmail(email,pw);
+    else await SY.fb.entraEmail(email,pw);
+    // da qui ci pensa onUser -> dopoAccesso
+  }catch(e){
+    console.warn('Accesso con email:',e&&e.code);
+    SY.entrando=false;SY.accErr=accErrore(e);render();
+  }
+}
+async function confermaEmail(manda){
+  if(!SY.fb)return;
+  try{
+    if(manda){await SY.fb.confermaDiNuovo();return toast('Fatto: ti ho rimandato il messaggio. Guarda anche nella posta indesiderata')}
+    const u=await SY.fb.ricarica();SY.verificata=!!(u&&u.emailVerified);
+    if(SY.verificata){toast('Email confermata, grazie');await caricaConsulenza()}
+    else{toast('Non risulta ancora confermata: apri il link nel messaggio, poi tocca di nuovo «Ho confermato»');render()}
+  }catch(e){toast(navigator.onLine?'Non ci sono riuscito: riprova fra un momento':'Serve la connessione')}
 }
 
 /* ---------- stato ---------- */
@@ -1672,6 +1806,7 @@ function render(){
   {const ly=$('#layer');if(ly&&ly.querySelector('.acc'))ly.innerHTML='';}
   document.body.classList.toggle('sola-lettura',!!VISTA);
   if(VISTA){S.pin='';S.discOk=true;S.benvenutoFatto=true;if(!S.role)S.role='tit';}
+  if(!VISTA&&SY.uid&&SY.conPassword&&!SY.verificata&&/[?&]consulente=1/.test(location.search)&&!(SY.clienti||[]).length&&!SY.saltaClienti){$('#layer').innerHTML='';$('#app').innerHTML=vConsAttesa();return;}
   if(!VISTA&&!SY.saltaClienti&&(SY.clienti||[]).length&&!S.benvenutoFatto&&!S.docs.length){$('#layer').innerHTML='';$('#app').innerHTML=vClienti();return;}
   if(!S.discOk)return renderDisclaimer();
   if(!S.benvenutoFatto && S.locali.length===1 && S.locali[0]==='Il mio locale' && !S.docs.length && !S.logs.length)return renderBenvenuto();
@@ -1801,7 +1936,7 @@ function avvisoBrowser(){
   return `<div class="avv-browser">
     <div class="ab-t"><b>Stai usando EssereInRegola dal browser (${d.nome})</b>
     <button class="ab-x" onclick="S.avvisoChiuso=1;render()" aria-label="Chiudi">&#10005;</button></div>
-    <p>Ti conviene installarla: si apre con un tocco, come le altre app. Funziona anche senza linea. Entrando con il tuo account Google ritrovi gli stessi documenti su ogni telefono e computer.</p>
+    <p>Ti conviene installarla: si apre con un tocco, come le altre app. Funziona anche senza linea. Entrando con il tuo account ritrovi gli stessi documenti su ogni telefono e computer.</p>
     <div class="ab-come"><b class="ab-sot">Come si fa su ${d.nome}:</b>${passiInstalla()}</div>
   </div>`;
 }
@@ -2427,7 +2562,7 @@ function notifSupporto(){
 }
 function notifTokenId(t){let h=0;for(let i=0;i<t.length;i++){h=(h*31+t.charCodeAt(i))|0}return 't'+(h>>>0).toString(36)+t.length}
 async function attivaNotifiche(){
-  if(!SY.uid||!SY.fb)return toast('Per le notifiche entra prima con il tuo account Google');
+  if(!SY.uid||!SY.fb)return toast('Per le notifiche entra prima con il tuo account');
   if(!VAPID_KEY)return toast('Le notifiche si accendono fra poco: sto finendo di prepararle');
   const sup=notifSupporto();
   if(sup!=='ok')return render();
@@ -2471,7 +2606,7 @@ function vNotifiche(){
   const ore=[7,8,9,10,11,12,14,16,18,20];
   let corpo;
   if(ESEMPIO)corpo=`<p>Con il tuo account, l’app ti manda una notifica sul telefono prima che un documento scada: 30 giorni prima, 7 giorni prima e il giorno stesso.</p>`;
-  else if(!SY.uid)corpo=`<p>Per ricevere gli avvisi delle scadenze entra prima con il tuo account Google, qui sopra.</p>`;
+  else if(!SY.uid)corpo=`<p>Per ricevere gli avvisi delle scadenze entra prima con il tuo account, qui sopra.</p>`;
   else if(sup==='installa')corpo=`<p>Su iPhone le notifiche arrivano solo se l’app è sulla schermata Home. Fai così:</p>${passiInstalla()}<p>Poi apri EssereInRegola dall’icona e torna qui.</p>`;
   else if(sup==='no')corpo=`<p>Questo browser non riceve notifiche. Le scadenze restano comunque nello Scadenziario.</p>`;
   else if(S.notifNegate||(typeof Notification!=='undefined'&&Notification.permission==='denied'))corpo=`<p>Le notifiche sono bloccate per questa app. Per sbloccarle apri le impostazioni del telefono, cerca EssereInRegola o il browser, poi consenti le notifiche. Dopo torna qui e tocca di nuovo «Attiva».</p>
@@ -3620,7 +3755,7 @@ function renderDisclaimer(){
     <p>Prima di iniziare</p>
     <div class="disc-box" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:18px;max-width:440px;text-align:left;margin-top:10px">
       <p style="margin-bottom:12px"><b>Ti aiuto a tenere in ordine documenti, registri e scadenze.</b> Quando arriva un controllo, li mostri in un attimo.</p>
-      <p style="margin-bottom:12px"><b>I tuoi dati sono al sicuro.</b> Si salvano online nel tuo account, protetti da Google. Li vedi solo tu e le persone a cui decidi di dare l’accesso. Una copia resta anche sul telefono, così l’app funziona pure senza linea.</p>
+      <p style="margin-bottom:12px"><b>I tuoi dati sono al sicuro.</b> Si salvano online nel tuo account, su server protetti in Europa. Li vedi solo tu e le persone a cui decidi di dare l’accesso. Una copia resta anche sul telefono, così l’app funziona pure senza linea.</p>
       <p style="margin-bottom:12px">Le norme che ti indico sono un aiuto e non prendono il posto del tuo consulente. I documenti che carichi restano sotto la tua responsabilità.</p>
       <p>I dettagli sono nell’<a href="privacy.html" target="_blank" style="color:#fff">Informativa privacy</a> e nelle <a href="condizioni.html" target="_blank" style="color:#fff">Condizioni d’uso</a>.</p>
     </div>
@@ -3639,7 +3774,7 @@ function renderBenvenuto(){
       ${daBrowser()?`<div class="benv-warn">
         <b>Prima di cominciare: installa l\u2019app (${dispositivo().nome})</b>
         ${passiInstalla()}
-        <p>Poi apri EssereInRegola <b>dalla nuova icona</b> ed entra con lo stesso account Google: ritrovi tutto quello che hai fatto qui.</p>
+        <p>Poi apri EssereInRegola <b>dalla nuova icona</b> ed entra con lo stesso account: ritrovi tutto quello che hai fatto qui.</p>
       </div>`:''}
       <p style="margin-bottom:6px"><b>In pochi passi:</b></p>
       <p style="margin-bottom:8px">1. Inserisci il nome del tuo locale qui sotto. Poi, da <b>Impostazioni</b>, potrai aggiungere i dati completi dell'attività (ragione sociale, partita IVA, indirizzo) che compariranno sui documenti stampati.</p>

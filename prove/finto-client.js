@@ -8,6 +8,8 @@ window.FBX_PROVA=async()=>{
     onUser:cb=>{cbUser=cb;setTimeout(()=>cb(user),50)},
     entra:async()=>{user={uid:window.PROVA_UID||'u1',email:window.PROVA_EMAIL||'pier@prova.it'};localStorage.setItem('prova_user',JSON.stringify(user));cbUser(user)},
     esci:async()=>{user=null;localStorage.removeItem('prova_user')},
+    segnaIscritto:d=>post('/set',{uid:'iscritti',s:'tutti',id:user.uid,d}),
+    leggiAVita:async em=>{const m=await fetch(U+'/all?uid=avita&s=tutti').then(r=>r.json());return m[em]||null},
     // accesso con email e password (v51): password giusta = 'giusta123', email gia' usata = gia@prova.it
     entraEmail:async(e,p)=>{if(p!=='giusta123'){const x=new Error('no');x.code='auth/invalid-credential';throw x}user={uid:'pw-'+e,email:e,emailVerified:false,providerData:[{providerId:'password'}]};localStorage.setItem('prova_user',JSON.stringify(user));cbUser(user)},
     creaEmail:async(e,p)=>{if(e==='gia@prova.it'){const x=new Error('no');x.code='auth/email-already-in-use';throw x}user={uid:'pw-'+e,email:e,emailVerified:false,providerData:[{providerId:'password'}]};localStorage.setItem('prova_user',JSON.stringify(user));window.PROVA_VERIFICA=(window.PROVA_VERIFICA||0)+1;cbUser(user)},
@@ -42,5 +44,18 @@ window.FBX_VEDI=async()=>{
     leggi:async c=>{const m=await fetch(U+'/all?uid=cond&s=meta').then(r=>r.json());const d=m[c];if(!d||d.revocato||d.scade<=Date.now()){const e=new Error('no');e.code='permission-denied';throw e}return d},
     segna:async c=>{await fetch(U+'/set',{method:'POST',body:JSON.stringify({uid:'cond:'+c,s:'aperture',id:String(Date.now()),d:{ts:Date.now()}})})},
     indirizzo:async(c,id)=>{const r=await fetch(U+'/getblob?path='+encodeURIComponent('cond/'+c+'/'+id));const x=await r.json();const bin=atob(x.b64);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:x.type}))}
+  };
+};
+
+// finto per titolare.html
+window.FBX_TITOLARE=async()=>{
+  const U='http://localhost:8099';let cb=null;const post=(p,o)=>fetch(U+p,{method:'POST',body:JSON.stringify(o)});
+  return{
+    onUser:f=>{cb=f;setTimeout(()=>f(window.PROVA_TITOLARE===false?null:{email:'titolare@prova.it'}),50)},
+    entra:async()=>cb({email:'titolare@prova.it'}),esci:async()=>cb(null),
+    leggiIscritti:async()=>{if(window.PROVA_NEGATO){const e=new Error('no');e.code='permission-denied';throw e}const m=await fetch(U+'/all?uid=iscritti&s=tutti').then(r=>r.json());return Object.entries(m).map(([uid,d])=>({uid,...d}))},
+    leggiAVita:()=>fetch(U+'/all?uid=avita&s=tutti').then(r=>r.json()),
+    dai:(em,d)=>post('/set',{uid:'avita',s:'tutti',id:em,d}),
+    togli:em=>post('/del',{uid:'avita',s:'tutti',id:em})
   };
 };

@@ -221,6 +221,7 @@ a.sm-btn{text-decoration:none;display:inline-flex;align-items:center}
 .acc-form .acc-indietro{align-self:center;color:#6b6a60;font-weight:600;margin-top:4px}
 .acc-conf{margin:4px 0 12px;padding:12px 14px;background:#f6f1df;border-left:3px solid #c9a227;font-size:14.5px;line-height:1.5}
 .acc-conf b{display:block;margin-bottom:4px}
+.acc-avita{margin:4px 0 12px;padding:10px 12px;background:#e3efe7;border:1px solid #9cc1aa;color:#1d4634;font-size:14.5px;font-weight:700;line-height:1.45}
 .lock p.acc-priv{max-width:420px;margin:18px 0 0;font-size:12.5px;font-weight:500;text-transform:none;letter-spacing:0;opacity:.75}
 .sync-stato{border-radius:2px;padding:11px 13px;font-size:14px;font-weight:700;margin:4px 0 12px;background:var(--bg)}
 .sync-stato.ok{color:#1d4634;background:#e3efe6}
@@ -899,7 +900,7 @@ body{touch-action:pan-y pinch-zoom}
 @media (min-width:920px){.fab{bottom:34px;right:34px;height:54px;font-size:16px;padding:0 22px 0 18px}}
 </style>
 <script src="qrcode.js"></script>
-<script src="regole.js?v=51"></script>
+<script src="regole.js?v=52"></script>
 </head>
 <body>
 <!-- v37: niente più codice d'accesso, si entra con la Gmail -->
@@ -950,7 +951,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v51';
+const APP_VER='v52';
 /* ENTI, PROF_BLOCCHI, REGOLE: stanno in regole.js (file comune con controllo.html) */
 /* --- profilo del locale corrente --- */
 function prof(){
@@ -1237,6 +1238,7 @@ async function dopoAccesso(user){
     else setTimeout(()=>toast('Ciao! Sei entrato con '+SY.email),600);
   }
   ascolta();syncPresto(300);
+  setTimeout(()=>segnaAccesso(user),2500);
   await loadState();
   await caricaConsulenza(); // carica consulenti e clienti, poi ridisegna
   setTimeout(()=>{caricaLink()},4000); // pulisce da solo le copie dei link scaduti
@@ -1269,6 +1271,9 @@ async function caricaFirebase(){
     nuovaPassword:e=>auth.sendPasswordResetEmail(e),
     confermaDiNuovo:()=>auth.currentUser?auth.currentUser.sendEmailVerification():Promise.resolve(),
     ricarica:async()=>{if(!auth.currentUser)return null;await auth.currentUser.reload();await auth.currentUser.getIdToken(true);return auth.currentUser},
+    // «A vita» (v52): l'app segna nome, email e date per l'area del titolare, e legge se l'account è a vita
+    segnaIscritto:d=>fs.collection('iscritti').doc(SY.uid).set(d,{merge:true}),
+    leggiAVita:async em=>{const d=await fs.collection('avita').doc(em).get();return d.exists?d.data():null},
     esci:()=>auth.signOut(),
     set:(s,id,d)=>col(s).doc(id).set(d),
     tokenNotifiche:async(vapid,reg)=>{await caricaScript(b+'firebase-messaging-compat.js');const m=firebase.messaging();return m.getToken({vapidKey:vapid,serviceWorkerRegistration:reg});},
@@ -1333,6 +1338,23 @@ async function esciAccount(){
   location.reload();
 }
 
+/* ---- «A vita» e area del titolare ----
+   Una volta al giorno l'app scrive in iscritti/{uid} solo nome, email, data d'iscrizione e ultimo accesso.
+   Poi legge avita/{email}: se c'è, l'account usa tutto per sempre. Nessun blocco, nessuna scadenza. */
+async function segnaAccesso(user){
+  if(!SY.fb||!SY.fb.segnaIscritto||VISTA||ESEMPIO)return;
+  const em=(user.email||'').toLowerCase();
+  try{
+    const oggi=new Date().toDateString(),k='eir_segnato_'+user.uid;
+    if(localStorage.getItem(k)!==oggi){
+      const dal=Date.parse((user.metadata&&user.metadata.creationTime)||'')||Date.now();
+      await SY.fb.segnaIscritto({nome:String(user.displayName||'').slice(0,80),email:em,dal,ultimo:Date.now()});
+      localStorage.setItem(k,oggi);
+    }
+  }catch(e){console.warn('Segno iscritto:',e&&e.code)}
+  try{if(em){const av=await SY.fb.leggiAVita(em);const prima=!!SY.aVita;SY.aVita=av&&av.dal?av:null;if(prima!==!!SY.aVita)render();}}catch(e){}
+}
+
 /* ---- come sta andando il salvataggio ---- */
 function testoSync(){
   if(!SY.uid)return['spento','Non sei entrato con l’account: i dati stanno solo su questo dispositivo.'];
@@ -1356,6 +1378,7 @@ function vAccount(){
     <p>Sei entrato come <b>${esc(SY.email)}</b>. Ogni modifica si salva online da sola: la ritrovi su ogni telefono o computer dove entri con lo stesso account. Una copia resta anche qui, così i documenti si aprono pure senza linea.</p>
     ${SY.conPassword&&!SY.verificata?`<div class="acc-conf"><b>Conferma la tua email</b>Ti ho mandato un messaggio a ${esc(SY.email)}: apri il link che trovi dentro. Serve se un giorno dimentichi la password, o se ti danno l’accesso come consulente. Se non lo trovi, guarda nella posta indesiderata.
       <div class="row"><button class="sm-btn" onclick="confermaEmail(true)">Mandamelo di nuovo</button><button class="sm-btn green" onclick="confermaEmail(false)">Ho confermato</button></div></div>`:''}
+    ${SY.aVita?`<div class="acc-avita">Il tuo accesso è a vita, dal ${new Date(SY.aVita.dal).toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric'})}. Grazie per la fiducia.</div>`:''}
     <div id="syncStato" class="sync-stato ${c}">${t}</div>
     <div class="row"><button class="sm-btn" onclick="esciAccount()">Esci dall’account</button></div></div>`;
 }

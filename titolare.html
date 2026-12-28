@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1d4634">
+<meta name="description" content="Area riservata.">
+<title>Area del titolare · EssereInRegola</title>
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:'Archivo';font-weight:400;font-display:swap;src:url(fonts/archivo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:600;font-display:swap;src:url(fonts/archivo-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:700;font-display:swap;src:url(fonts/archivo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:800 900;font-display:swap;src:url(fonts/archivo-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+:root{--verde:#1d4634;--rosso:#b23427;--carta:#ecebe2;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--carta);color:#1f1f1f;font-family:'Archivo',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--verde);color:#fff;padding:max(16px,env(safe-area-inset-top)) 20px 16px;display:flex;align-items:center;gap:12px}
+header i{width:30px;height:30px;background:#fff;color:var(--verde);display:grid;place-items:center;font-style:normal;font-weight:800}
+header b{font-size:18px;font-weight:800}
+header span{margin-left:auto;font-family:var(--mono);font-size:12px;letter-spacing:.08em;opacity:.85;text-transform:uppercase}
+main{max-width:980px;margin:0 auto;padding:22px 16px 48px}
+.lab{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#6b6a60;border-bottom:1px solid #c9c7b8;padding-bottom:8px;margin:0 0 14px}
+.card{background:#f8f7f1;border:1px solid #d8d6c8;padding:18px;margin-bottom:16px}
+.card h2{font-size:18px;margin:0 0 8px}
+.card p{margin:0 0 10px;line-height:1.5;font-size:15px;color:#3a3a35}
+.note{font-size:13.5px!important;color:#6b6a60!important}
+.num{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.num div{flex:1;min-width:120px;background:#fff;border:1px solid #d8d6c8;padding:12px 14px}
+.num b{display:block;font-size:24px}.num span{font-size:13px;color:#6b6a60}
+input{font:inherit;font-size:16px;padding:12px;border:1.5px solid #b9b7aa;background:#fff;color:#1f1f1f;border-radius:0}
+input:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(29,70,52,.18)}
+.cerca{width:100%;margin-bottom:12px}
+.riga{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #d8d6c8;padding:14px;margin-bottom:8px;flex-wrap:wrap}
+.chi{flex:1;min-width:200px}.chi b{display:block;font-size:16px}.chi span{display:block;font-size:13.5px;color:#55544c;margin-top:2px;word-break:break-word}
+.av{display:inline-block!important;background:#e3efe7;color:var(--verde)!important;border:1px solid #9cc1aa;font-size:13px!important;font-weight:700;padding:4px 8px;margin-top:6px!important}
+.btn{font:inherit;font-size:14.5px;font-weight:700;padding:10px 14px;border:1.5px solid var(--verde);background:#fff;color:var(--verde);cursor:pointer;border-radius:0}
+.btn.v{background:var(--verde);color:#fff}.btn.r{border-color:var(--rosso);color:var(--rosso)}
+.btn:disabled{opacity:.6;cursor:default}
+.agg{display:flex;gap:8px;flex-wrap:wrap}.agg input{flex:1;min-width:200px}
+.centro{max-width:440px;margin:40px auto;text-align:center}
+.centro .btn{margin-top:10px;padding:14px 20px;font-size:16px}
+.vuoto{padding:18px;text-align:center;color:#6b6a60;font-size:15px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f1f1f;color:#fff;padding:12px 16px;font-size:15px;max-width:90vw;display:none;z-index:9}
+@media(min-width:900px){.card p{font-size:16px}.chi b{font-size:17px}}
+</style>
+</head>
+<body>
+<header><i>&#10003;</i><b>EssereInRegola</b><span>Area del titolare</span></header>
+<main id="m"><div class="centro"><p>Un momento…</p></div></main>
+<div id="toast"></div>
+<script>
+/* Area del titolare: accessi «A vita».
+   Entra solo l'account del titolare: lo decidono le regole di Firebase (nella console, non qui).
+   Si leggono solo nome, email e date (raccolta 'iscritti') e gli accessi a vita (raccolta 'avita').
+   I documenti delle persone da qui non si possono leggere. */
+const FB_VER='10.14.1';
+const FB_CFG={apiKey:"AIzaSyBnSqOr27Hs8BjhhlkzKyegfBX2cdyfAqw",authDomain:"essereinregola.firebaseapp.com",projectId:"essereinregola",storageBucket:"essereinregola.firebasestorage.app",messagingSenderId:"754454381840",appId:"1:754454381840:web:0d666d0e8d5a0b938c1195"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const data=ms=>{if(!ms)return '';const d=new Date(ms);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
+const emailOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',3200)}
+const T={fs:null,auth:null,iscritti:[],avita:{},cerca:''};
+function caricaScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function avvia(){
+  if(window.FBX_TITOLARE){Object.assign(T,await window.FBX_TITOLARE());}
+  else{
+    const b='https://www.gstatic.com/firebasejs/'+FB_VER+'/';
+    await caricaScript(b+'firebase-app-compat.js');
+    await Promise.all(['auth','firestore'].map(m=>caricaScript(b+'firebase-'+m+'-compat.js')));
+    firebase.initializeApp(FB_CFG);
+    const auth=firebase.auth(),fs=firebase.firestore();auth.languageCode='it';
+    T.onUser=cb=>auth.onAuthStateChanged(cb);
+    T.entra=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return auth.signInWithPopup(p).catch(e=>{if(/popup-blocked|operation-not-supported/.test(e.code||''))return auth.signInWithRedirect(p);throw e})};
+    T.esci=()=>auth.signOut();
+    T.leggiIscritti=async()=>{const q=await fs.collection('iscritti').get();const a=[];q.forEach(d=>a.push({uid:d.id,...d.data()}));return a};
+    T.leggiAVita=async()=>{const q=await fs.collection('avita').get();const m={};q.forEach(d=>m[d.id]=d.data());return m};
+    T.dai=(email,d)=>fs.collection('avita').doc(email).set(d);
+    T.togli=email=>fs.collection('avita').doc(email).delete();
+  }
+  T.onUser(u=>{T.utente=u;if(u)carica();else schermataEntra()});
+}
+function schermataEntra(msg){
+  $('#m').innerHTML=`<div class="centro card"><h2>Area riservata</h2><p>${msg||'Questa pagina è solo per il titolare di EssereInRegola. Entra con il tuo account Google.'}</p>
+    <button class="btn v" onclick="T.entra().catch(()=>toast('L’accesso non è andato a buon fine: riprova'))">Entra con Google</button></div>`;
+}
+async function carica(){
+  try{[T.iscritti,T.avita]=await Promise.all([T.leggiIscritti(),T.leggiAVita()]);}
+  catch(e){
+    $('#m').innerHTML=`<div class="centro card"><h2>Area riservata</h2><p>Questa pagina è solo per il titolare di EssereInRegola. L’account con cui sei entrato non ha il permesso di vederla.</p>
+      <button class="btn" onclick="T.esci()">Entra con un altro account</button><p class="note" style="margin-top:14px"><a href="app.html">Torna all’app</a></p></div>`;
+    return;
+  }
+  disegna();
+}
+function righe(){
+  const perEmail={};T.iscritti.forEach(i=>{if(i.email)perEmail[String(i.email).toLowerCase()]=i});
+  const tutte=T.iscritti.map(i=>({...i,em:String(i.email||'').toLowerCase()}));
+  // a vita date a email non ancora iscritte
+  Object.keys(T.avita).forEach(em=>{if(!perEmail[em])tutte.push({em,email:em,nonIscritto:true})});
+  const q=T.cerca.trim().toLowerCase();
+  return tutte.filter(r=>!q||(r.em.includes(q)||String(r.nome||'').toLowerCase().includes(q)))
+    .sort((a,b)=>(T.avita[b.em]?1:0)-(T.avita[a.em]?1:0)||(b.dal||0)-(a.dal||0));
+}
+function disegna(){
+  const sett=Date.now()-7*864e5;
+  const nAV=Object.keys(T.avita).length,nuovi=T.iscritti.filter(i=>(i.dal||0)>sett).length;
+  const lista=righe();
+  $('#m').innerHTML=`
+  <div class="lab">Accessi «A vita»</div>
+  <div class="card"><h2>Chi usa EssereInRegola per sempre, senza pagare</h2>
+    <p>Tocca <b>A vita</b> accanto a una persona: potrà usare tutto senza scadenza, anche il giorno in cui arriveranno gli abbonamenti. Non vedrà mai conti alla rovescia né inviti a pagare. Puoi toglierlo quando vuoi.</p>
+    <p class="note">Qui vedi solo nome, email e date. I documenti delle persone non li vede nessuno, nemmeno tu da qui. Una persona compare nell’elenco dalla prima volta che apre l’app aggiornata.</p></div>
+  <div class="num"><div><b>${T.iscritti.length}</b><span>iscritti</span></div><div><b>${nAV}</b><span>a vita</span></div><div><b>${nuovi}</b><span>nuovi questa settimana</span></div></div>
+  <div class="card"><h2>Dai «A vita» a chi non è ancora iscritto</h2>
+    <p>Scrivi la sua email: appena si iscrive con quell’indirizzo, è già a vita. Deve usare proprio questa email, con Google o con la password.</p>
+    <form class="agg" onsubmit="event.preventDefault();daiNuova()"><input id="nuova" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Email della persona"><button class="btn v" type="submit">A vita</button></form></div>
+  <input class="cerca" id="cerca" placeholder="Cerca per nome o email" value="${esc(T.cerca)}" oninput="T.cerca=this.value;disegnaLista()">
+  <div id="lista">${htmlLista(lista)}</div>
+  <p class="note" style="margin-top:18px;text-align:center">Sei entrato come ${esc(T.utente.email)} · <a href="#" onclick="T.esci();return false">Esci</a></p>`;
+}
+function disegnaLista(){$('#lista').innerHTML=htmlLista(righe())}
+function htmlLista(lista){
+  if(!lista.length)return `<div class="vuoto">${T.cerca?'Nessuno corrisponde alla ricerca.':'Ancora nessun iscritto.'}</div>`;
+  return lista.map(r=>{
+    const av=T.avita[r.em];
+    const date=r.nonIscritto?'':`<span>Iscrizione del ${data(r.dal)}${r.ultimo?' · ultimo accesso '+data(r.ultimo):''}</span>`;
+    return `<div class="riga"><div class="chi"><b>${esc(r.nonIscritto?'Non ancora iscritto':(r.nome||r.email))}</b>${r.nome||r.nonIscritto?`<span>${esc(r.email)}</span>`:''}${date}
+      ${av?`<span class="av">A vita dal ${data(av.dal)}${r.nonIscritto?' · aspetta l’iscrizione':''}</span>`:''}</div>
+      ${av?`<button class="btn r" onclick="togli('${esc(r.em)}')">Togli</button>`:`<button class="btn v" onclick="dai('${esc(r.em)}')">A vita</button>`}</div>`;
+  }).join('');
+}
+async function dai(email){
+  if(!emailOk(email))return toast('Controlla l’email: sembra scritta male');
+  try{const d={dal:Date.now()};await T.dai(email,d);T.avita[email]=d;disegna();toast('Fatto: '+email+' è a vita')}
+  catch(e){toast(navigator.onLine?'Non ci sono riuscito: riprova fra un momento':'Serve la connessione')}
+}
+function daiNuova(){const e=($('#nuova').value||'').trim().toLowerCase();if(T.avita[e])return toast('Questa email è già a vita');dai(e)}
+async function togli(email){
+  if(!confirm('Vuoi togliere l’accesso a vita a '+email+'? Potrà continuare a usare l’app come tutti gli altri.'))return;
+  try{await T.togli(email);delete T.avita[email];disegna();toast('Accesso a vita tolto')}
+  catch(e){toast(navigator.onLine?'Non ci sono riuscito: riprova fra un momento':'Serve la connessione')}
+}
+avvia().catch(()=>{$('#m').innerHTML='<div class="centro card"><h2>Non riesco a collegarmi</h2><p>Controlla la connessione e ricarica la pagina.</p></div>'});
+</script>
+</body>
+</html>

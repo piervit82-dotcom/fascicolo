@@ -64,3 +64,18 @@ EssereInRegola
 
 
 **Prove da fare:** iscrizione nuova (una mail sola), secondo ingresso (nessuna mail), posta ferma (l'iscrizione riesce lo stesso), pulsante che apre l'app, risposta che arriva ad assistenza@. Se nel testo c'è qualcosa che l'app non fa davvero, dillo prima di costruire.
+
+## Ordine 2 — 28/12/2026 — Accesso «A vita» per chi sceglie il titolare
+
+**Stato: da fare.** Deciso dal titolare il 28/12/2026: deve esserci in tutte le app, anche in questa.
+
+**Com'è oggi:** il servizio è gratuito per tutti e non risulta un'area riservata al titolare. Si prepara adesso, così il giorno in cui cambia qualcosa chi è «A vita» non se ne accorge nemmeno.
+
+**Come dev'essere**
+- lo decide solo il titolare, da un'area riservata a lui, separata dalle Impostazioni di chi usa l'app. Lo controllano le regole del database: nessuno se lo può dare da solo;
+- pulsante **«A vita»** accanto a ogni account, con «Togli» e la data da cui vale. Si può dare per email anche a chi non è ancora iscritto;
+- chi ce l'ha usa tutto senza scadenza, senza conto dei giorni e senza inviti a pagare, anche in futuro;
+- l'area riservata mostra solo nome, email e date: mai i documenti delle persone;
+- per ora non cambia niente per nessuno: non si aggiungono scadenze, prezzi o blocchi.
+
+**Prima la proposta con l'anteprima al titolare** (iPhone, Android, computer), poi si costruisce. Il deposito è pubblico: nel codice e nelle risposte niente email, nomi o codici di account.

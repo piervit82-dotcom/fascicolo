@@ -79,3 +79,25 @@ EssereInRegola
 - per ora non cambia niente per nessuno: non si aggiungono scadenze, prezzi o blocchi.
 
 **Prima la proposta con l'anteprima al titolare** (iPhone, Android, computer), poi si costruisce. Il deposito è pubblico: nel codice e nelle risposte niente email, nomi o codici di account.
+
+## Ordine 3 — 28/12/2026 — Il Banco di EssereInRegola
+
+**Stato: da fare, insieme all'ordine 2.**
+
+**Deciso dal titolare il 28/12/2026 alle 22:03:** ogni app deve avere il suo Banco. Questo ordine allarga «A vita»: le due richieste si costruiscono insieme.
+
+**Cos'è:** la pagina riservata al titolare, separata dalle Impostazioni di chi usa l'app, come nel Taccuino e in OcioAlleBollette. Non si linka da nessuna parte, non finisce nei motori di ricerca. Chi non è il titolare non entra: lo decide il server, non la pagina.
+
+**Le voci, uguali in tutte le app e in quest'ordine**
+1. **Clienti:** chi è iscritto, da quando, chi è in prova e fino a quando, chi ha finito la prova, chi paga, chi è «A vita»;
+2. **«A vita»:** si dà e si toglie con un tocco e una conferma, anche per email a chi non è ancora iscritto;
+3. **Costi:** quanto spende l'app questo mese (assistente e servizi), solo con numeri veri. Se un costo non si riesce a leggere si scrive «non lo so ancora», mai una stima fatta passare per vera;
+4. **Cosa manca:** la lista delle cose da fare per l'app.
+
+**Come dev'essere:** prima iPhone, poi Android e computer. Pulito, scritte grandi, niente riquadri inutili, ogni voce spiegata in una riga. Si aggiunge alla schermata Home con la sua icona.
+
+**Per questa app:** il servizio oggi è gratuito, quindi in Clienti ci sono gli iscritti e chi è «A vita»; prova e pagamenti compaiono solo quando esisteranno. Non si vedono mai i documenti delle persone.
+
+**Il deposito è pubblico:** la pagina si può leggere, quindi dentro non ci vanno email, codici di account, chiavi, elenchi o numeri. Anche la lista «Cosa manca» e i costi stanno nel database, protetti dalle regole, mai nel codice. Il file `CNAME` non si tocca.
+
+**Prima la proposta con l'anteprima al titolare** (la guarda dal 29/12/2026 alle 11:30), poi si costruisce. Non si pubblica senza il suo sì.

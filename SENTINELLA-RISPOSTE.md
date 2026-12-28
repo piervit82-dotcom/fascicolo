@@ -9,7 +9,7 @@
 - Novità di oggi da sapere: dalla v51 (online il 28/12/2026) si entra anche con email e password, non solo con Google.
 
 ## 28/12/2026 — Ordine 2 («A vita»)
-**Stato: in lavorazione.** Proposta con anteprima (iPhone, Android, computer) mandata al titolare, aspetto il suo OK.
+**Stato: pronto, aspetta il pubblica.** Il titolare ha detto sì il 28/12/2026. Costruito sul ramo `a-vita` (v52): pagina titolare.html fuori dalle Impostazioni, nascosta ai motori di ricerca; l'app segna solo nome, email e date; nell'account di chi è a vita una riga di ringraziamento. Prove fatte su iPhone, Android e computer. Le regole del database per «iscritti» e «avita» si mettono nella console al momento della pubblicazione, il 29/12/2026 con il titolare.
 
 - Area del titolare in una pagina a parte, non dentro le Impostazioni dell'app. Entra solo chi ha il segno di titolare messo sul suo account da Firebase: nessuno se lo può dare da solo, e nel codice non c'è nessuna email.
 - Elenco con nome, email, data d'iscrizione e ultimo accesso, pulsante «A vita» con «Togli» e la data. Si può dare anche a un'email non ancora iscritta.

@@ -34,3 +34,11 @@
 **Stato degli altri lavori:** ordini 1, 2 e 3 pronti sui rami `mail-benvenuto` e `a-vita`, non pubblicati. La prova d'iscrizione dall'iPhone aspetta il titolare: non l'ho fatta.
 
 **Per la Sentinella:** «gratis per il lancio», «Soddisfatti o rimborsati» e la garanzia sulle multe sono testi da vendita che probabilmente ci sono anche nei siti delle altre app. Conviene decidere una sola volta come scriverli per tutte.
+
+## 29/12/2026 ore 13:50 — Correzione all'ordine 5
+**I testi «gratis» di stamattina sono da buttare.** Il titolare ha chiarito: EssereInRegola è a pagamento, con 30 giorni di prova gratis e poi abbonamento mensile o annuale. Era già deciso (14-18/12/2026: lancio gratuito finché non c'è la partita IVA, poi Stripe, mese per mese senza durata minima; garanzie decise il 15/12/2026). L'errore era mio: ho preso il «gratuito in fase di lancio» delle condizioni per il modello di vendita.
+- Il prezzo non è mai stato fissato: il sito non lo dice per questo. Chiesto al titolare adesso.
+- Prossimo passo dopo la sua scelta: sezione prezzi sul sito, condizioni riscritte per prova e abbonamento, garanzie tenute (vanno scritte anche nelle condizioni).
+- Stato: fermo, aspetto il prezzo. Niente costruito, niente pubblicato.
+
+**Per la Sentinella:** se negli altri ordini o nelle altre app si parla di «servizio gratuito», per EssereInRegola non vale: il modello è prova di 30 giorni e poi abbonamento.

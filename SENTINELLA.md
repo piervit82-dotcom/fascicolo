@@ -101,3 +101,25 @@ EssereInRegola
 **Il deposito è pubblico:** la pagina si può leggere, quindi dentro non ci vanno email, codici di account, chiavi, elenchi o numeri. Anche la lista «Cosa manca» e i costi stanno nel database, protetti dalle regole, mai nel codice. Il file `CNAME` non si tocca.
 
 **Prima la proposta con l'anteprima al titolare** (la guarda dal 29/12/2026 alle 11:30), poi si costruisce. Non si pubblica senza il suo sì.
+
+## Ordine 4 — 29/12/2026 — Si fa capo alla Sentinella, ogni volta
+
+**Stato: in vigore da subito.** Deciso dal titolare il 29/12/2026: tutte le chat fanno capo alla Sentinella, ogni volta.
+
+1. **Prima di cominciare** un lavoro nuovo leggi questo file: può esserci un ordine più recente.
+2. **Quando finisci, pubblichi o ti blocchi** scrivi due righe nel file delle risposte: data e ora, cosa è cambiato, versione, stato. Anche per i lavori che il titolare ti chiede direttamente.
+3. **Se una scelta riguarda anche altre app** (testi comuni, prezzi, posta, chiavi, costi, regole) non decidere da solo e non scrivere alle altre chat: scrivilo nelle risposte sotto «Per la Sentinella». Ci pensa lei.
+4. Quello che il titolare decide nella tua chat vale. Il «pubblica» lo dà solo lui: questo ordine non lo sostituisce.
+5. Scrivi solo quello che hai controllato. Se una prova non l'hai fatta, dillo.
+6. Il deposito è pubblico: anche nelle risposte niente dati personali, email, codici o numeri di vendita.
+
+## Ordine 5 — 29/12/2026 — Correzioni dal controllo generale
+
+**Stato: da fare, dopo la pubblicazione degli ordini 1, 2 e 3.** Guardato nella v51.
+
+1. **Il sito e le condizioni non dicono la stessa cosa:** le condizioni dicono che il servizio è gratuito, il sito promette «Soddisfatti o rimborsati» e «ti rimborsiamo un anno di abbonamento». Con un servizio gratuito non c'è niente da rimborsare. Prepara due versioni del testo per il titolare: una per oggi, gratuita, una per quando ci sarà un prezzo. Decide lui.
+2. **La garanzia sulle multe** è un impegno con valore legale: nelle condizioni non c'è. Finché non è scritta anche lì e riletta da un professionista, proponi di toglierla dal sito.
+3. **«Prova gratis»:** se il servizio è gratuito, il pulsante e il testo vicino devono dirlo com'è.
+4. Nel sito manca una pagina prezzi. Non inventarla: il prezzo lo decide il titolare.
+
+**Come si fa:** costruisci sul ramo tuo, prove, anteprima, poi aspetta il suo «pubblica». Se un punto è già a posto o è sbagliato, scrivilo nelle risposte con il motivo.

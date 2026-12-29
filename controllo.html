@@ -130,7 +130,7 @@ footer a{color:var(--ink2)}
 <main class="wrap" id="app"></main>
 <footer>Le risposte restano su questo telefono: non le mandiamo da nessuna parte. · <a href="privacy.html">Informativa privacy</a></footer>
 
-<script src="regole.js?v=50"></script>
+<script src="regole.js?v=52"></script>
 <script>
 /* =========================================================
    CONTROLLO GRATUITO
@@ -148,7 +148,7 @@ const opzTipo=PROF_BLOCCHI[0].dom.find(d=>d.k==='tipo').opt;
 const DOMANDE=[
  {t:'Che tipo di locale hai?',opz:opzTipo.map(([v,l])=>({l,r:{tipo:v}})),eti:r=>(opzTipo.find(o=>o[0]===r.tipo)||[])[1]},
  {t:'Quante persone ci lavorano?',aiuto:'Conta dipendenti, soci che lavorano, apprendisti, stagionali. Il titolare di una ditta individuale non si conta. I familiari contali solo se sono assunti o soci.',
-  opz:[{l:'Nessuno, lavoro da solo',r:{lavoratori:0}},{l:'Da 1 a 9',r:{lavoratori:5}},{l:'10 o più',r:{lavoratori:12}}],
+  opz:[{l:'Nessuno, ci lavoro solo io',r:{lavoratori:0}},{l:'Da 1 a 9',r:{lavoratori:5}},{l:'10 o più',r:{lavoratori:12}}],
   eti:r=>r.lavoratori===0?'senza dipendenti':r.lavoratori===5?'da 1 a 9 persone al lavoro':'10 o più persone al lavoro'},
  {t:'Quante persone ci sono dentro al massimo, nello stesso momento?',aiuto:'Clienti e personale insieme, nella serata più piena.',
   opz:[{l:'Fino a 50',r:{presenze:40}},{l:'Più di 50',r:{presenze:80}}],eti:r=>r.presenze>50?'più di 50 persone dentro':'fino a 50 persone dentro'},

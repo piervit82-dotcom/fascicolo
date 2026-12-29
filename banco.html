@@ -139,7 +139,7 @@ async function carica(){
 function disegna(){
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===B.vista));
   const corpo={clienti:vClienti,vita:vVita,costi:vCosti,manca:vManca}[B.vista]();
-  $('#m').innerHTML=corpo+`<p class="piede">Sei entrato come ${esc(B.utente.email)} · <a href="#" onclick="B.esci();return false">Esci</a></p>`;
+  $('#m').innerHTML=corpo+`<p class="piede">Accesso fatto come ${esc(B.utente.email)} · <a href="#" onclick="B.esci();return false">Esci</a></p>`;
 }
 
 /* ---- 1. Clienti ---- */

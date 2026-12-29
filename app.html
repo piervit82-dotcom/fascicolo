@@ -1235,7 +1235,7 @@ async function dopoAccesso(user){
     }
     try{localStorage.setItem('eir_uid',user.uid)}catch(e){}
     if(vuoto&&(portati||(await dbKeys('logs')).length))setTimeout(()=>toast('Sto portando online i tuoi dati: ci vuole qualche minuto'),600);
-    else setTimeout(()=>toast('Ciao! Sei entrato con '+SY.email),600);
+    else setTimeout(()=>toast('Ciao! Hai fatto l’accesso con '+SY.email),600);
   }
   ascolta();syncPresto(300);
   setTimeout(()=>segnaAccesso(user),2500);
@@ -1357,7 +1357,7 @@ async function segnaAccesso(user){
 
 /* ---- come sta andando il salvataggio ---- */
 function testoSync(){
-  if(!SY.uid)return['spento','Non sei entrato con l’account: i dati stanno solo su questo dispositivo.'];
+  if(!SY.uid)return['spento','Non hai fatto l’accesso: i dati stanno solo su questo dispositivo.'];
   const n=obConta();
   if(n&&!navigator.onLine)return['attesa','Sei senza linea: salvo online appena torna la connessione.'];
   if(n||SY.invio)return['invio','Sto salvando online le ultime modifiche.'];
@@ -1375,7 +1375,7 @@ function vAccount(){
     <div class="row"><button class="sm-btn green" onclick="apriAccesso()">Entra</button></div></div>`;
   const[c,t]=testoSync();
   return `<div class="set-card"><h4>Il tuo account</h4>
-    <p>Sei entrato come <b>${esc(SY.email)}</b>. Ogni modifica si salva online da sola: la ritrovi su ogni telefono o computer dove entri con lo stesso account. Una copia resta anche qui, così i documenti si aprono pure senza linea.</p>
+    <p>Hai fatto l’accesso come <b>${esc(SY.email)}</b>. Ogni modifica si salva online da sola: la ritrovi su ogni telefono o computer dove entri con lo stesso account. Una copia resta anche qui, così i documenti si aprono pure senza linea.</p>
     ${SY.conPassword&&!SY.verificata?`<div class="acc-conf"><b>Conferma la tua email</b>Ti ho mandato un messaggio a ${esc(SY.email)}: apri il link che trovi dentro. Serve se un giorno dimentichi la password, o se ti danno l’accesso come consulente. Se non lo trovi, guarda nella posta indesiderata.
       <div class="row"><button class="sm-btn" onclick="confermaEmail(true)">Mandamelo di nuovo</button><button class="sm-btn green" onclick="confermaEmail(false)">Ho confermato</button></div></div>`:''}
     ${SY.aVita?`<div class="acc-avita">Il tuo accesso è a vita, dal ${new Date(SY.aVita.dal).toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric'})}. Grazie per la fiducia.</div>`:''}
@@ -1430,7 +1430,7 @@ function vConsAttesa(){
   return `<div class="wrap" style="padding-top:28px">
     <div class="sec-label">EssereInRegola · consulenti</div>
     <div class="set-card"><h4>Conferma la tua email</h4>
-    <p>Prima di farti vedere i documenti dei tuoi clienti devo essere sicuro che l’email <b>${esc(SY.email)}</b> sia proprio tua. Ti ho mandato un messaggio: apri il link che trovi dentro, poi torna qui e tocca <b>Ho confermato</b>.</p>
+    <p>Prima di farti vedere i documenti dei tuoi clienti devo verificare che l’email <b>${esc(SY.email)}</b> sia proprio tua. Ti ho mandato un messaggio: apri il link che trovi dentro, poi torna qui e tocca <b>Ho confermato</b>.</p>
     <p>Non lo trovi? Guarda nella posta indesiderata: il mittente è EssereInRegola.</p>
     <div class="row"><button class="sm-btn green" onclick="confermaEmail(false)">Ho confermato</button><button class="sm-btn" onclick="confermaEmail(true)">Mandamelo di nuovo</button></div></div>
     <div class="set-card"><h4>Hai anche un locale tuo?</h4><p>Se vuoi usare EssereInRegola anche per i documenti di un locale tuo, tocca qui sotto e prepariamolo insieme.</p>
@@ -1660,8 +1660,8 @@ function renderAccesso(){
     const crea=modo==='crea',reset=modo==='reset';
     const tit=crea?'Crea il tuo account':reset?'Scegli una nuova password':'Entra con la tua email';
     const spiega=crea?'Scrivi la tua email e scegli una password. Ti mando un messaggio per confermare che l’email è tua.'
-      :reset?'Scrivi l’email con cui ti sei registrato: ti mando un link per scegliere una nuova password.'
-      :'Scrivi l’email e la password che hai scelto quando ti sei registrato.';
+      :reset?'Scrivi l’email con cui hai fatto l’iscrizione: ti mando un link per scegliere una nuova password.'
+      :'Scrivi l’email e la password che hai scelto quando hai creato l’account.';
     corpo=`<form class="acc-form" onsubmit="event.preventDefault();accInvia()" novalidate>
       <b class="acc-ftit">${tit}</b>
       <p class="acc-fp">${spiega}</p>
@@ -1672,7 +1672,7 @@ function renderAccesso(){
       ${err}
       <button class="acc-vai" type="submit" ${occ?'disabled':''}>${SY.entrando?'Un momento…':crea?'Crea l’account':reset?'Mandami il link':'Entra'}</button>
       ${modo==='entra'?`<button type="button" class="acc-link" onclick="accCambia('reset')">Password dimenticata?</button>`:''}
-      <div class="acc-cambio">${modo==='entra'?`Sei nuovo? <button type="button" class="acc-link" onclick="accCambia('crea')">Crea il tuo account</button>`
+      <div class="acc-cambio">${modo==='entra'?`Prima volta qui? <button type="button" class="acc-link" onclick="accCambia('crea')">Crea il tuo account</button>`
         :crea?`Hai già un account? <button type="button" class="acc-link" onclick="accCambia('entra')">Entra</button>`
         :`<button type="button" class="acc-link" onclick="accCambia('entra')">Torna ad Entra</button>`}</div>
       <button type="button" class="acc-link acc-indietro" onclick="SY.accModo=null;SY.accErr='';render()">Torna indietro</button>
@@ -1994,7 +1994,7 @@ const BOLL_BASE=[
  {id:'b2026-12-01-cotture',data:'2026-12-01',
   titolo:'Frittura e doratura: il Ministero spinge i controlli su questo',
   riguarda:'Riguarda chi frigge, griglia o inforna, quindi praticamente ogni cucina.',
-  testo:'Il 10 novembre 2026 il Ministero della Salute ha pubblicato il parere del CNSA sui metodi di cottura: acrilammide, idrocarburi policiclici aromatici e doratura. Il parere in sé non crea obblighi, è una raccomandazione tecnica. Le indicazioni sono buon senso messo per iscritto: olio di frittura alla temperatura più bassa possibile e sostituito valutando schiuma, fumo, odore e scurimento; patate fresche non tenute in frigo troppo freddo, lavate e sbollentate; sulla griglia nessun contatto diretto con la fiamma e nessun grasso che cade sulle braci; in forno nessun bordo nero; limitare i cicli ripetuti di rigenerazione. La cosa importante è un’altra: il parere raccomanda alle autorità di estendere i controlli ufficiali anche alla ristorazione su questi parametri. Un obbligo esiste già dal 2018. Il Reg. UE 2017/2158 chiede anche alla ristorazione al dettaglio di applicare e saper dimostrare le misure di mitigazione dell’acrilammide: sei esentato dalle analisi, non dalla procedura.',
+  testo:'Il 10 novembre 2026 il Ministero della Salute ha pubblicato il parere del CNSA sui metodi di cottura: acrilammide, idrocarburi policiclici aromatici e doratura. Il parere in sé non crea obblighi, è una raccomandazione tecnica. Le indicazioni sono buon senso messo per iscritto: olio di frittura alla temperatura più bassa possibile e sostituito valutando schiuma, fumo, odore e scurimento; patate fresche non tenute in frigo troppo freddo, lavate e sbollentate; sulla griglia nessun contatto diretto con la fiamma e nessun grasso che cade sulle braci; in forno nessun bordo nero; limitare i cicli ripetuti di rigenerazione. La cosa importante è un’altra: il parere raccomanda alle autorità di estendere i controlli ufficiali anche alla ristorazione su questi parametri. Un obbligo esiste già dal 2018. Il Reg. UE 2017/2158 chiede anche alla ristorazione al dettaglio di applicare e saper dimostrare le misure di mitigazione dell’acrilammide: le analisi non servono, la procedura sì.',
   fare:'Controlla se nel manuale HACCP c’è una procedura sulla gestione degli oli di frittura e sul controllo della doratura. Se non c’è, fatti aggiungere la pagina dal consulente HACCP: è la differenza fra rispondere «è qui» e prendersi un rilievo.',
   norma:'Parere CNSA «Metodi di cottura e sicurezza alimentare», Ministero della Salute 10/11/2026 · Reg. UE 2017/2158 (obbligo già in vigore)',
   voce:'nas:acrilammide'},
@@ -2109,7 +2109,7 @@ function vHome(){
       <b>${pct}%</b></div>
     <div class="h-st-txt">
       <h1>${mancano===0?'Hai tutti i documenti':('Hai pronti '+cop+(cop===1?' documento':' documenti')+' su '+tot)}</h1>
-      <p>${mancano===0?'Sei pronto per qualsiasi controllo. Tieni d’occhio le scadenze.'
+      <p>${mancano===0?'Hai tutto per qualsiasi controllo. Tieni d’occhio le scadenze.'
         :(indietro?('Il più indietro è '+esc(indietro.e.nome)+': '+((indietro.st.total-indietro.st.covered)===1?'manca 1 documento.':'ne mancano '+(indietro.st.total-indietro.st.covered)+'.')):'')}</p>
     </div></div>`;
   html+=cartaPasso();
@@ -2871,7 +2871,7 @@ function confermaEsciIspettore(){
   closeModal();ISP=null;ispSalva();
   document.body.classList.remove('isp-on');
   const sc=document.getElementById('controlloScreen');if(sc)sc.remove();
-  toast('Sei tornato all’app');render();
+  toast('Di nuovo nell’app');render();
 }
 // il tasto indietro di Android non fa uscire dalla modalità
 window.addEventListener('popstate',()=>{if(ISP){try{history.pushState({isp:1},'');}catch(e){}}});
@@ -3791,7 +3791,7 @@ function renderBenvenuto(){
   $('#app').innerHTML='';
   $('#layer').innerHTML=`<div class="lock" style="justify-content:flex-start;padding-top:50px;overflow-y:auto">
     <svg class="logo-v" width="296" height="178" viewBox="0 0 460 165" xmlns="http://www.w3.org/2000/svg"><circle cx="230.0" cy="44" r="28" fill="none" stroke="#ffffff" stroke-width="6"/><circle cx="230.0" cy="44" r="20" fill="none" stroke="#cfe0d3" stroke-width="2.8"/><path d="M219.0 44 L227.0 54 L243.0 33" fill="none" stroke="#cfe0d3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="230.0" y="120" font-family="Archivo,Arial,sans-serif" font-size="40" font-weight="900" text-anchor="middle" letter-spacing="-1.2"><tspan fill="#ffffff">Essere</tspan><tspan fill="#cfe0d3">InRegola</tspan></text><text x="230.0" y="148" font-family="Archivo,Arial,sans-serif" font-size="15" font-weight="700" fill="#cfe0d3" text-anchor="middle" letter-spacing="0.4">Pronti ad ogni controllo!</text></svg>
-    <p style="font-size:18px;font-weight:700;color:#fff;text-transform:none;letter-spacing:0;margin-top:4px">Benvenuto</p>
+    <p style="font-size:18px;font-weight:700;color:#fff;text-transform:none;letter-spacing:0;margin-top:4px">Cominciamo</p>
     <div class="disc-box" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:18px;max-width:440px;text-align:left;margin-top:14px;color:#f2f1e6">
       <p style="margin-bottom:14px">Questa app raccoglie in un unico posto i documenti, le registrazioni e le scadenze del tuo locale, pronti da mostrare in caso di controllo.</p>
       ${daBrowser()?`<div class="benv-warn">
@@ -3889,7 +3889,7 @@ function vSettings(){
 
     <div class="sec-label">Backup</div>
     <div class="set-card"><h4>Esporta tutto</h4>
-      ${SY.uid?'<p>Scarica un file con tutti i documenti e le impostazioni. Non serve per stare tranquillo, perch\u00E9 tutto si salva gi\u00E0 online da solo: \u00E8 una copia in pi\u00F9, da tenere dove vuoi.</p>':`<p>Scarica un file con tutti i documenti e le impostazioni. <b>Importante:</b> dopo averlo scaricato, spostalo su Google Drive o iCloud (o mandalo via email a te stesso). Se resta solo nel telefono e il telefono si rompe o si perde, perdi tutto. <b>Attenzione:</b> il backup automatico del telefono (iCloud/Google) non salva i dati di questa app, quindi questo backup va fatto a parte.</p>`}
+      ${SY.uid?'<p>Scarica un file con tutti i documenti e le impostazioni. Non è indispensabile, perch\u00E9 tutto si salva gi\u00E0 online da solo: \u00E8 una copia in pi\u00F9, da tenere dove vuoi.</p>':`<p>Scarica un file con tutti i documenti e le impostazioni. <b>Importante:</b> dopo averlo scaricato, spostalo su Google Drive o iCloud (o mandalo via email a te). Se resta solo nel telefono e il telefono si rompe o si perde, perdi tutto. <b>Attenzione:</b> il backup automatico del telefono (iCloud/Google) non salva i dati di questa app, quindi questo backup va fatto a parte.</p>`}
       ${(()=>{const g=giorniDaBackup();
         if(SY.uid)return '<div class="bk-stato ok">Salvataggio online attivo<span>Tutto si salva da solo. Il file di backup \u00E8 una copia in pi\u00F9, se vuoi tenerla.</span></div>';
         if(g===null)return '<div class="bk-stato mai">Non hai mai fatto un backup<span>I tuoi documenti stanno solo su questo dispositivo.</span></div>';

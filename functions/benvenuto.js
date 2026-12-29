@@ -13,7 +13,7 @@ function primoNome(nome) {
 function mailBenvenuto(nome) {
   const n = primoNome(nome);
   const saluto = n ? `Ciao ${n},` : 'Ciao,';
-  const oggetto = 'Benvenuto in EssereInRegola';
+  const oggetto = 'Ti diamo il benvenuto in EssereInRegola';
   const testo = `${saluto}
 
 grazie per la fiducia. Da oggi le carte del tuo locale stanno tutte in un posto solo.

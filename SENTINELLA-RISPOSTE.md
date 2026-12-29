@@ -65,3 +65,8 @@ Sul ramo `prezzi` aggiunti la tabella per chi ha più locali (1, 2, 3 locali, al
 - Consiglio dato: pubblicare prima i prezzi (ramo `prezzi`) e far partire la prova del fratello, poi costruire i ruoli.
 
 **Per la Sentinella:** ruoli e poteri per locale sono un tema comune (MioStaff ha già i suoi ruoli). Conviene che le app usino gli stessi nomi dei ruoli e la stessa logica di invito.
+
+## 29/12/2026 ore 15:15 — Prezzi pubblicati
+**Pubblicato** dopo l'ok del titolare: sezione Prezzi (39 € + IVA al mese, 390 € + IVA all'anno, dal secondo locale metà, oltre 10 locali preventivo), domande frequenti nuove, condizioni punto 5 riscritte. Controllato sul sito vivo: prezzi, riquadro più locali e pulsante «Prova gratis 30 giorni» ci sono. Tolta la frase «Un solo account: passi da un locale all'altro» finché non ci sono i ruoli. App invariata (v51).
+
+**Ruoli per le catene: decisi dal titolare.** Titolare, Responsabile, Personale, Consulente; altri ruoli si aggiungono se i clienti li chiedono. Il responsabile può invitare il personale del suo locale. Catene oltre 10 locali: preventivo. Prossimo passo: anteprima da far vedere al titolare, poi si costruisce. Niente di pubblicato su questo.

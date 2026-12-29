@@ -161,6 +161,34 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .btn.ghost{background:var(--bg);color:var(--ink2)}
 .btn.danger{background:var(--rosso-soft);color:var(--rosso-d)}
 
+/* ---------- v52: schermate d'ingresso ---------- */
+.lock.onb-wrap{justify-content:flex-start;overflow-y:auto;padding:36px 16px 40px}
+.onb-wrap .logo-v{flex:none}
+.onb{width:100%;max-width:520px;background:#f7f6f0;color:#1f1f1f;border-radius:4px;padding:26px 22px 22px;text-align:left;margin-top:10px;box-shadow:0 12px 34px rgba(0,0,0,.22);box-sizing:border-box;flex:none}
+.onb h2{font-size:26px;font-weight:800;color:#1d4634;margin:0 0 8px;letter-spacing:-.015em;line-height:1.15}
+.lock .onb p{font-size:16px;font-weight:400;line-height:1.55;text-transform:none;letter-spacing:0;opacity:1;margin:0 0 14px;color:#3a3a35}
+.lock .onb p.onb-lead{font-size:17px}
+.onb-punto{border-top:1px solid #dddbcf;padding:14px 0}
+.onb-punto b{display:block;font-size:16.5px;font-weight:700;color:#1f1f1f;line-height:1.35}
+.onb-punto span{display:block;font-size:15.5px;line-height:1.55;color:#4a4943;margin-top:4px}
+.lock .onb p.onb-nota{font-size:14.5px;color:#6b6a60;border-top:1px solid #dddbcf;padding-top:14px;margin-bottom:16px}
+.onb a{color:#1d4634;font-weight:600}
+.onb-vai{display:block;width:100%;padding:16px 20px;border:none;border-radius:3px;background:#1d4634;color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.onb-lab{display:block;font-size:15px;font-weight:700;color:#1f1f1f;margin:6px 0 8px}
+.lock .onb input.onb-inp{width:100%;box-sizing:border-box;text-align:left;font-size:17px;font-weight:500;letter-spacing:0;border:1.5px solid #b9b7aa;border-radius:3px;padding:14px;background:#fff;color:#1f1f1f;margin-bottom:12px}
+.lock .onb input.onb-inp::placeholder{color:#8a887d;letter-spacing:0}
+.lock .onb input.onb-inp:focus{outline:none;border-color:#1d4634;box-shadow:0 0 0 3px rgba(29,70,52,.18)}
+.onb-dopo{margin-top:22px;border-top:1px solid #dddbcf;padding-top:16px}
+.onb-dopo>b,.onb-inst>b{display:block;font-size:16px;font-weight:800;color:#1f1f1f;margin-bottom:10px}
+.onb-passi{list-style:none;counter-reset:p;padding:0;margin:0}
+.onb-passi li{counter-increment:p;position:relative;padding-left:40px;margin-bottom:12px;font-size:15.5px;line-height:1.5;color:#3a3a35}
+.onb-passi li::before{content:counter(p);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#1d4634;color:#fff;font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center}
+.onb-inst{margin-top:10px;background:#fff;border:1px solid #dddbcf;border-left:4px solid #1d4634;border-radius:3px;padding:16px}
+.lock .onb .onb-inst p{font-size:15px;margin:0 0 10px}
+.onb-inst .ab-passi{padding-left:20px;margin:0 0 10px}
+.onb-inst .ab-passi li{font-size:15px;font-weight:400;line-height:1.5;color:#3a3a35;margin:6px 0}
+.onb-inst .ab-passi li b{font-weight:700;color:#1f1f1f}
+@media(min-width:900px){.onb{padding:32px 34px 28px}.onb h2{font-size:30px}.lock.onb-wrap{padding-top:56px}}
 /* ---------- lock ---------- */
 .lock{position:fixed;inset:0;z-index:200;background:var(--verde);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
 .lock h1{font-size:36px;font-weight:900;letter-spacing:-.02em}
@@ -3775,44 +3803,46 @@ function stampaRegistro(){
 
 /* ---------- disclaimer ---------- */
 function renderDisclaimer(){
-  $('#layer').innerHTML=`<div class="lock" style="justify-content:flex-start;padding-top:60px;overflow-y:auto">
-    <svg class="logo-v" width="250" height="150" viewBox="0 0 460 165" xmlns="http://www.w3.org/2000/svg"><circle cx="230.0" cy="44" r="28" fill="none" stroke="#ffffff" stroke-width="6"/><circle cx="230.0" cy="44" r="20" fill="none" stroke="#cfe0d3" stroke-width="2.8"/><path d="M219.0 44 L227.0 54 L243.0 33" fill="none" stroke="#cfe0d3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="230.0" y="120" font-family="Archivo,Arial,sans-serif" font-size="40" font-weight="900" text-anchor="middle" letter-spacing="-1.2"><tspan fill="#ffffff">Essere</tspan><tspan fill="#cfe0d3">InRegola</tspan></text><text x="230.0" y="148" font-family="Archivo,Arial,sans-serif" font-size="15" font-weight="700" fill="#cfe0d3" text-anchor="middle" letter-spacing="0.4">Pronti ad ogni controllo!</text></svg>
-    <p>Prima di iniziare</p>
-    <div class="disc-box" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:18px;max-width:440px;text-align:left;margin-top:10px">
-      <p style="margin-bottom:12px"><b>Ti aiuto a tenere in ordine documenti, registri e scadenze.</b> Quando arriva un controllo, li mostri in un attimo.</p>
-      <p style="margin-bottom:12px"><b>I tuoi dati sono al sicuro.</b> Si salvano online nel tuo account, su server protetti in Europa. Li vedi solo tu e le persone a cui decidi di dare l’accesso. Una copia resta anche sul telefono, così l’app funziona pure senza linea.</p>
-      <p style="margin-bottom:12px">Le norme che ti indico sono un aiuto e non prendono il posto del tuo consulente. I documenti che carichi restano sotto la tua responsabilità.</p>
-      <p>I dettagli sono nell’<a href="privacy.html" target="_blank" style="color:#fff">Informativa privacy</a> e nelle <a href="condizioni.html" target="_blank" style="color:#fff">Condizioni d’uso</a>.</p>
+  $('#layer').innerHTML=`<div class="lock onb-wrap">
+    <svg class="logo-v" width="210" height="126" viewBox="0 0 460 165" xmlns="http://www.w3.org/2000/svg"><circle cx="230.0" cy="44" r="28" fill="none" stroke="#ffffff" stroke-width="6"/><circle cx="230.0" cy="44" r="20" fill="none" stroke="#cfe0d3" stroke-width="2.8"/><path d="M219.0 44 L227.0 54 L243.0 33" fill="none" stroke="#cfe0d3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="230.0" y="120" font-family="Archivo,Arial,sans-serif" font-size="40" font-weight="900" text-anchor="middle" letter-spacing="-1.2"><tspan fill="#ffffff">Essere</tspan><tspan fill="#cfe0d3">InRegola</tspan></text><text x="230.0" y="148" font-family="Archivo,Arial,sans-serif" font-size="15" font-weight="700" fill="#cfe0d3" text-anchor="middle" letter-spacing="0.4">Pronti ad ogni controllo!</text></svg>
+    <div class="onb">
+      <h2>Prima di iniziare</h2>
+      <p class="onb-lead">Tre cose da sapere, poi si parte.</p>
+      <div class="onb-punto"><b>Ti aiuto a tenere in ordine documenti, registri e scadenze.</b><span>Quando arriva un controllo, li mostri in un attimo.</span></div>
+      <div class="onb-punto"><b>I tuoi dati sono al sicuro.</b><span>Si salvano online nel tuo account, su server protetti in Europa. Li vedi solo tu e le persone a cui decidi di dare l’accesso. Una copia resta anche sul telefono, così l’app funziona pure senza linea.</span></div>
+      <div class="onb-punto"><b>Sono un aiuto, non il tuo consulente.</b><span>Le norme che ti indico non prendono il posto del consulente. I documenti che carichi restano sotto la tua responsabilità.</span></div>
+      <p class="onb-nota">I dettagli sono nell’<a href="privacy.html" target="_blank" rel="noopener">Informativa privacy</a> e nelle <a href="condizioni.html" target="_blank" rel="noopener">Condizioni d’uso</a>.</p>
+      <button class="onb-vai" onclick="accettaDisclaimer()">Ho capito, inizia</button>
     </div>
-    <button class="sm-btn" style="margin-top:22px;padding:15px 30px;background:#fff;color:var(--verde);border-color:#fff;font-size:16px;font-weight:700" onclick="accettaDisclaimer()">Ho capito, inizia</button>
   </div>`;
 }
 function accettaDisclaimer(){S.discOk=true;saveSettings();$('#layer').innerHTML='';render();}
 
 function renderBenvenuto(){
   $('#app').innerHTML='';
-  $('#layer').innerHTML=`<div class="lock" style="justify-content:flex-start;padding-top:50px;overflow-y:auto">
-    <svg class="logo-v" width="296" height="178" viewBox="0 0 460 165" xmlns="http://www.w3.org/2000/svg"><circle cx="230.0" cy="44" r="28" fill="none" stroke="#ffffff" stroke-width="6"/><circle cx="230.0" cy="44" r="20" fill="none" stroke="#cfe0d3" stroke-width="2.8"/><path d="M219.0 44 L227.0 54 L243.0 33" fill="none" stroke="#cfe0d3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="230.0" y="120" font-family="Archivo,Arial,sans-serif" font-size="40" font-weight="900" text-anchor="middle" letter-spacing="-1.2"><tspan fill="#ffffff">Essere</tspan><tspan fill="#cfe0d3">InRegola</tspan></text><text x="230.0" y="148" font-family="Archivo,Arial,sans-serif" font-size="15" font-weight="700" fill="#cfe0d3" text-anchor="middle" letter-spacing="0.4">Pronti ad ogni controllo!</text></svg>
-    <p style="font-size:18px;font-weight:700;color:#fff;text-transform:none;letter-spacing:0;margin-top:4px">Ti diamo il benvenuto</p>
-    <div class="disc-box" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:18px;max-width:440px;text-align:left;margin-top:14px;color:#f2f1e6">
-      <p style="margin-bottom:14px">Questa app raccoglie in un unico posto i documenti, le registrazioni e le scadenze del tuo locale, pronti da mostrare in caso di controllo.</p>
-      ${daBrowser()?`<div class="benv-warn">
-        <b>Prima di cominciare: installa l\u2019app (${dispositivo().nome})</b>
+  $('#layer').innerHTML=`<div class="lock onb-wrap">
+    <svg class="logo-v" width="210" height="126" viewBox="0 0 460 165" xmlns="http://www.w3.org/2000/svg"><circle cx="230.0" cy="44" r="28" fill="none" stroke="#ffffff" stroke-width="6"/><circle cx="230.0" cy="44" r="20" fill="none" stroke="#cfe0d3" stroke-width="2.8"/><path d="M219.0 44 L227.0 54 L243.0 33" fill="none" stroke="#cfe0d3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="230.0" y="120" font-family="Archivo,Arial,sans-serif" font-size="40" font-weight="900" text-anchor="middle" letter-spacing="-1.2"><tspan fill="#ffffff">Essere</tspan><tspan fill="#cfe0d3">InRegola</tspan></text><text x="230.0" y="148" font-family="Archivo,Arial,sans-serif" font-size="15" font-weight="700" fill="#cfe0d3" text-anchor="middle" letter-spacing="0.4">Pronti ad ogni controllo!</text></svg>
+    <div class="onb">
+      <h2>Ti diamo il benvenuto</h2>
+      <p class="onb-lead">Qui tieni in un posto solo i documenti, i registri e le scadenze del tuo locale, pronti da mostrare quando arriva un controllo.</p>
+      <label class="onb-lab" for="benvNome">Come si chiama il tuo locale?</label>
+      <input type="text" id="benvNome" class="onb-inp" placeholder="Per esempio: Bar Centrale" autocomplete="off" onkeydown="if(event.key==='Enter')salvaBenvenuto()">
+      <button class="onb-vai" onclick="salvaBenvenuto()">Inizia</button>
+      <div class="onb-dopo">
+        <b>Dopo, in pochi passi</b>
+        <ol class="onb-passi">
+          <li>Rispondi alle domande sul locale: ti mostro solo i documenti che servono a te.</li>
+          <li>Carica i documenti, anche con una foto. Ognuno va sotto l’ente giusto.</li>
+          <li>Ti avviso prima che scadano. I dati dell’attività, come ragione sociale e partita IVA, li aggiungi quando vuoi da Impostazioni.</li>
+        </ol>
+      </div>
+      ${daBrowser()?`<div class="onb-inst">
+        <b>Consiglio: installa l’app (${dispositivo().nome})</b>
+        <p>Si apre con un tocco dalla sua icona, come le altre app, e funziona anche senza linea.</p>
         ${passiInstalla()}
-        <p>Poi apri EssereInRegola <b>dalla nuova icona</b> ed entra con lo stesso account: ritrovi tutto quello che hai fatto qui.</p>
+        <p>Poi apri EssereInRegola dalla nuova icona ed entra con lo stesso account: ritrovi tutto quello che hai fatto qui.</p>
       </div>`:''}
-      <p style="margin-bottom:6px"><b>In pochi passi:</b></p>
-      <p style="margin-bottom:8px">1. Inserisci il nome del tuo locale qui sotto. Poi, da <b>Impostazioni</b>, potrai aggiungere i dati completi dell'attività (ragione sociale, partita IVA, indirizzo) che compariranno sui documenti stampati.</p>
-      <p style="margin-bottom:8px">2. Raccogli i documenti richiesti da ogni ente di controllo (igiene, antincendio, lavoro, ecc.)</p>
-      <p>3. Tieni in ordine i registri di temperature e pulizie. Crea le etichette di conservazione dei tuoi alimenti.</p>
     </div>
-    <div style="width:100%;max-width:440px;margin-top:20px">
-      <label style="display:block;font-size:13px;font-weight:700;color:#cfe0d3;margin-bottom:8px">NOME DEL LOCALE</label>
-      <input type="text" id="benvNome" placeholder="Es. Bar Centrale" autocomplete="off"
-        style="width:100%;box-sizing:border-box;border:1.5px solid rgba(255,255,255,.4);border-radius:7px;padding:14px;font-size:16px;font-weight:600;letter-spacing:0;text-align:left;background:rgba(255,255,255,.95);color:#16201b"
-        onkeydown="if(event.key==='Enter')salvaBenvenuto()">
-    </div>
-    <button class="sm-btn green" style="margin-top:18px;padding:14px 28px" onclick="salvaBenvenuto()">Inizia &#8594;</button>
   </div>`;
   setTimeout(()=>{const i=$('#benvNome');if(i)i.focus()},150);
 }

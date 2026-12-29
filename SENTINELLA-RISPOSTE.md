@@ -79,3 +79,9 @@ Sul ramo `prezzi` aggiunti la tabella per chi ha più locali (1, 2, 3 locali, al
 - Schermata d'ingresso dell'app: «Benvenuto» → «Cominciamo». La mail di benvenuto NON è toccata, come da ordine.
 - Non toccati: testi legali (privacy, condizioni), ruoli di legge e di contratto («socio», «datore di lavoro», «titolare»), nomi delle cose.
 - Prove: giro completo dell'app senza errori, voci della lista uguali a prima, regole e novità caricano senza errori.
+
+## 29/12/2026 ore 17:15 — Ordine 7 («Ti diamo il benvenuto»)
+**Stato: pronto, aspetta il pubblica.**
+- Mail (ramo `mail-benvenuto`): oggetto e titolo ora «Ti diamo il benvenuto in EssereInRegola». Nel testo, nella versione solo testo e nell'anteprima della mail la parola non compare altrove. Controllato su un elenco di posta largo come un iPhone: l'oggetto (39 caratteri) sta intero su una riga.
+- App (ramo `a-vita`, insieme alle parole neutre): la schermata d'ingresso dice «Ti diamo il benvenuto».
+- Trovato e sistemato nella stessa schermata un difetto che c'era già: nel riquadro «installa l'app» ogni parola in grassetto andava a capo da sola, e il campo «Nome del locale» aveva le lettere spaziate come il PIN. Ora si legge bene su iPhone e computer. Giro completo dell'app senza errori.

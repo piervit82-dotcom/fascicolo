@@ -95,3 +95,8 @@ Il titolare, entrando da Mac con Safari, ha trovato le prime due schermate scrit
 
 ## 29/12/2026 ore 18:00 — v53 pubblicata
 Pubblicata su «vai» del titolare. Controllato sul sito vivo: versione v53, stili nuovi del computer caricati. Prossimo: giro grafico sulle altre schermate (ente, personale, il mio locale, da esporre, scadenziario su telefono), regole del database per Banco e «A vita», mail di benvenuto e prova d'iscrizione con il titolare.
+
+## 29/12/2026 ore 19:35 — Ordine 8 («Accedi» fuori dal bordo)
+**Stato: pronto sul ramo `accedi-stretto`, aspetta il pubblica.** La causa era il pulsante «Prezzi» aggiunto accanto ad «Accedi» il 29/12/2026: a 320 e 360 px la barra arrivava a 376 px. Sistemato: sotto i 420 px marchio un po' più piccolo, «Prezzi» senza riquadro, pulsanti più stretti; sotto i 340 px ancora un filo più piccoli. Sul computer non cambia niente.
+- Misurato con un programma che cerca ogni elemento oltre il bordo, a 320, 360, 390 e 1440 px, su index, controllo, privacy, condizioni, 404 e vedi: prima l'unico problema era la barra di index; ora nessun elemento esce dal bordo su nessuna pagina.
+- Anteprima mandata al titolare in chat (immagine della barra a 320, 360 e 390 px). `CNAME` non toccato.

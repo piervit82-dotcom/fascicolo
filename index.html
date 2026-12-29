@@ -275,6 +275,30 @@ footer a:hover{color:#fff}
 @media(min-width:1000px){.bento{grid-template-columns:repeat(3,1fr);gap:22px}.bc .peek{height:340px}.bc .peek .telefono{width:260px}.bc-t h3{font-size:24px}}
 @media(min-width:1000px){.prot{grid-template-columns:repeat(4,1fr)}.pr{grid-template-columns:1fr;gap:12px}.pr i{grid-row:auto}}
 
+/* prezzi */
+.prezzi{display:grid;gap:12px;margin-top:24px}
+.prz{position:relative;background:var(--card);border:1px solid var(--line2);padding:22px 20px;border-radius:2px}
+.prz.top{border:2px solid var(--verde)}
+.prz b{font-size:18px;font-weight:800}
+.prz .cifra{font-size:44px;font-weight:800;letter-spacing:-.03em;margin-top:6px;line-height:1}
+.prz .cifra small{display:block;font-size:14px;font-weight:600;letter-spacing:0;color:var(--ink2);margin-top:6px}
+.prz p{font-size:15.5px;color:var(--ink2);margin-top:10px}
+.bollo{position:absolute;top:-12px;right:16px;background:var(--verde);color:#fff;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px}
+.incluso{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.incluso li{position:relative;padding-left:30px;font-size:16px;line-height:1.45}
+.incluso li::before{content:"";position:absolute;left:4px;top:5px;width:12px;height:7px;border-left:3px solid var(--verde);border-bottom:3px solid var(--verde);transform:rotate(-45deg)}
+.prz-nota{font-size:15px;color:var(--ink2);margin-top:16px;line-height:1.5}
+@media(min-width:760px){.prezzi{grid-template-columns:1fr 1fr;max-width:720px}.incluso,#prezzi .gar,#prezzi .prz-nota{max-width:720px}}
+
+.piu{margin-top:18px;max-width:720px;background:var(--card);border:1px solid var(--line2);padding:18px 20px;border-radius:2px}
+.piu b{font-size:17px;font-weight:800}
+.piu p{font-size:15.5px;color:var(--ink2);margin-top:6px;line-height:1.5}
+.piu table{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+.piu th{font-family:var(--mono);font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);text-align:right;padding:6px 0}
+.piu td{padding:9px 0;border-top:1px solid var(--line);text-align:right;font-weight:700}
+.piu td:first-child,.piu th:first-child{text-align:left;font-weight:600}
+.piu .iva{font-size:13.5px;color:var(--ink3)}
+
 /* nessun vincolo */
 .vincolo{margin-top:30px;border:1px solid rgba(255,255,255,.22);border-left:4px solid #a9c4b5;padding:18px 20px;max-width:620px;border-radius:2px}
 .vincolo b{display:block;font-size:19px;font-weight:800;color:#fff;letter-spacing:-.01em}
@@ -295,7 +319,7 @@ footer a:hover{color:#fff}
       <span class="sp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
       EssereInRegola
     </a>
-    <a class="acc" href="app.html">Accedi</a>
+    <span style="display:flex;gap:8px;align-items:center"><a class="acc" href="#prezzi">Prezzi</a><a class="acc" href="app.html">Accedi</a></span>
   </div>
 </header>
 
@@ -310,10 +334,10 @@ footer a:hover{color:#fff}
       <p class="scena">Sala piena, clienti che aspettano: tu devi fermarti a cercare documenti.</p>
       <p class="sol">Con EssereInRegola i documenti sono già pronti, divisi per ente. Li mostri dal telefono, da un tablet o con un link, senza correre a cercarli.</p>
       <div class="azioni">
-        <a class="btn pieno" href="app.html">Prova gratis</a>
+        <a class="btn pieno" href="app.html">Prova gratis 30 giorni</a>
         <a class="btn vuoto" href="app.html?esempio">Guarda un locale di esempio</a>
       </div>
-      <p class="sotto">Entri con Google o con qualsiasi email. Niente da scaricare dagli store. L’esempio lo apri subito, senza registrarti.</p>
+      <p class="sotto">30 giorni gratis, senza carta di credito. Entri con Google o con qualsiasi email. Niente da scaricare dagli store. L’esempio lo apri subito, senza registrarti.</p>
       <a class="ck-link" href="controllo.html"><span><b>Non sai cosa ti serve?</b>Fai il controllo gratuito: 10 domande, 3 minuti, nessuno ti chiama.</span><i>&#8250;</i></a>
     </div>
     <div class="hero-vis">
@@ -538,14 +562,54 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- GARANZIA: pronta, si accende insieme ai prezzi (togliere hidden) -->
+<!-- PREZZI -->
+<section id="prezzi" style="padding-top:0">
+  <div class="wrap">
+    <div class="etic verde">Prezzi</div>
+    <h2 class="tit">Un prezzo solo. Dentro c’è tutto.</h2>
+    <p class="intro">I primi 30 giorni sono gratis, senza carta di credito. Poi scegli tu come pagare.</p>
+    <div class="prezzi">
+      <div class="prz">
+        <b>Mese per mese</b>
+        <div class="cifra">39 €<small>+ IVA al mese</small></div>
+        <p>Paghi un mese alla volta. Smetti quando vuoi.</p>
+      </div>
+      <div class="prz top">
+        <span class="bollo">Due mesi regalati</span>
+        <b>Un anno</b>
+        <div class="cifra">390 €<small>+ IVA all’anno</small></div>
+        <p>Come pagare 10 mesi invece di 12.</p>
+      </div>
+    </div>
+    <ul class="incluso">
+      <li>Tutti e sei gli enti: NAS e ULSS, Vigili del Fuoco, Ispettorato del Lavoro, Questura e Polizia Locale, Guardia di Finanza, documenti generali</li>
+      <li>Scadenze con avviso sul telefono, Modalità controllo, link per l’ispettore</li>
+      <li>Schede dei dipendenti, accesso per il consulente, cartelli e listino</li>
+      <li>Ogni mese le leggi controllate e l’app aggiornata</li>
+    </ul>
+    <div class="piu">
+      <b>Hai più locali?</b>
+      <p>Il primo locale paga il prezzo pieno, dal secondo in poi paghi metà.</p>
+      <table>
+        <tr><th></th><th>Al mese</th><th>All’anno</th></tr>
+        <tr><td>1 locale</td><td>39 €</td><td>390 €</td></tr>
+        <tr><td>2 locali</td><td>58,50 €</td><td>585 €</td></tr>
+        <tr><td>3 locali</td><td>78 €</td><td>780 €</td></tr>
+      </table>
+      <p class="iva">Prezzi + IVA. Ogni locale in più aggiunge 19,50 € al mese oppure 195 € all’anno.</p>
+      <p><b>Più di 10 locali?</b> <a href="mailto:info@essereinregola.it?subject=Preventivo%20per%20pi%C3%B9%20locali" style="color:var(--verde)">Scrivici</a> e ti prepariamo un preventivo.</p>
+    </div>
+    <div class="gar">
+      <p><b>Soddisfatti o rimborsati.</b> Se dopo il primo pagamento cambi idea entro 30 giorni, ti restituiamo tutto, senza domande.</p>
+    </div>
+    <p class="prz-nota">I pagamenti non sono ancora attivi: fino ad allora l’app si usa senza pagare. Prima che partano te lo diciamo nell’app, almeno 30 giorni prima.</p>
+    <div class="azioni" style="margin-top:22px"><a class="btn pieno" href="app.html">Prova gratis 30 giorni</a></div>
+  </div>
+</section>
+
+<!-- GARANZIA SULLE MULTE: pronta, NON si accende finché non è scritta nelle condizioni e riletta da un professionista -->
 <section style="padding-top:0" hidden>
   <div class="wrap">
-    <div class="etic verde">Le nostre garanzie</div>
-    <h2 class="tit">Ci mettiamo la faccia.</h2>
-    <div class="gar">
-      <p><b>Soddisfatti o rimborsati.</b> Hai 30 giorni per provarla. Se non ti convince, ti restituiamo tutto, senza domande.</p>
-    </div>
     <div class="gar">
       <p><b>Garanzia EssereInRegola.</b> Carica nell’app tutti i documenti che ti chiediamo e conferma che sono validi e aggiornati. Se durante un controllo ti fanno comunque una multa perché manca un documento obbligatorio, vuol dire che l’errore è nostro: ti rimborsiamo un anno di abbonamento.</p>
       <p class="no">La garanzia vale solo per i documenti. Non vale se un documento che ti chiediamo non l’hai caricato, se è scaduto o non è valido. Non vale nemmeno per le multe sul resto del locale: temperature, pulizia, merce scaduta, personale.</p>
@@ -562,7 +626,10 @@ footer a:hover{color:#fff}
       <details><summary>Sostituisce il mio consulente?</summary><p>No. EssereInRegola tiene in ordine i documenti e ti ricorda le scadenze, ma non li scrive al posto dei professionisti e non certifica che tu sia in regola. Il manuale HACCP, il DVR, le verifiche degli impianti restano lavoro del consulente e dei tecnici che ti seguono. Anzi, puoi dare al consulente l’accesso in sola lettura.</p></details>
       <details><summary>Devo scaricarla da App Store o Google Play?</summary><p>No. La apri dal browser e la aggiungi alla schermata Home del telefono: da lì si apre come un’app vera. Va bene su iPhone, Android, computer.</p></details>
       <details><summary>Funziona anche senza internet?</summary><p>Sì. I documenti restano anche sul telefono, così si aprono in cantina o dove il segnale non arriva. Quando torna la linea, l’app salva online da sola.</p></details>
-      <details><summary>Ho due locali. Posso gestirli tutti e due?</summary><p>Sì. Ogni locale ha la sua lista, i suoi documenti, le sue scadenze. Passi dall’uno all’altro con un tocco.</p></details>
+      <details><summary>Ho più locali. Posso gestirli tutti?</summary><p>Sì. Ogni locale ha la sua lista, i suoi documenti, le sue scadenze, e passi dall’uno all’altro con un tocco.</p></details>
+      <details><summary>Quanto pago se ho più locali?</summary><p>Il primo locale paga il prezzo pieno, dal secondo in poi metà: 19,50 € + IVA al mese oppure 195 € + IVA all’anno per ogni locale in più. Con due locali, per esempio, paghi 58,50 € + IVA al mese.</p></details>
+      <details><summary>Cosa succede dopo i 30 giorni di prova?</summary><p>Scegli se pagare mese per mese o un anno intero. Non ti chiediamo la carta all’inizio e non parte nessun addebito da solo. Se non vuoi continuare, scarichi i tuoi documenti e smetti. I pagamenti oggi non sono ancora attivi: prima che partano te lo diciamo nell’app, almeno 30 giorni prima.</p></details>
+      <details><summary>Posso disdire quando voglio?</summary><p>Sì. Non c’è durata minima e non ci sono penali. L’abbonamento resta attivo fino alla fine del periodo già pagato.</p></details>
       <details><summary>Le leggi cambiano. L’app si aggiorna?</summary><p>Sì. Ogni mese controlliamo le leggi nazionali e quelle del Veneto. Quando cambia qualcosa che riguarda il tuo locale, l’app te lo segnala e ti spiega in parole semplici cosa cambia.</p></details>
       <details><summary>Quanto tempo ci vuole per cominciare?</summary><p>Rispondere alle domande sul locale richiede pochi minuti. Poi carichi i documenti quando hai tempo, anche un po’ alla volta: l’app ti mostra sempre cosa manca.</p></details>
     </div>
@@ -574,9 +641,9 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="etic" style="color:#a8aba5">EssereInRegola</div>
     <h2 class="tit">Tu pensa ai clienti. Alle carte ci pensiamo noi.</h2>
-    <p class="intro">Prova gratis: entri con Google o con la tua email e in pochi minuti vedi cosa manca al tuo locale.</p>
+    <p class="intro">Provala gratis per 30 giorni: entri con Google o con la tua email e in pochi minuti vedi cosa manca al tuo locale.</p>
     <div class="azioni">
-      <a class="btn chiaro" href="app.html">Prova gratis</a>
+      <a class="btn chiaro" href="app.html">Prova gratis 30 giorni</a>
       <a class="btn vuoto" href="controllo.html">Fai il controllo gratuito</a>
       <a class="btn vuoto" href="app.html?esempio">Guarda un locale di esempio</a>
       <a class="btn vuoto" href="https://wa.me/393475185610" target="_blank" rel="noopener">Scrivici su WhatsApp</a>

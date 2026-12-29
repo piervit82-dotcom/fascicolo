@@ -100,3 +100,6 @@ Pubblicata su «vai» del titolare. Controllato sul sito vivo: versione v53, sti
 **Stato: pronto sul ramo `accedi-stretto`, aspetta il pubblica.** La causa era il pulsante «Prezzi» aggiunto accanto ad «Accedi» il 29/12/2026: a 320 e 360 px la barra arrivava a 376 px. Sistemato: sotto i 420 px marchio un po' più piccolo, «Prezzi» senza riquadro, pulsanti più stretti; sotto i 340 px ancora un filo più piccoli. Sul computer non cambia niente.
 - Misurato con un programma che cerca ogni elemento oltre il bordo, a 320, 360, 390 e 1440 px, su index, controllo, privacy, condizioni, 404 e vedi: prima l'unico problema era la barra di index; ora nessun elemento esce dal bordo su nessuna pagina.
 - Anteprima mandata al titolare in chat (immagine della barra a 320, 360 e 390 px). `CNAME` non toccato.
+
+## 29/12/2026 ore 19:40 — Ordine 8 pubblicato
+Pubblicato su «ok» del titolare. Pubblicazione automatica riuscita, controllato sul sito vivo che c'è la barra nuova. Restano fermi, in attesa del titolare: giro grafico sulle altre schermate, regole del database per Banco e «A vita», mail di benvenuto, prova d'iscrizione dall'iPhone.

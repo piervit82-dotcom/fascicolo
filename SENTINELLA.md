@@ -134,3 +134,12 @@ EssereInRegola
 3. Non toccare i nomi veri delle cose («la bolletta è scaduta» va bene), i ruoli di legge o di contratto, i testi legali.
 4. Le mail di benvenuto approvate restano come sono. Se «Benvenuto» va cambiato lo decide il titolare.
 5. Niente asterischi, barre o schwa: si gira la frase, in italiano semplice.
+
+## Ordine 7 — 29/12/2026 — «Benvenuto» diventa «Ti diamo il benvenuto» nelle mail
+
+**Stato: da preparare. Ok del titolare al cambio il 29/12/2026 alle 16:43. Il «pubblica» lo dà a parte.** Supera il punto 4 della regola sulle parole neutre: le mail di benvenuto ora si toccano, ma solo per questa frase.
+
+- Oggetto e titolo: «Benvenuto in EssereInRegola» → «Ti diamo il benvenuto in EssereInRegola» (ramo `mail-benvenuto`, non ancora pubblicato).
+- Nell'app, la scritta «Benvenuto»: rendila neutra.
+
+Il resto del testo approvato non cambia. Se la frase compare anche nell'anteprima della mail o nella versione solo testo, cambiala anche lì. Controlla che l'oggetto si legga bene su iPhone. Mettilo insieme all'ordine 6, le parole neutre: un'anteprima sola.

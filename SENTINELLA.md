@@ -143,3 +143,9 @@ EssereInRegola
 - Nell'app, la scritta «Benvenuto»: rendila neutra.
 
 Il resto del testo approvato non cambia. Se la frase compare anche nell'anteprima della mail o nella versione solo testo, cambiala anche lì. Controlla che l'oggetto si legga bene su iPhone. Mettilo insieme all'ordine 6, le parole neutre: un'anteprima sola.
+
+## Ordine 8 — 29/12/2026 — «Accedi» esce dal bordo sui telefoni stretti
+
+**Ok del titolare il 29/12/2026 alle 19:21 a preparare. Il «pubblica» NON c'è: prima l'anteprima.**
+
+Nel sito (`index.html`), a 360 px di larghezza, «Accedi» in alto arriva a 376 px ed esce dal bordo. A 390 px va bene. Sistemalo e controlla a 390, 360 e 320 px anche le altre pagine del sito, più il computer. `CNAME` non si tocca. Poi scrivi la risposta e di' al titolare dove vedere l'anteprima.

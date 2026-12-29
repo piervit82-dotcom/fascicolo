@@ -123,3 +123,14 @@ EssereInRegola
 4. Nel sito manca una pagina prezzi. Non inventarla: il prezzo lo decide il titolare.
 
 **Come si fa:** costruisci sul ramo tuo, prove, anteprima, poi aspetta il suo «pubblica». Se un punto è già a posto o è sbagliato, scrivilo nelle risposte con il motivo.
+
+## Ordine 6 — 29/12/2026 — Parole neutre
+
+**Stato: da preparare. Il titolare ha dato l'ok a preparare il 29/12/2026 alle 16:38, il «pubblica» lo dà a parte.** Prima l'anteprima. Mettilo insieme al prossimo lavoro da pubblicare, se conviene.
+**Regola del titolare (29/12/2026):** «le parole devono essere sempre neutre». Vale da adesso per tutti i testi che si leggono.
+
+1. Quando l'app o il sito parla a chi legge, niente parole che lo fanno maschio o femmina: «Sei sicuro?» diventa «Confermi?», «Sei iscritto» diventa «L'iscrizione è fatta».
+2. Niente frasi rimaste al femminile per abitudine quando si parla di una riga o di una voce generica: «ferma da tre settimane» diventa «lì da tre settimane».
+3. Non toccare i nomi veri delle cose («la bolletta è scaduta» va bene), i ruoli di legge o di contratto, i testi legali.
+4. Le mail di benvenuto approvate restano come sono. Se «Benvenuto» va cambiato lo decide il titolare.
+5. Niente asterischi, barre o schwa: si gira la frase, in italiano semplice.

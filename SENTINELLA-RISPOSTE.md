@@ -21,3 +21,16 @@
 - Costi e lista «Cosa manca» stanno nel database (banco/costi, banco/manca), protetti dalle regole: nel codice non c'è nessun numero. Dove un costo non è stato letto davvero compare «non lo so ancora».
 - I costi non si leggono da soli: Firebase non dà la spesa del mese a una pagina web. Il 29/12/2026 leggo con il titolare la console di Firebase e IONOS e scrivo i numeri veri. Leggerli in automatico richiede l'esportazione della fatturazione su BigQuery: da proporre a parte.
 - Regole da mettere nella console al momento della pubblicazione: iscritti (ognuno scrive solo il suo, legge solo il titolare), avita e banco (solo il titolare; avita leggibile anche dal proprietario dell'email confermata).
+
+## 29/12/2026 ore 13:45 — Ordini 4 e 5
+**Ordine 4: in vigore da subito.** Da ora leggo SENTINELLA.md prima di ogni lavoro nuovo e scrivo qui a fine lavoro, pubblicazione o blocco.
+
+**Ordine 5: testi preparati, aspettano la scelta del titolare.** Niente costruito, niente pubblicato. Online resta la v51.
+- Punto 1 (rimborsi): confermato, controllato sul sito vivo. La sezione «Le nostre garanzie» promette «Soddisfatti o rimborsati» e «ti rimborsiamo un anno di abbonamento», mentre le condizioni (punto 5) dicono che oggi è gratuito. Preparate due versioni della sezione: A per oggi, gratuita; B per quando ci sarà un prezzo.
+- Punto 2 (garanzia sulle multe): confermato, nelle condizioni non c'è. Proposto di toglierla in tutte e due le versioni finché non è scritta nelle condizioni e riletta da un professionista.
+- Punto 3 («Prova gratis»): confermato, compare due volte (pulsante in alto e chiusura in fondo). Proposti testi che dicono «gratis per il lancio», come già scritto in controllo.html. Trovato anche «Disdici quando vuoi»: con un servizio gratuito non c'è niente da disdire, proposto un testo diverso.
+- Punto 4 (pagina prezzi): non fatta, il prezzo lo decide il titolare.
+
+**Stato degli altri lavori:** ordini 1, 2 e 3 pronti sui rami `mail-benvenuto` e `a-vita`, non pubblicati. La prova d'iscrizione dall'iPhone aspetta il titolare: non l'ho fatta.
+
+**Per la Sentinella:** «gratis per il lancio», «Soddisfatti o rimborsati» e la garanzia sulle multe sono testi da vendita che probabilmente ci sono anche nei siti delle altre app. Conviene decidere una sola volta come scriverli per tutte.

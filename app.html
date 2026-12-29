@@ -928,9 +928,22 @@ body{touch-action:pan-y pinch-zoom}
 .fab span{white-space:nowrap}
 #app{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 @media (min-width:920px){.fab{bottom:34px;right:34px;height:54px;font-size:16px;padding:0 22px 0 18px}}
+
+/* ===== v53: pulsanti dei registri e titoli che si leggono interi ===== */
+.check-item .d-open{border:none;background:var(--verde);color:#fff;border-radius:2px;padding:0 18px;font:inherit;font-size:14px;font-weight:700;min-height:44px;flex-shrink:0;cursor:pointer}
+.check-item .d-edit{background:#fff;color:var(--ink2);border:1px solid var(--line);border-radius:2px;width:44px;height:44px;font-size:14px;flex-shrink:0;cursor:pointer}
+.check-item input[id^="tin_"]{border-radius:2px!important;min-height:44px;box-sizing:border-box}
+.doc-row .d-name{white-space:normal;overflow:hidden;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
+/* ===== v53: computer, intestazione e contenuto allineati e più larghi ===== */
+@media (min-width:920px){
+  .wrap,.page-head,.testata,.testata.piccola{width:calc(100% - 56px);max-width:980px;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0;box-sizing:border-box}
+  .testata .marchio{display:none}
+  .t-loc{font-size:26px}
+  .h-st-txt h1{font-size:32px}
+  .h-st-txt p{font-size:16px}
 </style>
 <script src="qrcode.js"></script>
-<script src="regole.js?v=52"></script>
+<script src="regole.js?v=53"></script>
 </head>
 <body>
 <!-- v37: niente più codice d'accesso, si entra con la Gmail -->
@@ -981,7 +994,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v52';
+const APP_VER='v53';
 /* ENTI, PROF_BLOCCHI, REGOLE: stanno in regole.js (file comune con controllo.html) */
 /* --- profilo del locale corrente --- */
 function prof(){
@@ -4083,7 +4096,9 @@ function stampaIspezioni(){
   th{background:#1d4634;color:#fff;text-align:left;padding:7px 8px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
   td{border-bottom:1px solid #ddd;padding:7px 8px;vertical-align:top}
   td:nth-child(4){width:42%}
-  .nota{margin-top:16px;font-size:10.5px;color:#666;line-height:1.5}</style></head><body>
+  .nota{margin-top:16px;font-size:10.5px;color:#666;line-height:1.5}
+}
+</style></head><body>
   <h1>Storico delle ispezioni — ${esc(S.locali[S.locale]||'')}</h1>
   <h2>${so.ragione?esc(so.ragione)+(so.piva?' · P.IVA '+esc(so.piva):'')+' · ':''}stampato il ${new Date().toLocaleDateString('it-IT')} · ${lista.length} controlli</h2>
   <table><thead><tr><th>Data</th><th>Ente</th><th>Esito</th><th>Note</th><th>Verbale</th></tr></thead><tbody>${righe||'<tr><td colspan="5">Nessun controllo registrato.</td></tr>'}</tbody></table>

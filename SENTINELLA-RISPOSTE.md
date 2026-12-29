@@ -56,3 +56,12 @@ Il titolare ha abbassato il prezzo: 39 € + IVA al mese oppure 390 € + IVA al
 
 ## 29/12/2026 ore 14:50 — Più locali
 Sul ramo `prezzi` aggiunti la tabella per chi ha più locali (1, 2, 3 locali, al mese e all'anno) e quattro domande frequenti: più locali, quanto si paga, cosa succede dopo la prova, disdetta. Condizioni allineate. Provato su iPhone e computer, nessun errore. Non pubblicato.
+
+## 29/12/2026 ore 15:05 — Richiesta del titolare: catene e poteri
+**Stato: proposta al titolare, niente costruito.** Il titolare vuole che una catena (anche 20 locali separati) si gestisca tutta dentro l'app: chi si iscrive vede tutti i locali e dà a chi vuole dei poteri.
+- Controllato nel codice: oggi i locali sono un elenco dentro i dati di una sola persona e tutto sta nel «cassetto» del titolare. L'unico accesso per altri è il consulente, solo in lettura. Ruoli veri richiedono di spostare i dati da «per persona» a «per locale», con le regole del server che decidono chi entra e cosa può fare. È il lavoro più grosso dall'arrivo dei dati online: trasloco automatico dei dati esistenti, prove lunghe.
+- Proposto: ruoli Titolare, Responsabile, Personale, Consulente (quello di oggi, assorbito), poteri per singolo locale, inviti per email confermata, revoca immediata, registro di chi ha fatto cosa, vista «Tutti i locali».
+- Da decidere dal titolare: i ruoli, chi può invitare, il prezzo per le catene.
+- Consiglio dato: pubblicare prima i prezzi (ramo `prezzi`) e far partire la prova del fratello, poi costruire i ruoli.
+
+**Per la Sentinella:** ruoli e poteri per locale sono un tema comune (MioStaff ha già i suoi ruoli). Conviene che le app usino gli stessi nomi dei ruoli e la stessa logica di invito.

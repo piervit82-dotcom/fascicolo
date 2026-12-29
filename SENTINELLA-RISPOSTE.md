@@ -72,7 +72,7 @@ Sul ramo `prezzi` aggiunti la tabella per chi ha più locali (1, 2, 3 locali, al
 **Ruoli per le catene: decisi dal titolare.** Titolare, Responsabile, Personale, Consulente; altri ruoli si aggiungono se i clienti li chiedono. Il responsabile può invitare il personale del suo locale. Catene oltre 10 locali: preventivo. Prossimo passo: anteprima da far vedere al titolare, poi si costruisce. Niente di pubblicato su questo.
 
 ## 29/12/2026 ore 17:00 — Ordine 6 (parole neutre)
-**Stato: pronto sul ramo `a-vita`, insieme a «A vita» e al Banco. Aspetta il pubblica.** Cercate in app, regole, novità sulle norme, sito, controllo gratuito, link per l'ispettore e Banco tutte le frasi che danno a chi legge un maschile o un femminile. Cambiate 26 frasi, per esempio:
+**Stato: pronto sul ramo `a-vita`, insieme a «A vita» e al Banco. Aspetta il pubblica.** Cercate in app, regole, novità sulle norme, sito, controllo gratuito, link per l'ispettore e Banco tutte le frasi che danno a chi legge un maschile o un femminile. Cambiati 33 punti del testo (alcune frasi si ripetono in più voci), per esempio:
 - «Sei entrato come…» → «Hai fatto l'accesso come…»; «Sei nuovo?» → «Prima volta qui?»; «Sei pronto per qualsiasi controllo» → «Hai tutto per qualsiasi controllo»; «Sei tornato all'app» → «Di nuovo nell'app».
 - Nelle regole: «se non sei soggetto» → «se il locale non è soggetto»; «Resti aperto dopo mezzanotte?» → «Il locale resta aperto dopo mezzanotte?»; «Lavori da solo» → «Lavori senza nessuno»; «Sei esentato dalle analisi» → «Le analisi non servono, la procedura sì».
 - Sito: «Dormi tranquillo» → «Dormi sonni tranquilli». Controllo gratuito: «lavoro da solo» → «ci lavoro solo io».

@@ -50,3 +50,6 @@
 - Correzione a quanto scritto alle 13:45 (punto 1): sul sito vivo la sezione garanzie era già nascosta, quindi i rimborsi non erano visibili. Ora «Soddisfatti o rimborsati» è visibile dentro i prezzi e scritto anche nelle condizioni. La garanzia sulle multe resta nascosta finché non è nelle condizioni e riletta da un professionista.
 - Provato: nessun errore e niente che esce dallo schermo su iPhone, Android e computer.
 - Nel Banco (ramo `a-vita`) tolta la frase «il servizio è gratuito».
+
+## 29/12/2026 ore 14:35 — Prezzo corretto
+Il titolare ha abbassato il prezzo: 39 € + IVA al mese oppure 390 € + IVA all'anno, dal secondo locale metà prezzo. Aggiornati sito e condizioni sul ramo `prezzi`. Non pubblicato, aspetta il suo «pubblica». Dopo, analisi completa dell'app chiesta dal titolare.

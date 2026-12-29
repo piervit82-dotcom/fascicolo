@@ -109,3 +109,6 @@ Il titolare ha chiesto un controllo completo su smartphone, iPad e Mac. Fatto co
 - Prima: nessuna schermata usciva dal bordo e nessun pulsante era senza stile, ma c'erano testi sotto gli 11 px (etichette, stati, sigle degli enti), una sessantina di pulsanti più bassi di 36 px (difficili da toccare), due campi sotto i 16 px (sull'iPhone fanno zoomare la pagina), il riquadro per scegliere il file che sembrava testo, e una parentesi mancante negli stili del computer messi oggi.
 - Ora: 0 problemi su 132 schermate. Giro completo dell'app senza errori.
 - Ramo `controllo-completo`, v54, non pubblicato: aspetta il pubblica.
+
+## 29/12/2026 ore 20:20 — v54 pubblicata
+Pubblicata su «si» del titolare. Pubblicazione automatica riuscita, sul sito vivo risponde la v54. Restano in attesa del titolare: regole del database per Banco e «A vita», mail di benvenuto (password di info@), prove dal vivo su telefono (iscrizione con email, notifiche, link per l'ispettore).

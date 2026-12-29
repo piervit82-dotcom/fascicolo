@@ -103,3 +103,9 @@ Pubblicata su «vai» del titolare. Controllato sul sito vivo: versione v53, sti
 
 ## 29/12/2026 ore 19:40 — Ordine 8 pubblicato
 Pubblicato su «ok» del titolare. Pubblicazione automatica riuscita, controllato sul sito vivo che c'è la barra nuova. Restano fermi, in attesa del titolare: giro grafico sulle altre schermate, regole del database per Banco e «A vita», mail di benvenuto, prova d'iscrizione dall'iPhone.
+
+## 29/12/2026 ore 20:30 — Controllo completo, v54 pronta
+Il titolare ha chiesto un controllo completo su smartphone, iPad e Mac. Fatto con un programma che apre 22 schermate e finestre (Home, Documenti, due enti, Registri, Scadenze, Altro, Impostazioni, Il mio locale, Personale, scheda dipendente, Etichette, Listino, Novità, Ispezioni, Cosa rischi, Richiami, Cassetta, Avvisi, Link ispettore, Modalità controllo, Nuovo documento) su 6 dispositivi (iPhone SE 375, iPhone 390, Android 412, iPad verticale 820, iPad orizzontale 1180, Mac 1440): 132 schermate, ognuna fotografata e misurata.
+- Prima: nessuna schermata usciva dal bordo e nessun pulsante era senza stile, ma c'erano testi sotto gli 11 px (etichette, stati, sigle degli enti), una sessantina di pulsanti più bassi di 36 px (difficili da toccare), due campi sotto i 16 px (sull'iPhone fanno zoomare la pagina), il riquadro per scegliere il file che sembrava testo, e una parentesi mancante negli stili del computer messi oggi.
+- Ora: 0 problemi su 132 schermate. Giro completo dell'app senza errori.
+- Ramo `controllo-completo`, v54, non pubblicato: aspetta il pubblica.

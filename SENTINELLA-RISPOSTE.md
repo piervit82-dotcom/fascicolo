@@ -53,3 +53,6 @@
 
 ## 29/12/2026 ore 14:35 — Prezzo corretto
 Il titolare ha abbassato il prezzo: 39 € + IVA al mese oppure 390 € + IVA all'anno, dal secondo locale metà prezzo. Aggiornati sito e condizioni sul ramo `prezzi`. Non pubblicato, aspetta il suo «pubblica». Dopo, analisi completa dell'app chiesta dal titolare.
+
+## 29/12/2026 ore 14:50 — Più locali
+Sul ramo `prezzi` aggiunti la tabella per chi ha più locali (1, 2, 3 locali, al mese e all'anno) e quattro domande frequenti: più locali, quanto si paga, cosa succede dopo la prova, disdetta. Condizioni allineate. Provato su iPhone e computer, nessun errore. Non pubblicato.

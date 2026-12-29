@@ -154,7 +154,7 @@ function vClienti(){
   const sett=Date.now()-7*864e5,iscr=B.iscritti.length;
   const nuovi=B.iscritti.filter(i=>(i.dal||0)>sett).length;
   const vita=B.iscritti.filter(i=>B.avita[String(i.email||'').toLowerCase()]).length;
-  return `<h1>Clienti</h1><p class="riga1">Chi usa EssereInRegola e da quando. Oggi il servizio è gratuito: prove e pagamenti compariranno qui quando ci saranno.</p>
+  return `<h1>Clienti</h1><p class="riga1">Chi usa EssereInRegola e da quando. Oggi i pagamenti non sono ancora attivi: chi è in prova e chi paga comparirà qui quando partiranno.</p>
   <div class="num"><div><b>${iscr}</b><span>iscritti</span></div><div><b>${nuovi}</b><span>nuovi in 7 giorni</span></div><div><b>${vita}</b><span>a vita</span></div></div>
   <input class="cerca" id="cerca" placeholder="Cerca per nome o email" value="${esc(B.cerca)}" oninput="B.cerca=this.value;$('#lista').innerHTML=htmlClienti()">
   <div id="lista">${htmlClienti()}</div>

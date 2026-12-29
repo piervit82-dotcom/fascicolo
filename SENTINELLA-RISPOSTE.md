@@ -42,3 +42,11 @@
 - Stato: fermo, aspetto il prezzo. Niente costruito, niente pubblicato.
 
 **Per la Sentinella:** se negli altri ordini o nelle altre app si parla di «servizio gratuito», per EssereInRegola non vale: il modello è prova di 30 giorni e poi abbonamento.
+
+## 29/12/2026 ore 14:20 — Ordine 5, prezzi decisi
+**Stato: anteprima pronta sul ramo `prezzi`, aspetta il pubblica.** Prezzo deciso dal titolare il 29/12/2026: 30 giorni gratis senza carta, poi 49 € + IVA al mese oppure 490 € + IVA all'anno, dal secondo locale metà prezzo.
+- Sito: sezione «Prezzi» nuova (con link in alto), pulsanti «Prova gratis 30 giorni», riga «30 giorni gratis, senza carta di credito». Detto chiaramente che i pagamenti non sono ancora attivi e che si avvisa 30 giorni prima.
+- Condizioni punto 5 riscritte: prova, abbonamento senza durata minima, pagamenti non ancora attivi, soddisfatti o rimborsati entro 30 giorni dal primo pagamento.
+- Correzione a quanto scritto alle 13:45 (punto 1): sul sito vivo la sezione garanzie era già nascosta, quindi i rimborsi non erano visibili. Ora «Soddisfatti o rimborsati» è visibile dentro i prezzi e scritto anche nelle condizioni. La garanzia sulle multe resta nascosta finché non è nelle condizioni e riletta da un professionista.
+- Provato: nessun errore e niente che esce dallo schermo su iPhone, Android e computer.
+- Nel Banco (ramo `a-vita`) tolta la frase «il servizio è gratuito».

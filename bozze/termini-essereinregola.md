@@ -179,3 +179,43 @@ Oggi: backup completo e zip scaricabili dal locale in qualsiasi momento; cancell
 8. Foro per le attività: Padova va bene?
 9. Vuoi il comando «Disdici» e «Cancella l'account» dentro l'app, invece che solo via mail?
 10. Va bene che la privacy passi a info@ e l'assistenza resti su assistenza@, come chiede il modello?
+
+---
+
+## Schermata «Privacy e termini» (ordine 10) — BOZZA, NON PUBBLICARE
+
+Immagine a 390 px: `bozze/schermata-accettazione-390.png` (spazi vuoti al posto dei dati del soggetto).
+
+**Testo della schermata**
+
+> **Prima di iniziare**
+> Tre spunte, una per volta. Ogni testo si apre con un tocco.
+>
+> ☐ Accetto i [Termini e condizioni](link ai Termini)
+>
+> ☐ Ho letto l'[Informativa privacy](link all'informativa)
+> *La privacy si legge, non si accetta: qui confermi solo di averla vista.*
+>
+> ☐ Approvo in modo specifico, ai sensi degli articoli 1341 e 1342 del Codice civile, le clausole su: sospensione dell'accesso (art. 9), limiti di responsabilità (art. 10), modifiche dei Termini (art. 11), foro competente (art. 12).
+>
+> **[Continua]** — si accende solo con tutte e tre le spunte.
+>
+> EssereInRegola è un servizio di [soggetto], [sede], P.IVA [………].
+
+Regole:
+1. Le tre caselle partono vuote e sono separate: nessuna spunta vale per le altre.
+2. Le clausole elencate sono solo quelle presenti davvero nella bozza: art. 9 (sospensione), art. 10 (responsabilità), art. 11 (modifiche), art. 12 (foro). Ogni voce porta al suo articolo. L'elenco definitivo lo decide l'avvocato.
+3. Nessun consenso vero in questa schermata. Oggi l'app non chiede consensi facoltativi; se un giorno servissero (per esempio per dati sulla salute trattati per uno scopo diverso dal servizio), vanno in una schermata a parte, facoltativi.
+4. Niente statistiche o tracciamenti nuovi: l'app oggi non ne usa e resta così.
+5. Sostituisce la riga di oggi sotto i pulsanti di accesso («Entrando accetti le Condizioni d'uso e confermi di aver letto l'Informativa privacy»). Va mostrata dopo il primo accesso, prima della guida iniziale, per chi si iscrive con Google e per chi si iscrive con email.
+
+**Cosa registrare quando sarà attiva (da non costruire adesso)**
+Per ogni accettazione: chi (identificativo dell'account ed email), data e ora del server, versione dei Termini e dell'informativa (per esempio «termini-2027-01» e «privacy-2026-12-30»), quali caselle ha spuntato.
+Dove: nella banca dati, nell'area dell'account, una raccolta «accettazioni» con un documento per versione, scritto una volta sola e mai cancellato dall'app (le regole della banca dati devono permettere solo la creazione, non la modifica). Una copia del segno anche nelle impostazioni del dispositivo, solo per non mostrare di nuovo la schermata.
+Le versioni dei testi restano consultabili: ogni versione dei Termini va tenuta con la sua data.
+
+**Chi è già iscritto: come farglielo vedere con calma**
+1. Almeno 30 giorni prima che i nuovi Termini valgano: una riga nella Home, «Abbiamo aggiornato i Termini e l'Informativa privacy: li trovi qui», e la stessa novità nel messaggio delle novità del mese. Niente finestre che bloccano.
+2. Dal giorno in cui valgono: alla prima apertura dopo l'accesso, la schermata con le tre caselle, con in più «Più tardi». Se sceglie «Più tardi», l'app funziona come sempre e la richiesta resta come riga nella Home.
+3. Le spunte diventano obbligatorie solo prima di attivare un abbonamento a pagamento: senza, non si paga e non si perde niente.
+4. Testi senza allarme: niente «devi», «entro», «blocco». Esempio: «Abbiamo scritto meglio le regole del servizio. Leggile quando hai un minuto».

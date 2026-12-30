@@ -202,3 +202,22 @@ Poi, con i dati veri dell'app: categorie di dati, finalità e base giuridica, fo
 > L'abbonamento costa [… € al mese / all'anno], IVA [………]. Si rinnova da solo finché non disdici.
 
 Il pulsante deve dire chiaro che si paga, per esempio «Abbonati e paga».
+
+## Ordine 10 — 30/12/2026 — Bozza della schermata «Privacy e termini»
+
+**Ok del titolare il 30/12/2026 alle 16:53 a preparare, solo come bozza. Il «pubblica» NON c'è.** Completa la bozza dei Termini chiesta nell'ordine 9.
+
+Il titolare ha visto in un'altra app una schermata di accettazione fatta bene. Si prende l'idea, non il testo.
+
+1. **Due cose separate, mai mescolate, con caselle vuote all'inizio:**
+   - «Accetto i Termini e condizioni», con il link ai Termini;
+   - «Ho letto l'Informativa privacy», con il link all'informativa. La privacy si legge, non si «accetta».
+2. **Terza casella, perché si vende ad attività:** «Approvo in modo specifico, ai sensi degli articoli 1341 e 1342 del Codice civile, le clausole su: [elenco]», con ogni voce collegata al suo articolo. Elenca solo clausole presenti davvero nella bozza (per esempio limiti di responsabilità, sospensione dell'accesso, modifiche dei Termini, foro). L'elenco definitivo lo decide l'avvocato.
+3. I consensi veri (per esempio sui dati della salute, dove ci sono) restano a parte e facoltativi: non entrano in questa schermata.
+4. Da registrare quando sarà attiva: chi ha accettato, data e ora, versione del testo. Scrivi dove andrebbe salvato, senza costruirlo adesso.
+5. Chi è già iscritto: proponi come farglielo vedere con calma, senza bloccarlo e senza allarmarlo.
+6. Niente statistiche o strumenti di tracciamento nuovi: se l'app non ne usa, resta così.
+
+Aggiungi alla bozza il testo della schermata e un'immagine a 390 px con spazi vuoti al posto dei dati del soggetto. Non mettere niente nel sito o nell'app, nemmeno nascosto.
+
+Deposito pubblico: niente nomi, partita IVA, indirizzi o mail personali.

@@ -950,9 +950,32 @@ button.file-drop.has-file{border-style:solid!important;border-color:var(--verde)
 /* ===== v54: pulsanti comodi da toccare e campi che non fanno zoomare l'iPhone ===== */
 button.ci-link,button.h-b2,button.h-tutte,button.slot-chip,button.ch-close,.es-bar button,.ci-reg button{min-height:40px!important;display:inline-flex!important;align-items:center;justify-content:center}
 input[type=date],input[type=number],input[type=time],select,textarea{font-size:16px!important}
+
+/* v55: visore documenti, conti spiegati, registrazioni annullate */
+.visore{position:fixed;inset:0;z-index:200;background:#111;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.vis-testa{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border-bottom:2px solid var(--verde)}
+.vis-tit{flex:1;min-width:0;display:flex;flex-direction:column}
+.vis-tit b{font-size:16px;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+.vis-tit span{font-size:13px;color:var(--ink2);margin-top:2px}
+.vis-chiudi{min-height:44px;padding:0 18px;border-radius:2px;border:0;background:var(--verde);color:#fff;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
+.vis-corpo{flex:1;min-height:0;display:flex}
+.vis-zoom{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center;justify-content:center;touch-action:pan-x pan-y pinch-zoom}
+.vis-zoom img{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
+.vis-pdf{flex:1;border:0;background:#fff;width:100%}
+.vis-altro{margin:auto;text-align:center;color:#fff;font-size:15px;padding:24px}
+.vis-altro p{margin-bottom:14px}
+.vis-piede{padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#111;color:#ddd;font-size:13px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.vis-link{color:#fff;font-weight:700;text-decoration:underline;min-height:40px;display:inline-flex;align-items:center}
+.nota-conti{font-size:13px;color:var(--ink2);margin:-4px 0 12px;line-height:1.45}
+.doc-row.annullata .d-name{text-decoration:line-through;color:var(--ink2)}
+.doc-row.annullata{opacity:.75}
+
+.d-chi{font-size:13px;font-weight:700;color:var(--verde);margin-top:2px;overflow-wrap:anywhere}
+.controllo-screen .d-edit{display:none!important}
+.controllo-body .doc-row .d-name{display:block;-webkit-line-clamp:unset;overflow:visible}
 </style>
 <script src="qrcode.js"></script>
-<script src="regole.js?v=54"></script>
+<script src="regole.js?v=55"></script>
 </head>
 <body>
 <!-- v37: niente più codice d'accesso, si entra con la Gmail -->
@@ -1003,7 +1026,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v54';
+const APP_VER='v55';
 /* ENTI, PROF_BLOCCHI, REGOLE: stanno in regole.js (file comune con controllo.html) */
 /* --- profilo del locale corrente --- */
 function prof(){
@@ -1695,13 +1718,16 @@ function renderAccesso(){
   const G='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.6 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.1-13.4-9.7l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
   const M='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>';
   const modo=SY.accModo, occ=SY.entrando||!SY.fb;
+  // v55: chi arriva da «Prova gratis 30 giorni» del sito vede subito la creazione dell'account, non un «entra»
+  const nuovo=/[?&]nuovo\b/.test(location.search);
   const err=SY.accErr?`<p class="acc-err" role="alert">${SY.accErr}</p>`:'';
   let corpo;
   if(senzaLinea)corpo=`<p class="acc-nota">Per entrare serve la connessione. Appena torna la linea puoi accedere da qui.</p>`;
   else if(!modo)corpo=`
     <button class="acc-google" onclick="entraGoogle()" ${occ?'disabled':''}>${G}<span>${SY.entrando?'Sto entrando…':SY.fb?'Continua con Google':'Un momento…'}</span></button>
     <div class="acc-o"><span>oppure</span></div>
-    <button class="acc-mail" onclick="SY.accModo='entra';SY.accErr='';render()" ${!SY.fb?'disabled':''}>${M}<span>Entra con la tua email</span></button>
+    <button class="acc-mail" onclick="SY.accModo='${nuovo?'crea':'entra'}';SY.accErr='';render()" ${!SY.fb?'disabled':''}>${M}<span>${nuovo?'Crea l’account con la tua email':'Entra con la tua email'}</span></button>
+    ${nuovo?`<p class="acc-sotto">Hai già un account? <button type="button" class="acc-link" onclick="SY.accModo='entra';SY.accErr='';render()">Entra</button></p>`:''}
     <p class="acc-sotto">Non hai Gmail? Nessun problema: va bene qualsiasi email, anche quella del lavoro.</p>`;
   else if(modo==='mandata')corpo=`<div class="acc-form">
     <b class="acc-ftit">Controlla la posta</b>
@@ -1711,7 +1737,7 @@ function renderAccesso(){
   else{
     const crea=modo==='crea',reset=modo==='reset';
     const tit=crea?'Crea il tuo account':reset?'Scegli una nuova password':'Entra con la tua email';
-    const spiega=crea?'Scrivi la tua email e scegli una password. Ti mando un messaggio per confermare che l’email è tua.'
+    const spiega=crea?'Scrivi la tua email e scegli una password. Ti mando un messaggio per confermare che l’email è tua. I primi 30 giorni sono gratis, senza carta.'
       :reset?'Scrivi l’email con cui hai fatto l’iscrizione: ti mando un link per scegliere una nuova password.'
       :'Scrivi l’email e la password che hai scelto quando hai creato l’account.';
     corpo=`<form class="acc-form" onsubmit="event.preventDefault();accInvia()" novalidate>
@@ -1733,7 +1759,11 @@ function renderAccesso(){
   $('#layer').innerHTML=`<div class="lock acc" style="overflow-y:auto">
     <div class="acc-segno">${SEGNO}</div>
     <h1 class="acc-tit">EssereInRegola</h1>
-    ${modo?'':`<div class="acc-box">
+    ${modo?'':nuovo?`<div class="acc-box">
+      <b>Prova EssereInRegola per 30 giorni</b>
+      <p>I primi 30 giorni sono gratis, senza carta di credito. I pagamenti non sono ancora attivi: nessuno ti chiede soldi.</p>
+      <p>Le leggi nazionali valgono ovunque. Le regole regionali, per ora, sono verificate solo per il Veneto.</p>
+    </div>`:`<div class="acc-box">
       <b>I tuoi documenti, sempre al sicuro</b>
       <p>Entra con Google o con la tua email. Documenti, scadenze e registri si salvano online da soli: se cambi telefono, o se togli l’icona, ritrovi tutto appena rientri.</p>
       ${ciSonoDati&&!localStorage.getItem('eir_uid')?'<p>Quello che hai già in questo telefono lo porto online io, al primo accesso. Tu non devi fare niente.</p>':''}
@@ -1865,13 +1895,27 @@ function enteStats(eid){
 }
 
 /* ---------- file open ---------- */
+/* v55: il documento si apre dentro l'app, a tutto schermo: foto ingrandibile, PDF leggibile.
+   Funziona anche nell'app installata su iPhone, dove le schede nuove spesso non si aprono. */
+let VIS_URL=null;
 async function openDoc(id){
-  const d=S.docs.find(x=>x.id===id);if(!d||!d.blob)return toast('File non disponibile');
-  const url=URL.createObjectURL(d.blob);
-  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  const d=S.docs.find(x=>x.id===id);if(!d||!d.blob)return toast('Questo documento non è ancora qui: riprova fra un momento');
+  chiudiVisore();
+  VIS_URL=URL.createObjectURL(d.blob);
+  const tipo=(d.blob.type||'')+' '+(d.fileName||'');
+  const pdf=/pdf/i.test(tipo),img=/image|\.jpe?g|\.png|\.heic|\.webp/i.test(tipo);
+  const corpo=img?`<div class="vis-zoom"><img src="${VIS_URL}" alt="${esc(d.nome)}"></div>`
+    :pdf?`<iframe class="vis-pdf" src="${VIS_URL}#view=FitH" title="${esc(d.nome)}"></iframe>`
+    :`<div class="vis-altro"><p>Questo file non si può mostrare qui dentro.</p><a class="sm-btn green" href="${VIS_URL}" download="${esc(d.fileName||d.nome)}">Scaricalo</a></div>`;
+  const el=document.createElement('div');el.id='visore';el.className='visore';
+  el.innerHTML=`<div class="vis-testa"><div class="vis-tit"><b>${esc(d.nome)}</b><span>${d.scadenza?'Scade il '+fmtD(d.scadenza):'Nessuna scadenza'}</span></div>
+    <button class="vis-chiudi" onclick="chiudiVisore()">Chiudi</button></div>
+    <div class="vis-corpo">${corpo}</div>
+    <div class="vis-piede">${img?'Allarga con due dita per ingrandire.':pdf?'Scorri per leggere tutte le pagine.':''}
+      ${pdf?`<a class="vis-link" href="${VIS_URL}" target="_blank" rel="noopener">Apri a schermo intero</a>`:''}</div>`;
+  document.body.appendChild(el);
 }
+function chiudiVisore(){const v=document.getElementById('visore');if(v)v.remove();if(VIS_URL){const u=VIS_URL;VIS_URL=null;setTimeout(()=>URL.revokeObjectURL(u),2000)}}
 
 /* =========================================================
    RENDER
@@ -1913,7 +1957,8 @@ function render(){
   bindNav();
 }
 
-function topbar(){
+function topbar(){return _topbar()+(S.cercaAperta?`<div class="wrap" id="cercaBox">${boxCerca()}</div>`:'')}
+function _topbar(){
   const home=(S.screen==='home');
   const barraLocali=(S.locali.length>1)?`<div class="locali">${S.locali.map((l,i)=>
       `<button class="loc ${i===S.locale?'on':''}" onclick="setLocale(${i})">${esc(l)}</button>`).join('')}
@@ -2161,6 +2206,7 @@ function vHome(){
       <b>${pct}%</b></div>
     <div class="h-st-txt">
       <h1>${mancano===0?'Hai tutti i documenti':('Hai pronti '+cop+(cop===1?' documento':' documenti')+' su '+tot)}</h1>
+      ${mancano===0?'':`<p class="nota-conti" style="margin:2px 0 4px">Conto i documenti che ti chiedono gli enti, uno per voce.</p>`}
       <p>${mancano===0?'Hai tutto per qualsiasi controllo. Tieni d’occhio le scadenze.'
         :(indietro?('Il più indietro è '+esc(indietro.e.nome)+': '+((indietro.st.total-indietro.st.covered)===1?'manca 1 documento.':'ne mancano '+(indietro.st.total-indietro.st.covered)+'.')):'')}</p>
     </div></div>`;
@@ -2172,7 +2218,6 @@ function vHome(){
   html+=daGuardare();
   html+=`<div class="titolo">Chi ti può controllare</div>`+listaEnti(perEnte);
   return topbar()+`<div class="wrap">
-    <div id="cercaBox">${S.cercaAperta?boxCerca():''}</div>
     ${avvisoBrowser()}
     ${html}
   </div>`+navBar();
@@ -2259,10 +2304,10 @@ function daGuardare(){
 }
 
 /* --- v42: è arrivato un controllo --- */
-function arrivaControllo(){
+function arrivaControllo(eid){
   openModal(`<h3>È arrivato un controllo</h3>
     <p style="font-size:14px;color:var(--ink2);margin:-6px 0 14px">Scegli come mostrare i documenti.</p>
-    <button class="h-scelta" onclick="closeModal();pickControllo()"><b>Li mostro dal telefono</b><span>Scegli chi sta controllando e apri solo i suoi documenti. Puoi anche lasciare il telefono all’ispettore, bloccato sui documenti.</span></button>
+    <button class="h-scelta" onclick="closeModal();${eid?`startControllo('${eid}')`:'pickControllo()'}"><b>Li mostro dal telefono</b><span>Scegli chi sta controllando e apri solo i suoi documenti. Puoi anche lasciare il telefono all’ispettore, bloccato sui documenti.</span></button>
     <button class="h-scelta" onclick="closeModal();apriLink()"><b>Mando un link all’ispettore</b><span>Gli mandi un link o un codice QR: vede solo i documenti che scegli, per il tempo che decidi tu.</span></button>
     <div class="row" style="margin-top:14px"><button class="sm-btn" onclick="closeModal()">Annulla</button></div>`);
 }
@@ -2274,7 +2319,8 @@ function vDocumenti(){
     <div class="sec-label" style="margin-top:6px">Documenti · ${esc(S.locali[S.locale]||'')}</div>
     <button class="controllo-btn" style="background:var(--verde);margin-top:0;margin-bottom:16px" onclick="openDocModal()">${ICO.camera}Carica un documento</button>
     <div class="titolo">Per chi ti controlla</div>${listaEnti()}
-    <div class="titolo">Tutti i documenti caricati (${docs.length})</div>
+    <div class="titolo">Tutti i file caricati (${docs.length})</div>
+    <p class="nota-conti">Qui conto i file. Un documento richiesto può averne più di uno, per esempio un attestato per ogni dipendente: per questo il numero è diverso da quello della Home.</p>
     ${docs.length?docs.slice().sort((a,b)=>(a.nome||'').localeCompare(b.nome||'')).map(docRow).join(''):'<div class="empty">Non hai ancora caricato documenti.<br>Tocca «Carica un documento»: basta una foto.</div>'}
   </div>`+navBar();
 }
@@ -2324,9 +2370,12 @@ function docRow(d){
   const meta=d.scadenza
     ?`<div class="d-meta ${st==='exp'?'exp':st==='warn'?'warn':''}">${st==='exp'?'SCADUTO ':'scade '}${fmtDate(d.scadenza)}</div>`
     :`<div class="d-meta">nessuna scadenza</div>`;
+  // v55: per gli attestati il nome della persona si vede sempre per intero, su una riga sua
+  const pp=d.pers&&(S.personale||[]).find(x=>x.id===d.pers.p);
+  const chi=pp?`<div class="d-chi">${esc(pp.nome)}</div>`:'';
   return `<div class="doc-row">
     <div class="d-ico">${ext}</div>
-    <div class="d-info"><div class="d-name">${esc(d.nome)}</div>${meta}</div>
+    <div class="d-info"><div class="d-name">${esc(pp?d.nome.replace(' · '+pp.nome,''):d.nome)}</div>${chi}${meta}</div>
     <button class="d-edit" onclick="openDocModal(${d.id})" aria-label="Modifica">${ICO.matita}</button>
     <button class="d-open" onclick="openDoc(${d.id})">Apri</button>
   </div>`;
@@ -2481,14 +2530,14 @@ function vEnte(eid){
   return topbar()+`<div class="page-head">
     <button class="back-btn" onclick="go('home')">&#8592; Home</button>
     <div class="ph-riga"><span class="dist ${dd.c}">${dd.svg}</span><h2>${e.nome}</h2></div>
-    <div class="ph-meta">${e.sigla} &middot; ${st.total===0?'nessuna voce ti riguarda':st.covered+'/'+st.total+' voci coperte'}${st.esclusi&&st.total?' &middot; '+st.esclusi+' non ti riguardano':''} &middot; ${esc(S.locali[S.locale])}</div>
+    <div class="ph-meta">${e.sigla} &middot; ${st.total===0?'nessuna voce ti riguarda':st.covered+'/'+st.total+' voci coperte'}${st.esclusi&&st.total?' &middot; '+st.esclusi+(st.esclusi===1?' non ti riguarda':' non ti riguardano'):''} &middot; ${esc(S.locali[S.locale])}</div>
     ${(S.societa[S.locale]&&S.societa[S.locale].ragione)?`<div class="ph-meta">${esc(S.societa[S.locale].ragione)}${S.societa[S.locale].piva?' &middot; P.IVA '+esc(S.societa[S.locale].piva):''}</div>`:''}
-    <button class="controllo-btn" onclick="startControllo('${eid}')"><span class="dot"></span> Modalità controllo</button>
+    <button class="controllo-btn" onclick="arrivaControllo('${eid}')"><span class="dot"></span> Modalità controllo</button>
     ${e.nota?`<details class="ente-nota-box"><summary>Cosa dice la norma per questo ente</summary><div class="ente-nota">${esc(e.nota)}</div></details>`:''}
   </div>
   <div class="wrap">
     ${st.total===0?`<div class="ente-vuoto"><b>In base al profilo del tuo locale, qui non ti serve niente.</b>
-      <span>Le ${st.esclusi} voci di questo ente non ti riguardano. Le trovi qui sotto con il perch\u00E9. Se cambia qualcosa nel locale, tornano da sole.</span>
+      <span>${st.esclusi===1?'L’unica voce di questo ente non ti riguarda.':'Le '+st.esclusi+' voci di questo ente non ti riguardano.'} Le trovi qui sotto con il perch\u00E9. Se cambia qualcosa nel locale, tornano da sole.</span>
       <button class="link-btn" onclick="go('profilo')">Rivedi il profilo del locale</button></div>`:'<div class="sec-label">Checklist documenti</div>'}
     <div class="lista">${e.items.filter(it=>voceStato(eid,it.id).ril!==false).map((it,i)=>{
       const linked=inSlot(it.id);
@@ -3265,7 +3314,7 @@ function stampaReportCompleto(){
 
   // 3) registri ultimo mese (30 giorni)
   const limite=Date.now()-30*86400000;
-  const logs=S.logs.filter(l=>l.locale===loc&&l.ts>=limite).sort((a,b)=>b.ts-a.ts);
+  const logs=S.logs.filter(l=>l.locale===loc&&l.ts>=limite&&!l.annullata).sort((a,b)=>b.ts-a.ts);
   const temp=logs.filter(l=>l.tipo==='temp'), pul=logs.filter(l=>l.tipo==='pul');
   const nonConf=temp.filter(l=>!l.conforme);
   let regBody=`<p style="margin:4px 0">Registrazioni negli ultimi 30 giorni: <b>${temp.length}</b> temperature, <b>${pul.length}</b> pulizie.`;
@@ -3315,13 +3364,13 @@ function scadRow(it){
       <button class="d-edit" onclick="addScadCalendar('cas','${it.key}')" aria-label="Aggiungi al calendario">${ICO.calendario}</button>
       <button class="d-open" onclick="S.locale=${it.locale};go('cassetta')">Apri</button>
     </div>`;
-  if(it.kind==='doc'){const d=it.ref;
+  if(it.kind==='doc'){const d=it.ref;const pp=d.pers&&(S.personale||[]).find(x=>x.id===d.pers.p);
     return `<div class="doc-row">
       <div class="d-ico">${(d.fileName||'').split('.').pop().toUpperCase().slice(0,4)||'DOC'}</div>
-      <div class="d-info"><div class="d-name">${esc(d.nome)}</div>
+      <div class="d-info"><div class="d-name">${esc(pp?d.nome.replace(' · '+pp.nome,''):d.nome)}</div>${pp?`<div class="d-chi">${esc(pp.nome)}</div>`:''}
         <div class="d-meta ${st==='exp'?'exp':st==='warn'?'warn':''}">${esc(S.locali[d.locale]||'?')} &middot; ${fmtDate(d.scadenza)}</div></div>
       <button class="d-edit" onclick="addScadCalendar('doc',${d.id})" aria-label="Aggiungi al calendario">${ICO.calendario}</button>
-      <button class="d-edit" onclick="openDocModal(${d.id})">${ICO.matita}</button>
+      <button class="d-edit" onclick="openDocModal(${d.id})" aria-label="Modifica">${ICO.matita}</button>
       <button class="d-open" onclick="openDoc(${d.id})">Apri</button>
     </div>`;}
   const s=it.ref;
@@ -3641,7 +3690,7 @@ function vRegistri(){
   const aree=S.aree.filter(a=>a.locale===S.locale);
   const t0=new Date();t0.setHours(0,0,0,0);
   const logsLoc=S.logs.filter(l=>l.locale===S.locale&&l.tipo!=='isp');
-  const oggi=logsLoc.filter(l=>l.ts>=t0.getTime());
+  const oggi=logsLoc.filter(l=>l.ts>=t0.getTime()&&!l.annullata);
   const kMese=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
   const mesiSet=new Set(logsLoc.map(l=>kMese(new Date(l.ts))));mesiSet.add(kMese(new Date()));
   const mesiOptions=[...mesiSet].sort().reverse().map(k=>{const[y,m]=k.split('-');
@@ -3685,7 +3734,7 @@ function vRegistri(){
     ${pulRows}
     <button class="link-btn" onclick="addArea()">Aggiungi area da pulire</button>
     <div class="sec-label">Storico e stampa</div>
-    <div class="set-card"><p style="margin-bottom:10px">Ogni registrazione ha data e ora automatiche, non modificabili. Scegli un mese ed esportalo per stamparlo o inviarlo al consulente (l’ASL può chiedere fino a 2 anni di registrazioni).</p>
+    <div class="set-card"><p style="margin-bottom:10px">Ogni registrazione ha data e ora automatiche, che non si possono cambiare. Se ne sbagli una puoi annullarla: resta nel registro barrata, con data e ora dell’annullamento. Scegli un mese ed esportalo per stamparlo o inviarlo al consulente (l’ASL può chiedere fino a 2 anni di registrazioni).</p>
       <div class="row" style="align-items:center">
         <select id="expMese" style="flex:1;border:1.5px solid var(--line2);border-radius:6px;padding:11px;background:#fff;font-size:15px">${mesiOptions}</select>
       </div>
@@ -3718,11 +3767,15 @@ function storicoHTML(logsLoc){
     const d=new Date(l.ts),day=d.toLocaleDateString('it-IT',{weekday:'short',day:'2-digit',month:'2-digit'});
     if(day!==lastDay){out+=`<div class="sec-label">${day}</div>`;lastDay=day;}
     const ora=d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+    if(l.annullata){out+=`<div class="doc-row annullata">
+      <div class="d-ico">${l.tipo==='temp'?'&deg;C':'PUL'}</div>
+      <div class="d-info"><div class="d-name">${esc(l.tipo==='temp'?l.punto:l.area)}${l.tipo==='temp'?' &middot; '+l.valore+'&deg;C':''}</div>
+        <div class="d-meta">${ora} &middot; annullata il ${new Date(l.annullata).toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'})} alle ${new Date(l.annullata).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}${l.annOp?' da '+esc(l.annOp):''}</div></div></div>`;continue;}
     out+=`<div class="doc-row">
       <div class="d-ico">${l.tipo==='temp'?'&deg;C':'PUL'}</div>
       <div class="d-info"><div class="d-name">${esc(l.tipo==='temp'?l.punto:l.area)}${l.tipo==='temp'?' &middot; '+l.valore+'&deg;C':''}</div>
         <div class="d-meta ${l.tipo==='temp'&&!l.conforme?'exp':''}">${ora}${l.op?' &middot; '+esc(l.op):''}${l.tipo==='temp'&&!l.conforme?' &middot; FUORI RANGE'+(l.azione?' &middot; '+esc(l.azione):''):''}</div></div>
-      ${S.role!=='op'?`<button class="d-edit" onclick="delLog(${l.id})" aria-label="Elimina">&#10005;</button>`:''}
+      ${S.role!=='op'?`<button class="d-edit" onclick="delLog(${l.id})" aria-label="Annulla la registrazione" title="Annulla la registrazione">&#10005;</button>`:''}
     </div>`;
   }
   return out;
@@ -3776,8 +3829,11 @@ async function regPulizia(aid){
   S.logs=await dbAll('logs');render();toast('Pulizia registrata \u2713');
 }
 async function delLog(id){
-  if(!confirm('Eliminare questa registrazione? L\u2019operazione \u00E8 definitiva.'))return;
-  await dbDel('logs',id);S.logs=await dbAll('logs');render();
+  // v55: niente cancellazioni in silenzio. La registrazione resta nel registro, barrata, con data e ora dell'annullamento.
+  const l=S.logs.find(x=>x.id===id);if(!l||l.annullata)return;
+  if(!confirm('Vuoi annullare questa registrazione? Resta nel registro barrata, con la data e l’ora in cui l’hai annullata.'))return;
+  l.annullata=Date.now();l.annOp=siglaCorrente();
+  await dbPut('logs',l);S.logs=await dbAll('logs');render();toast('Registrazione annullata: resta visibile, barrata');
 }
 function exportRegistroCSV(){
   const sel=document.getElementById('expMese');
@@ -3797,7 +3853,7 @@ function exportRegistroCSV(){
     csv.push([d.toLocaleDateString('it-IT'),d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}),
       l.tipo==='temp'?'temperatura':'pulizia',(l.punto||l.area||'').replace(/;/g,','),
       l.tipo==='temp'?String(l.valore).replace('.',','):'',l.tipo==='temp'?(l.min+' / '+l.max):'',
-      l.tipo==='temp'?(l.conforme?'conforme':'NON CONFORME'):'eseguita',
+      l.annullata?('ANNULLATA il '+new Date(l.annullata).toLocaleDateString('it-IT')):l.tipo==='temp'?(l.conforme?'conforme':'NON CONFORME'):'eseguita',
       (l.azione||'').replace(/;/g,','),(l.op||'').replace(/;/g,',')].join(';'));}
   const blob=new Blob(['\uFEFF'+csv.join('\n')],{type:'text/csv'});
   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;
@@ -3815,7 +3871,7 @@ function stampaRegistro(){
     return `<tr><td>${d.toLocaleDateString('it-IT')}</td><td>${d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</td>
     <td>${l.tipo==='temp'?'Temperatura':'Pulizia'}</td><td>${esc(l.punto||l.area||'')}</td>
     <td>${l.tipo==='temp'?l.valore+' °C':'—'}</td>
-    <td>${l.tipo==='temp'?(l.conforme?'<span class="ok">conforme</span>':'<span class="ko">NON CONF.</span>'):'eseguita'}</td>
+    <td>${l.annullata?'<span class="ko">ANNULLATA il '+new Date(l.annullata).toLocaleDateString('it-IT')+'</span>':l.tipo==='temp'?(l.conforme?'<span class="ok">conforme</span>':'<span class="ko">NON CONF.</span>'):'eseguita'}</td>
     <td style="font-size:10px">${esc(l.azione||'')}</td><td>${esc(l.op||'')}</td></tr>`;}).join('');
   const corpo=`<div class="varea">Registro di autocontrollo — ${mese}</div>
     <table><thead><tr><th>Data</th><th>Ora</th><th>Tipo</th><th>Punto / Area</th><th>Valore</th><th>Esito</th><th>Azione correttiva</th><th>Op.</th></tr></thead>
@@ -4504,8 +4560,8 @@ async function preparaEsempio(){
   S.aree=[{id:'a1',locale:0,nome:'Cucina'},{id:'a2',locale:0,nome:'Sala'},{id:'a3',locale:0,nome:'Bagni'}];
   let lid=1;const val=[2.4,1.8,3.1,2.2,2.9,1.5,3.4,2.0];
   for(let d=9;d>=0;d--){for(const [i,pt] of S.punti.entries()){const v=pt.min<0?-19.5+(d%3)*.5:+(pt.min+val[(d+i)%8]*(pt.max-pt.min)/4).toFixed(1);
-    await dbPutRaw('logs',{id:lid++,tipo:'temp',locale:0,punto:pt.nome,min:pt.min,max:pt.max,valore:v,conforme:true,azione:'',op:'Titolare',ts:oggi.getTime()-d*864e5-3600e3*(10-i)});}
-    for(const a of S.aree)await dbPutRaw('logs',{id:lid++,tipo:'pul',locale:0,area:a.nome,op:'Titolare',ts:oggi.getTime()-d*864e5-3600e3*2});}
+    await dbPutRaw('logs',{id:lid++,tipo:'temp',locale:0,punto:pt.nome,min:pt.min,max:pt.max,valore:v,conforme:true,azione:'',op:'Titolare',ts:(()=>{const g=new Date(oggi.getTime()-d*864e5);g.setHours(9,10+i*7+(d%3)*4,0,0);return g.getTime()})()});}
+    for(const a of S.aree)await dbPutRaw('logs',{id:lid++,tipo:'pul',locale:0,area:a.nome,op:'Titolare',ts:(()=>{const g=new Date(oggi.getTime()-d*864e5);g.setHours(23,5+(d%4)*6,0,0);if(g.getTime()>Date.now())g.setDate(g.getDate()-1);return g.getTime()})()});}
   await dbPutRaw('logs',{id:lid++,tipo:'isp',locale:0,enti:['nas'],data:gg(-160),esito:'ok',note:'Controllo NAS senza osservazioni.',fileName:'',blob:null,ts:oggi.getTime()-160*864e5});
   // cassetta di pronto soccorso completa
   const voci={};CASSETTA.A1.forEach(v=>{voci[v.id]={ok:true,scad:v.sc?gg(300):''}});

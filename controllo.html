@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Controllo gratuito del tuo locale · EssereInRegola</title>
-<meta name="description" content="Rispondi a 10 domande e scopri subito quali documenti servono al tuo bar o ristorante, ente per ente, con la legge accanto. Gratis, senza registrarti, senza che nessuno ti chiami.">
+<meta name="description" content="Rispondi a 11 domande e scopri subito quali documenti servono al tuo bar o ristorante, ente per ente, con la legge accanto. Gratis, senza registrarti, senza che nessuno ti chiami.">
 <meta name="theme-color" content="#1d4634">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:title" content="Controllo gratuito del tuo locale">
-<meta property="og:description" content="10 domande, 3 minuti: scopri quali documenti servono al tuo locale. Senza registrarti, senza che nessuno ti chiami.">
+<meta property="og:description" content="11 domande, 3 minuti: scopri quali documenti servono al tuo locale. Senza registrarti, senza che nessuno ti chiami.">
 <meta property="og:image" content="https://essereinregola.it/img/app-controllo.jpg">
 <link rel="preload" href="fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -120,6 +120,8 @@ footer a{color:var(--ink2)}
   .opz.due{grid-template-columns:1fr 1fr}
 }
 @media print{.barra,.azioni,.cta,.ce,footer,.nav-dom{display:none!important}body{background:#fff}.voce,.ris-top{break-inside:avoid}.ris-top{background:#fff;color:#000;border:2px solid #000}.ris-top *{color:#000!important}details.ente-box{display:block}details.ente-box .el{display:block}}
+.avv-reg{background:#fff4d6;color:#3d2c00!important;border-left:4px solid #b8860b;padding:10px 12px;margin-top:10px;font-size:14px;line-height:1.45}
+.dv{font-style:normal;font-size:12px;font-weight:700;color:#8a5a00;background:#fff4d6;padding:1px 6px;margin-left:4px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -128,13 +130,13 @@ footer a{color:var(--ink2)}
   <a class="esci" href="index.html">Torna al sito</a>
 </div></header>
 <main class="wrap" id="app"></main>
-<footer>Le risposte restano su questo telefono: non le mandiamo da nessuna parte. · <a href="privacy.html">Informativa privacy</a></footer>
+<footer>Le risposte restano su questo telefono: non le mandiamo a nessuno. Le legge solo l’app, se la apri da qui. · <a href="privacy.html">Informativa privacy</a></footer>
 
-<script src="regole.js?v=54"></script>
+<script src="regole.js?v=55"></script>
 <script>
 /* =========================================================
    CONTROLLO GRATUITO
-   10 domande, poi l'elenco dei documenti che servono al locale.
+   11 domande, poi l'elenco dei documenti che servono al locale.
    Usa le stesse regole dell'app (regole.js), cosi' il risultato
    e' uguale a quello che l'app mostrera' dopo l'accesso.
    Niente viene mandato online: le risposte stanno nel telefono
@@ -146,6 +148,9 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const SPUNTA='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const opzTipo=PROF_BLOCCHI[0].dom.find(d=>d.k==='tipo').opt;
 const DOMANDE=[
+ {t:'In che regione è il locale?',aiuto:'Le leggi nazionali valgono ovunque. Alcune regole cambiano da regione a regione: per ora le ho verificate solo per il Veneto.',
+  opz:[{l:'Veneto',r:{regione:'veneto'}},{l:'Un’altra regione',sub:'Ti mostro lo stesso l’elenco, con un avviso',r:{regione:'altra'}}],
+  eti:r=>r.regione==='veneto'?'in Veneto':r.regione==='altra'?'fuori dal Veneto':''},
  {t:'Che tipo di locale hai?',opz:opzTipo.map(([v,l])=>({l,r:{tipo:v}})),eti:r=>(opzTipo.find(o=>o[0]===r.tipo)||[])[1]},
  {t:'Quante persone ci lavorano?',aiuto:'Conta dipendenti, soci che lavorano, apprendisti, stagionali. Il titolare di una ditta individuale non si conta. I familiari contali solo se sono assunti o soci.',
   opz:[{l:'Nessuno, ci lavoro solo io',r:{lavoratori:0}},{l:'Da 1 a 9',r:{lavoratori:5}},{l:'10 o più',r:{lavoratori:12}}],
@@ -198,7 +203,7 @@ function vIntro(){
   return `<section class="schermo" style="padding-top:34px">
     <div class="etic verde">Controllo gratuito</div>
     <h1>Scopri cosa serve al tuo locale.</h1>
-    <p class="intro">Rispondi a 10 domande. Alla fine vedi l’elenco dei documenti che servono al tuo bar o ristorante, ente per ente, con la legge accanto e la multa che rischi se mancano.</p>
+    <p class="intro">Rispondi a 11 domande. Alla fine vedi l’elenco dei documenti che servono al tuo bar o ristorante, ente per ente, con la legge accanto e la multa che rischi se mancano.</p>
     <ul class="punti">
       <li><i>${SPUNTA}</i>Ci vogliono 3 minuti</li>
       <li><i>${SPUNTA}</i>Non serve registrarsi</li>
@@ -229,15 +234,19 @@ function vai(i){passo=Math.max(-1,i);salvaStato();render();window.scrollTo(0,0);
 
 function vRisultato(){
   const voci=vociLocale(),enti=ENTI.map(e=>({e,v:voci.filter(x=>x.e.id===e.id)})).filter(x=>x.v.length);
+  // v55: nel numero grande contano solo i documenti sicuri; quelli che dipendono da una condizione sono a parte
+  const sicure=voci.filter(x=>!daVerificare(x.key)),dubbie=voci.length-sicure.length;
   const top=PRIORITA.map(k=>voci.find(x=>x.key===k)).filter(Boolean).slice(0,10);
   const fatte=top.filter(x=>spunte[x.key]).length;
   const etich=DOMANDE.map(d=>d.eti&&d.eti(R)).filter(Boolean);
   return `<section class="schermo">
     <div class="ris-top">
       <div class="etic">Il risultato del controllo</div>
-      <h2>Al tuo locale servono <b>${voci.length} documenti</b> per ${enti.length} enti.</h2>
+      <h2>Al tuo locale servono <b>${sicure.length} documenti</b> per ${enti.length} enti.</h2>
+      ${dubbie?`<p>Altri ${dubbie} dipendono da come è fatto il locale: li trovi nell’elenco con la scritta «Da verificare». Chiedi al tuo consulente se ti riguardano.</p>`:''}
+      ${R.regione==='altra'?`<p class="avv-reg">Il tuo locale è fuori dal Veneto: le leggi nazionali valgono anche per te, ma alcune regole regionali dell’elenco possono essere diverse. Controllale con il tuo consulente.</p>`:''}
       ${etich.length?`<p>Calcolato per: ${esc(etich.join(', '))}.</p>`:''}
-      <div class="enti-mini">${enti.map(x=>`<span>${esc(x.e.sigla)}: ${x.v.length}</span>`).join('')}</div>
+      <div class="enti-mini">${enti.map(x=>`<span>${esc(x.e.sigla)}: ${x.v.filter(v=>!daVerificare(v.key)).length}</span>`).join('')}</div>
     </div>
     <div class="sez">
       <div class="etic">Da controllare per primi</div>
@@ -256,14 +265,14 @@ function vRisultato(){
       <div class="etic">L’elenco completo</div>
       <h3>Tutti i documenti, ente per ente</h3>
       ${enti.map(x=>`<details class="ente-box"><summary><span>${esc(x.e.nome)} <small>${esc(x.e.sigla)}</small></span><span><small>${x.v.length}</small> <span class="fr">&#8250;</span></span></summary>
-        <div class="el">${x.v.map(v=>`<div>${esc(titolo(v.it.t))}<span>${esc(v.it.n)}</span></div>`).join('')}</div></details>`).join('')}
+        <div class="el">${x.v.map(v=>`<div>${esc(titolo(v.it.t))}${daVerificare(v.key)?' <em class="dv">da verificare</em>':''}<span>${esc(v.it.n)}</span></div>`).join('')}</div></details>`).join('')}
       <div class="azioni"><button class="btn vuoto" onclick="stampa()">Stampa o salva in PDF</button><button class="btn vuoto" onclick="invia()">Invia l’elenco</button></div>
     </div>
     <div class="cta">
       <h3>Mettiti in regola, un documento alla volta.</h3>
-      <p>Entra con Google o con la tua email: le risposte di questo controllo le trovi già nell’app. Ti dico da quale documento partire, li carichi con una foto e ti avviso prima che scadano.</p>
+      <p>Entra con Google o con la tua email da questo stesso telefono: l’app riprende le risposte che hai dato qui, senza rifarle. Ti dico da quale documento partire, li carichi con una foto e ti avviso prima che scadano.</p>
       <div class="azioni"><button class="btn" onclick="allApp()">Mettiti in regola con l’app</button><a class="btn vuoto" href="app.html?esempio">Guarda un locale di esempio</a></div>
-      <p class="nota">È gratis per il lancio. Nessun vincolo.</p>
+      <p class="nota">I primi 30 giorni sono gratis, senza carta. I pagamenti non sono ancora attivi.</p>
     </div>
     <div class="nav-dom" style="margin-top:22px"><button class="link" onclick="vai(${DOMANDE.length-1})">&#8592; Cambia le risposte</button><button class="link" onclick="ricomincia()">Ricomincia da capo</button></div>
   </section>`;
@@ -274,7 +283,7 @@ function ricomincia(){R={};spunte={};vai(-1);}
 function allApp(){
   conta('app');
   try{localStorage.setItem('eir_controllo',JSON.stringify({risposte:R,data:new Date().toISOString().slice(0,10)}))}catch(e){}
-  location.href='app.html';
+  location.href='app.html?nuovo';
 }
 function testoElenco(){
   const voci=vociLocale();

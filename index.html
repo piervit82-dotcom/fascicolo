@@ -49,7 +49,7 @@ a{color:inherit}
 .btn.chiaro{background:#fff;color:var(--verde);border-color:#fff}
 
 /* barra */
-.barra{position:sticky;top:0;z-index:20;background:rgba(236,235,226,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+.barra{position:sticky;top:0;z-index:20;background:#ecebe2;border-bottom:2px solid var(--ink)}
 .barra .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
 .marchio{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
 .marchio .sp{width:30px;height:30px;background:var(--verde);display:grid;place-items:center;border-radius:2px}
@@ -323,6 +323,8 @@ footer a:hover{color:#fff}
 .ck-link b{display:block;font-size:17px;font-weight:800;color:var(--verde);letter-spacing:-.01em}
 .ck-link span{font-size:15px;color:var(--ink2);line-height:1.4}
 .ck-link i{font-style:normal;font-size:26px;color:var(--verde)}
+.vid.carica .gioca{opacity:.6;pointer-events:none}
+.link-es{color:var(--verde);font-weight:800;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -348,11 +350,10 @@ footer a:hover{color:#fff}
       <p class="scena">Sala piena, clienti che aspettano: tu devi fermarti a cercare documenti.</p>
       <p class="sol">Con EssereInRegola i documenti sono già pronti, divisi per ente. Li mostri dal telefono, da un tablet o con un link, senza correre a cercarli.</p>
       <div class="azioni">
-        <a class="btn pieno" href="app.html">Prova gratis 30 giorni</a>
-        <a class="btn vuoto" href="app.html?esempio">Guarda un locale di esempio</a>
+        <a class="btn pieno" href="app.html?nuovo">Prova gratis 30 giorni</a>
       </div>
-      <p class="sotto">30 giorni gratis, senza carta di credito. Entri con Google o con qualsiasi email. Niente da scaricare dagli store. L’esempio lo apri subito, senza registrarti.</p>
-      <a class="ck-link" href="controllo.html"><span><b>Non sai cosa ti serve?</b>Fai il controllo gratuito: 10 domande, 3 minuti, nessuno ti chiama.</span><i>&#8250;</i></a>
+      <p class="sotto">30 giorni gratis, senza carta di credito. Entri con Google o con qualsiasi email. Niente da scaricare dagli store. Le regole regionali, per ora, sono verificate per il Veneto.</p>
+      <p class="sotto">Vuoi prima vedere com’è? <a class="link-es" href="app.html?esempio">Apri un locale di esempio</a>, senza registrarti.</p>
     </div>
     <div class="hero-vis">
       <div class="telefono"><img src="img/app-controllo.jpg?v=2" alt="La Modalità controllo dell'app: per il NAS mostra solo i documenti che servono, ognuno con la sua legge" width="390" height="844"></div>
@@ -617,7 +618,7 @@ footer a:hover{color:#fff}
       <p><b>Soddisfatti o rimborsati.</b> Se dopo il primo pagamento cambi idea entro 30 giorni, ti restituiamo tutto, senza domande.</p>
     </div>
     <p class="prz-nota">I pagamenti non sono ancora attivi: fino ad allora l’app si usa senza pagare. Prima che partano te lo diciamo nell’app, almeno 30 giorni prima.</p>
-    <div class="azioni" style="margin-top:22px"><a class="btn pieno" href="app.html">Prova gratis 30 giorni</a></div>
+    <div class="azioni" style="margin-top:22px"><a class="btn pieno" href="app.html?nuovo">Prova gratis 30 giorni</a></div>
   </div>
 </section>
 
@@ -657,7 +658,7 @@ footer a:hover{color:#fff}
     <h2 class="tit">Tu pensa ai clienti. Alle carte ci pensiamo noi.</h2>
     <p class="intro">Provala gratis per 30 giorni: entri con Google o con la tua email e in pochi minuti vedi cosa manca al tuo locale.</p>
     <div class="azioni">
-      <a class="btn chiaro" href="app.html">Prova gratis 30 giorni</a>
+      <a class="btn chiaro" href="app.html?nuovo">Prova gratis 30 giorni</a>
       <a class="btn vuoto" href="controllo.html">Fai il controllo gratuito</a>
       <a class="btn vuoto" href="app.html?esempio">Guarda un locale di esempio</a>
       <a class="btn vuoto" href="https://wa.me/393475185610" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
@@ -687,8 +688,16 @@ footer a:hover{color:#fff}
 </script>
 <script>
 document.querySelectorAll('.vid').forEach(b=>{const v=b.querySelector('video');
-b.querySelector('.gioca').addEventListener('click',()=>{document.querySelectorAll('.vid video').forEach(x=>{if(x!==v)x.pause()});b.classList.add('va');v.controls=true;v.play()});
-v.addEventListener('ended',()=>{b.classList.remove('va');v.controls=false;v.load()})});
+/* v55: niente comandi grandi del telefono e niente fotogramma nero: la copertina resta finché il video non parte davvero,
+   e si salta il primo mezzo secondo di nero. Un tocco sul video lo mette in pausa, un altro lo fa ripartire. */
+const parti=()=>{document.querySelectorAll('.vid video').forEach(x=>{if(x!==v)x.pause()});b.classList.add('carica');
+  const via=()=>{if(v.currentTime<0.5)try{v.currentTime=0.5}catch(e){}v.play().catch(()=>b.classList.remove('carica'))};
+  if(v.readyState>=1)via();else{v.preload='auto';v.addEventListener('loadedmetadata',via,{once:true});v.load()}};
+b.querySelector('.gioca').addEventListener('click',parti);
+v.addEventListener('playing',()=>{b.classList.remove('carica');b.classList.add('va')});
+v.addEventListener('click',()=>{if(v.paused)v.play();else v.pause()});
+v.addEventListener('pause',()=>{if(!v.ended)b.classList.remove('va')});
+v.addEventListener('ended',()=>{b.classList.remove('va');v.currentTime=0.5})});
 </script>
 </body>
 </html>

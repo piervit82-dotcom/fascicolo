@@ -6,7 +6,7 @@ window.FBX_PROVA=async()=>{
   const salvato=localStorage.getItem('prova_user');if(salvato)user=JSON.parse(salvato);
   return{
     onUser:cb=>{cbUser=cb;setTimeout(()=>cb(user),50)},
-    entra:async()=>{user={uid:window.PROVA_UID||'u1',email:window.PROVA_EMAIL||'pier@prova.it'};localStorage.setItem('prova_user',JSON.stringify(user));cbUser(user)},
+    entra:async()=>{user={uid:window.PROVA_UID||'u1',email:window.PROVA_EMAIL||'pier@prova.it',metadata:{creationTime:window.PROVA_CREATO||'Mon, 01 Dec 2026 10:00:00 GMT'}};localStorage.setItem('prova_user',JSON.stringify(user));cbUser(user)},
     esci:async()=>{user=null;localStorage.removeItem('prova_user')},
     segnaIscritto:d=>post('/set',{uid:'iscritti',s:'tutti',id:user.uid,d}),
     leggiAVita:async em=>{const m=await fetch(U+'/all?uid=avita&s=tutti').then(r=>r.json());return m[em]||null},

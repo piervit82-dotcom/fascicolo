@@ -973,9 +973,18 @@ input[type=date],input[type=number],input[type=time],select,textarea{font-size:1
 .d-chi{font-size:13px;font-weight:700;color:var(--verde);margin-top:2px;overflow-wrap:anywhere}
 .controllo-screen .d-edit{display:none!important}
 .controllo-body .doc-row .d-name{display:block;-webkit-line-clamp:unset;overflow:visible}
+
+/* auguri di fine anno 2026 */
+.aug{text-align:center;padding:6px 4px 2px}
+.aug-segno{width:56px;height:56px;margin:0 auto 14px;background:var(--verde);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.aug-segno svg{width:28px;height:28px}
+.aug h3{font-size:22px;font-weight:900;letter-spacing:-.01em;margin-bottom:12px}
+.aug p{font-size:16px;line-height:1.5;color:var(--ink2);margin:0 0 8px}
+.aug .aug-fine{color:var(--ink);font-weight:700;margin-top:12px}
+.aug-chiudi{margin-top:18px;width:100%;min-height:48px;border:0;border-radius:2px;background:var(--verde);color:#fff;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
 </style>
 <script src="qrcode.js"></script>
-<script src="regole.js?v=55"></script>
+<script src="regole.js?v=56"></script>
 </head>
 <body>
 <!-- v37: niente più codice d'accesso, si entra con la Gmail -->
@@ -1026,7 +1035,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v55';
+const APP_VER='v56';
 /* ENTI, PROF_BLOCCHI, REGOLE: stanno in regole.js (file comune con controllo.html) */
 /* --- profilo del locale corrente --- */
 function prof(){
@@ -1318,6 +1327,46 @@ async function dopoAccesso(user){
   await caricaConsulenza(); // carica consulenti e clienti, poi ridisegna
   setTimeout(()=>{caricaLink()},4000); // pulisce da solo le copie dei link scaduti
   setTimeout(()=>{rinnovaNotifiche()},6000); // tiene viva l'iscrizione alle notifiche
+  setTimeout(()=>{provaAuguri(user)},7000); // auguri di fine anno: una volta sola, solo dal 31/12/2026 al 06/01/2027
+}
+
+/* =========================================================
+   Auguri di fine anno 2026 (ordine 11 della Sentinella)
+   Dal 31/12/2026 al 06/01/2027 compresi, ora italiana. Solo a chi era
+   iscritto prima del 31/12/2026, una volta sola: il segno sta nelle
+   impostazioni dell'account (arriva su tutti i dispositivi) e anche
+   sul dispositivo. Mai sopra un'altra finestra: se ce n'è una aperta,
+   aspetta la prossima apertura. Se qualcosa non si legge, niente.
+   ========================================================= */
+let AUG_FATTO=false;
+function oggiRoma(){
+  const ora=window.EIR_ORA?new Date(window.EIR_ORA):new Date(); // EIR_ORA serve solo alle prove
+  const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(ora).forEach(x=>p[x.type]=x.value);
+  return p.year+'-'+p.month+'-'+p.day;
+}
+function provaAuguri(user){
+  try{
+    if(AUG_FATTO||VISTA||ESEMPIO||!SY.uid||!user)return;
+    AUG_FATTO=true; // una prova per ogni apertura dell'app
+    const g=oggiRoma();
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(g)||g<'2026-12-31'||g>'2027-01-06')return;
+    const dal=Date.parse((user.metadata&&user.metadata.creationTime)||'');
+    if(!dal||dal>=Date.UTC(2026,11,30,23,0,0))return; // iscritto dal 31/12/2026 (ora italiana) in poi: niente
+    const kl='eir_auguri2026_'+SY.uid;
+    if(S.auguri2026||localStorage.getItem(kl))return;
+    if(vuoleAccesso()||!S.discOk||(S.pin&&!S.role))return;
+    const ly=$('#layer');
+    if(!ly||ly.innerHTML.trim()||document.getElementById('controlloScreen')||document.getElementById('visore'))return;
+    S.auguri2026=Date.now();saveSettings();
+    try{localStorage.setItem(kl,'1')}catch(e){}
+    openModal(`<div class="aug">
+      <div class="aug-segno">${SEGNO}</div>
+      <h3>Grazie per questo 2026</h3>
+      <p>So quanto lavoro c’è dietro un locale, soprattutto in questi giorni.</p>
+      <p>Grazie per la fiducia: nel 2027 ti aiuto ancora a tenere tutto in ordine.</p>
+      <p class="aug-fine">Buon anno a te e a tutta la squadra!</p>
+      <button class="aug-chiudi" onclick="closeModal()">Chiudi</button></div>`);
+  }catch(e){}
 }
 function caricaScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
 async function caricaFirebase(){
@@ -1827,7 +1876,7 @@ let S={locali:['Il mio locale'],locale:0,pin:'',screen:'home',ente:null,query:''
   loghi:[null],scadenze:[],discOk:false,lockMin:5,role:null,lastActive:Date.now(),prodotti:[],etStorico:[],etTab:'prodotti',lastBackup:null,bkDismissed:0,storMese:'',benvenutoFatto:false,listini:null,profili:[],boll:[],bollLetti:[],bollData:'',bollAgg:'2026-12-01'};
 async function loadState(){
   const st=await dbGet('settings','app');
-  if(st){S.locali=st.locali||S.locali;S.pin=st.pin||'';S.punti=st.punti||[];S.aree=st.aree||[];if(st.societa)S.societa=st.societa;if(st.loghi)S.loghi=st.loghi;if(st.scadenze)S.scadenze=st.scadenze;S.discOk=!!st.discOk;S.lockMin=(st.lockMin!==undefined?st.lockMin:5);S.prodotti=st.prodotti||[];S.etStorico=st.etStorico||[];S.operatori=st.operatori||[];S.personale=st.personale||[];S.lastBackup=st.lastBackup||null;S.benvenutoFatto=!!st.benvenutoFatto;S.profili=st.profili||[];S.boll=st.boll||[];S.bollLetti=st.bollLetti||[];S.bollData=st.bollData||'';S.bollAgg=st.bollAgg||'';S.notifOn=!!st.notifOn;S.notifOra=(st.notifOra!==undefined?st.notifOra:9);
+  if(st){S.locali=st.locali||S.locali;S.pin=st.pin||'';S.punti=st.punti||[];S.aree=st.aree||[];if(st.societa)S.societa=st.societa;if(st.loghi)S.loghi=st.loghi;if(st.scadenze)S.scadenze=st.scadenze;S.discOk=!!st.discOk;S.lockMin=(st.lockMin!==undefined?st.lockMin:5);S.prodotti=st.prodotti||[];S.etStorico=st.etStorico||[];S.operatori=st.operatori||[];S.personale=st.personale||[];S.lastBackup=st.lastBackup||null;S.benvenutoFatto=!!st.benvenutoFatto;S.auguri2026=st.auguri2026||null;S.profili=st.profili||[];S.boll=st.boll||[];S.bollLetti=st.bollLetti||[];S.bollData=st.bollData||'';S.bollAgg=st.bollAgg||'';S.notifOn=!!st.notifOn;S.notifOra=(st.notifOra!==undefined?st.notifOra:9);
     // migrazione: vecchio codice operatore unico -> un operatore generico sul primo locale
     if(st.opPin&&!S.operatori.length)S.operatori=[{id:uid(),nome:'Operatore',cognome:'',sigla:'OP',pin:st.opPin,locale:0}];}
   mergeBoll();
@@ -1864,7 +1913,7 @@ async function migrateSlots(){
   }
   if(changed)S.docs=await dbAll('docs');
 }
-const saveSettings=()=>dbPut('settings',{k:'app',locali:S.locali,pin:S.pin,punti:S.punti,aree:S.aree,societa:S.societa,loghi:S.loghi,scadenze:S.scadenze,discOk:S.discOk,operatori:S.operatori,personale:S.personale||[],lockMin:S.lockMin,prodotti:S.prodotti,etStorico:S.etStorico,lastBackup:S.lastBackup,benvenutoFatto:S.benvenutoFatto,profili:S.profili,boll:S.boll,bollLetti:S.bollLetti,bollData:S.bollData,bollAgg:S.bollAgg,notifOn:S.notifOn,notifOra:S.notifOra});
+const saveSettings=()=>dbPut('settings',{k:'app',locali:S.locali,pin:S.pin,punti:S.punti,aree:S.aree,societa:S.societa,loghi:S.loghi,scadenze:S.scadenze,discOk:S.discOk,operatori:S.operatori,personale:S.personale||[],lockMin:S.lockMin,prodotti:S.prodotti,etStorico:S.etStorico,lastBackup:S.lastBackup,benvenutoFatto:S.benvenutoFatto,profili:S.profili,boll:S.boll,bollLetti:S.bollLetti,bollData:S.bollData,bollAgg:S.bollAgg,notifOn:S.notifOn,notifOra:S.notifOra,auguri2026:S.auguri2026||null});
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);

@@ -242,3 +242,22 @@ Testo esatto, senza emoji:
 - Se la data o il segno non si leggono, non mostrare niente: gli auguri non devono mai bloccare l'app.
 
 Prove: 30/12, 31/12, 06/01, 07/01; seconda apertura; iscrizione nuova; 390, 360 e 1440 px. Rilancia tutte le prove dell'app. Nella risposta: foto e link dell'anteprima.
+
+## Ordine 12 — 30/12/2026 — Prezzi e dati dopo la prova
+
+**Decisione del titolare alla Sentinella, 30/12/2026 ore 17:16. Da preparare: il «pubblica» NON c'è.**
+
+### Prezzi: IVA esclusa
+Confermato dal titolare: i prezzi di questa app sono senza IVA. Va scritto accanto a **ogni** prezzo: sito, iscrizione, app, mail, bozza dei Termini. Le cifre non cambiano. Controlla e correggi dove manca.
+
+### Dati dopo la prova: 6 mesi
+Decisione del titolare: se la prova finisce e la persona non si abbona, i suoi dati restano **6 mesi dalla fine della prova**, poi si cancellano.
+
+1. **Prima il meccanismo, poi la scritta.** Oggi nessuna cancellazione parte da sola. Sito, informativa, mail e app dicono «6 mesi» solo quando funziona davvero: i testi escono insieme al meccanismo.
+2. **Avvisi prima,** per mail e dentro l'app, 30 e 7 giorni prima, con parole tranquille, il modo per scaricare una copia dei dati e quello per abbonarsi. Se la mail di avviso non è partita, non si cancella.
+3. **Chi si abbona ferma il conto.** Non si toccano mai: chi paga, chi ha «A vita», i conti del titolare, chi è ancora in prova.
+4. **Chi è già iscritto** ha letto che i dati non si cancellano: per lui i 6 mesi partono dal giorno in cui riceve l'avviso della novità, mai prima.
+5. **La cancellazione non torna indietro.** Prepara prima una prova a vuoto, che elenca chi verrebbe cancellato senza cancellare niente. L'accensione vera è un «pubblica» a parte del titolare. Restano solo i dati che la legge obbliga a tenere. Scrivi quanto durano davvero le copie di sicurezza.
+6. Aggiorna la bozza dei Termini con i 6 mesi. Elenca ogni frase di oggi che dice il contrario.
+
+Deposito pubblico: niente dati di persone nelle prove o nelle risposte. `condizioni.html` non si pubblica cambiata senza il «pubblica» del titolare.

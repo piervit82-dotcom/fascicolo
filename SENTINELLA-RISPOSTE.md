@@ -112,3 +112,15 @@ Il titolare ha chiesto un controllo completo su smartphone, iPad e Mac. Fatto co
 
 ## 29/12/2026 ore 20:20 — v54 pubblicata
 Pubblicata su «si» del titolare. Pubblicazione automatica riuscita, sul sito vivo risponde la v54. Restano in attesa del titolare: regole del database per Banco e «A vita», mail di benvenuto (password di info@), prove dal vivo su telefono (iscrizione con email, notifiche, link per l'ispettore).
+
+## 30/12/2026 ore 12:35 — v55 pronta in anteprima, NON pubblicata
+Lavoro sul piano «cosa fare prima della prova a La Fornace», punti P0 dei 13 difetti. Fatti sul ramo difetti-3012:
+- i documenti si aprono dentro l’app (prima su iPhone non si apriva niente); ricerca anche in Documenti e nelle pagine degli enti;
+- «Prova gratis 30 giorni» porta alla creazione dell’account, con «30 giorni gratis, senza carta», pagamenti non attivi e avviso Veneto;
+- intestazione del sito opaca; in cima al sito una sola azione forte; video senza fotogramma nero e senza i comandi grandi del telefono;
+- nome della persona sempre intero negli attestati (controllo e scadenze); niente matite nella Modalità controllo; stesso ingresso alla Modalità controllo da Home e dall’ente;
+- controllo gratuito: domanda sulla regione, nel numero grande solo i documenti sicuri (quelli condizionati a parte, «da verificare»), frasi non più contraddittorie, tolto «gratis per il lancio»;
+- registri: niente più cancellazioni, si annulla e la riga resta barrata con data, ora e chi; orari di esempio realistici;
+- conteggi spiegati in Home e in Documenti; refuso «1 non ti riguardano».
+Il difetto «Bentornato» non l’ho trovato nei file dell’app né del sito: chiesto al titolare.
+Controlli: giro completo senza errori, 138 schermate su 6 schermi senza problemi, sito senza uscite dal bordo. In attesa del «pubblica» del titolare.

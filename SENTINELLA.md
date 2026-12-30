@@ -221,3 +221,24 @@ Il titolare ha visto in un'altra app una schermata di accettazione fatta bene. S
 Aggiungi alla bozza il testo della schermata e un'immagine a 390 px con spazi vuoti al posto dei dati del soggetto. Non mettere niente nel sito o nell'app, nemmeno nascosto.
 
 Deposito pubblico: niente nomi, partita IVA, indirizzi o mail personali.
+
+## Ordine 11 — 30/12/2026 — Auguri di fine anno dentro l'app
+
+**Testo approvato dal titolare il 30/12/2026 alle 16:56, da preparare in anteprima. Il «pubblica» NON c'è.**
+
+**Fallo per primo, su un ramo a parte che parte da `main`:** deve poter uscire da solo, senza portarsi dietro le altre correzioni ancora da approvare. Poi passa agli altri ordini.
+
+Testo esatto, senza emoji:
+> **Grazie per questo 2026**
+> So quanto lavoro c'è dietro un locale, soprattutto in questi giorni.
+> Grazie per la fiducia: nel 2027 ti aiuto ancora a tenere tutto in ordine.
+> Buon anno a te e a tutta la squadra!
+
+- **Quando:** dal 31/12/2026 al 06/01/2027 compresi, ora italiana. Dal 07/01 non compare più, da solo.
+- **Una volta sola per persona,** anche se usa telefono e computer: se il segno si può salvare nell'account senza toccare le regole del database, lì; altrimenti sul dispositivo, e dillo nella risposta.
+- **Dopo l'accesso,** mai sopra accesso, iscrizione, privacy, prima guida o altri avvisi: se c'è già una finestra aperta, aspetta la prossima apertura.
+- **Solo a chi usava già l'app prima del 31/12/2026.** Chi si iscrive in quei giorni non lo vede.
+- Riquadro con la grafica dell'app, si chiude con un tocco («Chiudi») o toccando fuori. Nessuna notifica e nessuna mail.
+- Se la data o il segno non si leggono, non mostrare niente: gli auguri non devono mai bloccare l'app.
+
+Prove: 30/12, 31/12, 06/01, 07/01; seconda apertura; iscrizione nuova; 390, 360 e 1440 px. Rilancia tutte le prove dell'app. Nella risposta: foto e link dell'anteprima.

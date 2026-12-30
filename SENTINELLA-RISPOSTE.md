@@ -133,3 +133,9 @@ Il titolare ha detto «sì» alle 12:30. Pubblicata su main, CNAME non toccato. 
 2. La prova a La Fornace si potrà citare, ma senza nomi.
 3. Chi controlla gli elenchi dei documenti: ancora da decidere.
 4. Chi fa le fatture: ancora da decidere. Finché non è deciso i pagamenti restano spenti, come già scritto sul sito.
+
+## 30/12/2026 ore 17:05 — Ordine 9 eseguito: bozza dei Termini
+Scritta in bozze/termini-essereinregola.md su questo ramo. Non è nel sito, nessun link, condizioni.html e privacy.html non toccate, CNAME non toccato, pagamenti spenti. Nella bozza nessun nome, partita IVA, indirizzo o mail personale.
+Spazi vuoti: soggetto, sede, P.IVA, anno del ©, orari assistenza, cosa succede dopo la prova, metodo di pagamento, chi fattura, punto dell’app per disdire, rimborso annuale, clausole da approvare a parte e recesso (avvocato), frequenza delle copie sul server, limite di responsabilità (avvocato), foro per le attività, testo dell’accordo art. 28 (avvocato).
+Da segnalare: 1) oggi condizioni.html e privacy.html riportano il nome del titolare, in contrasto con la sua regola di non comparire sui siti; 2) i dati dei dipendenti comprendono le idoneità sanitarie, dati sulla salute (art. 9); 3) il controllo automatico degli avvisi su GitHub legge anche il nome dei documenti, che può contenere il nome di un dipendente, mentre la privacy dice solo «date di scadenza»; 4) allo scadere della prova l’app oggi non blocca niente; 5) nell’app non esistono disdetta né cancellazione dell’account, solo via mail.
+Domande per il titolare: sono in fondo alla bozza (10).

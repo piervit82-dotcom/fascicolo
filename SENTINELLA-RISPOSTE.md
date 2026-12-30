@@ -127,3 +127,9 @@ Controlli: giro completo senza errori, 138 schermate su 6 schermi senza problemi
 
 ## 30/12/2026 ore 12:40 — v55 pubblicata
 Il titolare ha detto «sì» alle 12:30. Pubblicata su main, CNAME non toccato. Verificato dal vivo su essereinregola.it: app v55, cache inregola-v55, «Prova gratis» porta alla creazione dell’account, documenti aperti dentro l’app.
+
+## 30/12/2026 ore 12:45 — Decisioni del titolare sul piano
+1. Il suo nome resta fuori dal sito di vendita (solo nelle Condizioni d’uso).
+2. La prova a La Fornace si potrà citare, ma senza nomi.
+3. Chi controlla gli elenchi dei documenti: ancora da decidere.
+4. Chi fa le fatture: ancora da decidere. Finché non è deciso i pagamenti restano spenti, come già scritto sul sito.

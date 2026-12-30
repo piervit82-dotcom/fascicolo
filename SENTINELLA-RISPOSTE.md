@@ -124,3 +124,6 @@ Lavoro sul piano «cosa fare prima della prova a La Fornace», punti P0 dei 13 d
 - conteggi spiegati in Home e in Documenti; refuso «1 non ti riguardano».
 Il difetto «Bentornato» non l’ho trovato nei file dell’app né del sito: chiesto al titolare.
 Controlli: giro completo senza errori, 138 schermate su 6 schermi senza problemi, sito senza uscite dal bordo. In attesa del «pubblica» del titolare.
+
+## 30/12/2026 ore 12:40 — v55 pubblicata
+Il titolare ha detto «sì» alle 12:30. Pubblicata su main, CNAME non toccato. Verificato dal vivo su essereinregola.it: app v55, cache inregola-v55, «Prova gratis» porta alla creazione dell’account, documenti aperti dentro l’app.

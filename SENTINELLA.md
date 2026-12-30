@@ -149,3 +149,56 @@ Il resto del testo approvato non cambia. Se la frase compare anche nell'anteprim
 **Ok del titolare il 29/12/2026 alle 19:21 a preparare. Il «pubblica» NON c'è: prima l'anteprima.**
 
 Nel sito (`index.html`), a 360 px di larghezza, «Accedi» in alto arriva a 376 px ed esce dal bordo. A 390 px va bene. Sistemalo e controlla a 390, 360 e 320 px anche le altre pagine del sito, più il computer. `CNAME` non si tocca. Poi scrivi la risposta e di' al titolare dove vedere l'anteprima.
+
+## Ordine 9 — 30/12/2026 — Bozza dei Termini, da non pubblicare
+
+La Sentinella ha provato la v55 online: 21 schermate a 390, 360 e 1440 px e controllo gratuito fino in fondo, nessun errore. Niente da correggere.
+
+**Ok del titolare il 30/12/2026 alle 15:20 a preparare. Il «pubblica» NON c'è.**
+
+Regole valide da subito, finché il titolare non dà i dati veri:
+- sui siti niente nome di una società futura e niente incassi a suo nome;
+- nella privacy il titolare è chi tratta davvero i dati adesso: il testo di oggi non si cambia senza il suo ok;
+- niente mail di altri progetti: solo info@ e assistenza@ del dominio dell'app.
+
+Cosa fare: scrivi la bozza dei Termini di questa app nel ramo `sentinella`, file `bozze/termini-essereinregola.md`, partendo dal modello. Compila solo quello che si ricava dal codice e dal sito di oggi. Non metterla nel sito, nemmeno nascosta, e non aggiungere link che portano a pagine vuote. Nella risposta elenca gli spazi rimasti vuoti e le domande per il titolare.
+
+Attenzione: questo deposito è pubblico. Nella bozza restano gli spazi vuoti: niente nomi, partita IVA, indirizzi o mail personali. `CNAME` non si tocca. Esiste già `condizioni.html`: non cambiarla, scrivi nella bozza cosa ha di diverso dal modello. I pagamenti restano spenti.
+
+**Recesso, per questa app:** si vende ad attività, quindi il recesso dei consumatori di norma non si applica. L'avvocato conferma e dice quali clausole vanno approvate a parte.
+**Accordo sui dati:** i dati dei dipendenti e dei fornitori sono del locale, l'app li tratta per suo conto. Serve un accordo sul trattamento dei dati (art. 28 GDPR). Prepara solo l'elenco vero: quali dati, per cosa, dove stanno, quali fornitori li toccano. Il testo lo scrive l'avvocato.
+
+### Il modello corretto
+Spazi vuoti fra parentesi quadre: li riempie il titolare, non inventare niente. Non è un testo definitivo: prima di uscire lo controllano avvocato e commercialista.
+
+**Riga in fondo al sito**
+> [Nome app] è un servizio di [soggetto], [sede], P.IVA [………]. © [anno] [soggetto]. Tutti i diritti riservati.
+
+Accanto: Privacy · Termini e condizioni · Contatti. «[soggetto]» può diventare una società oppure una partita IVA individuale: REA, capitale sociale e PEC solo se servono.
+
+**Inizio dell'informativa privacy**
+> Titolare del trattamento è [soggetto], [sede], P.IVA [………]. Per domande sui tuoi dati o per esercitare i tuoi diritti scrivi a info@[dominio]. Ti rispondiamo entro 30 giorni.
+
+Poi, con i dati veri dell'app: categorie di dati, finalità e base giuridica, fornitori per nome (dove sta tutto, mail, intelligenza artificiale e dove elabora), tempi per ogni categoria, diritti, reclamo al Garante, cosa resta salvato nel browser.
+
+**Termini e condizioni**
+1. **Chi siamo.** [Nome app] è un servizio di [soggetto], [sede], P.IVA [………]. Assistenza: assistenza@[dominio], [orari].
+2. **Cosa fa.** Solo funzioni già attive, in parole semplici. Aiuta a [………], non sostituisce [professionista]: le decisioni restano tue.
+3. **Prova gratuita.** 30 giorni, senza carta. Alla fine non parte nessun addebito e la prova non diventa da sola un abbonamento. [Cosa resta possibile fare e cosa succede ai dati: com'è davvero oggi nel codice. Un termine di cancellazione solo se il titolare lo decide.]
+4. **Prezzo.** [… € al mese oppure … € all'anno], IVA [inclusa / esclusa]. Se il prezzo cambia ti avvisiamo almeno 30 giorni prima: vale dal rinnovo successivo.
+5. **Pagamento e rinnovo.** Pagamento con [………]. L'abbonamento parte solo quando lo attivi tu. Da quel momento si rinnova da solo finché non disdici. Fattura a ogni pagamento.
+6. **Disdetta.** Quando vuoi, da [punto dell'app] o scrivendo ad assistenza@[dominio]. Resta attivo fino alla fine del periodo pagato. [Annuale: se e come si rimborsa.]
+7. **Recesso.** [Vedi le note per questa app.]
+8. **I tuoi dati.** Restano tuoi. Li usiamo solo per il servizio e l'assistenza. Li esporti da [………], cancelli l'account da [………] [solo se esiste davvero].
+9. **Uso corretto.** Non caricare dati di altri senza averne il diritto. Custodisci le tue credenziali. Possiamo sospendere chi usa il servizio in modo illecito.
+10. **Disponibilità e responsabilità.** Copie di sicurezza [frequenza vera]. Non garantiamo l'assenza totale di interruzioni o errori. [Limite di responsabilità: lo scrive l'avvocato.] Nessun limite per dolo o colpa grave.
+11. **Modifiche.** Avviso almeno 30 giorni prima: se non sei d'accordo puoi disdire prima.
+12. **Legge e foro.** Legge italiana. Per i consumatori il foro di residenza o domicilio. Per le attività [città].
+
+**Frase prima del pulsante di iscrizione alla prova**
+> Con «[testo del pulsante]» accetti i Termini e condizioni e dichiari di aver letto l'Informativa privacy. La prova dura 30 giorni, senza carta: alla fine non paghi niente se non scegli tu di abbonarti.
+
+**Frase prima del pulsante di pagamento** (separata dalla prima)
+> L'abbonamento costa [… € al mese / all'anno], IVA [………]. Si rinnova da solo finché non disdici.
+
+Il pulsante deve dire chiaro che si paga, per esempio «Abbonati e paga».

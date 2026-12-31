@@ -158,3 +158,35 @@ Copie di sicurezza: sul server non risultano copie programmate (da verificare in
 
 ## 31/12/2026 ore 04:30 — «+ IVA» pubblicata
 Su richiesta della Sentinella (04:24, delega del titolare delle 04:21): ramo iva-esclusa portato su main, solo index.html cambiato, CNAME non toccato. Pubblicazione automatica riuscita. Nota: la delega delle 04:21 non risulta ancora scritta in SENTINELLA.md; conviene scriverla lì, così resta traccia. I 6 mesi restano fermi finché non si può pagare.
+
+## 31/12/2026 ore 15:10 — Ordine 13 pronto in anteprima, NON pubblicato
+**Ramo `allergeni-piatti`**, partito da main (v56 + «+ IVA»), versione v57. Due salvataggi separati: (1) la scheda Allergeni; (2) la correzione della voce di oggi. Si possono pubblicare insieme o solo il primo. CNAME non toccato. Nessuna regola nuova della banca dati: la tabella sta nelle impostazioni dell'account, come il Listino, una per locale.
+
+**Cosa c'è**
+- «Da esporre» ha la quarta scheda **Allergeni**. Piatti scritti a mano o presi dal Listino (il Listino non cambia). Nome inglese facoltativo. Ricerca, modifica, «Togli il piatto».
+- I 14 allergeni dell'allegato II, in italiano e in inglese, con i nomi del testo ufficiale. Per ognuno: No, «● Contiene», «△ Può contenere» (segno diverso, non solo colore, anche in stampa). Per glutine e frutta a guscio si sceglie quali, ed è obbligatorio.
+- «Nessuno dei 14» solo se scelto apposta: un piatto senza scelte non si salva. Un piatto non salvato resta «Da completare»; un piatto copiato da un altro locale resta «Da ricontrollare». In stampa, per il cliente e nell'invio questi compaiono con «Informazioni in aggiornamento: chiedi al personale», mai come senza allergeni. L'app dice quanti piatti non sono pronti e quali (segnati in giallo).
+- Ogni modifica aggiorna la data del piatto; la tabella porta la data dell'ultima modifica.
+- Stampa in italiano e in inglese: A4 orizzontale, logo, locale, ragione sociale, data, legenda, chi dà le informazioni; l'intestazione si ripete su ogni pagina. «Invia» manda il testo (WhatsApp, mail…). «Mostra al cliente»: a tutto schermo, con IT/EN, senza il resto dell'app.
+- Modalità controllo NAS e ULSS: sotto la voce degli allergeni, la tabella in sola lettura con data e piatti da completare. Se è vuota lo dice con calma. Non segna niente come a posto: la voce resta legata al documento come oggi.
+- Copia fra locali della stessa attività, con «Da ricontrollare». Chi entra come operatore vede la tabella ma non la modifica (come chiesto: «chi non può modificare…»). Nota: oggi l'operatore può modificare il Listino; non l'ho toccato perché non richiesto.
+- Spiegazione passo per passo dentro la scheda, con l'invito a leggere le etichette degli ingredienti.
+- Il locale di esempio ha 5 piatti inventati, uno da completare. Niente codice QR, niente intelligenza artificiale.
+- Prima di costruire ho guardato la tabella della Food Standards Agency (piatti per righe, 14 allergeni per colonne) e le tabelle di catene come McDonald's e Autogrill (segni «contiene» e «può contenere», data di stampa). In più: stato «Da completare», «Nessuno dei 14» esplicito, «quali» per glutine e frutta a guscio, vista cliente bilingue.
+
+**Prove, tutte superate (22)**: piatto senza scelte; glutine senza «quali»; contiene e può contenere insieme; «Nessuno dei 14»; voci dal Listino «Da completare» e Listino invariato; modifica aggiorna la data; stampa con «chiedi al personale»; due locali separati; copia «Da ricontrollare» e non pronta in stampa finché non si salva; controllo NAS con tabella vuota e piena, senza modifiche; operatore in sola lettura; chiusura e riapertura; salvataggio senza rete; 60 piatti in stampa (4 pagine, intestazione su tutte e 4); nessun errore. Schermi 375, 390, 412, 820, 1180, 1440 px: niente esce dal bordo. Prova completa dell'app senza errori; controllo delle 138 schermate solito: 0 problemi.
+
+**File** in `anteprime/ordine-13/` su questo ramo: foto iPhone (scheda, piatto, cliente, controllo), Android, computer; PDF di esempio con 60 piatti inventati in italiano e in inglese.
+**Link dell'anteprima: non c'è.** Il sito si aggiorna solo da main; per vederla dal vivo serve il «pubblica».
+
+**Fonti ufficiali: cosa ho verificato e cosa no**
+- **Normattiva: non raggiungibile.** Tutte le pagine del D.Lgs 231/2017 (atto, art. 19, art. 23) rispondono «Errore nel caricamento delle informazioni». Non ho potuto leggere il testo vigente lì.
+- **EUR-Lex, Reg. UE 1169/2011 consolidato:** verificati i 14 allergeni dell'allegato II in italiano e in inglese (nomi usati nell'app) e l'art. 44 par. 1 (indicazione degli allergeni obbligatoria anche per i non preimballati).
+- **D.Lgs 231/2017, testo originale della Gazzetta Ufficiale** (copia pubblicata dalla Camera di commercio di Verona): art. 19 c. 8 (allergeni indicati prima di servire, riconducibili a ogni piatto, su menu, registro, cartello o sistema digitale con anche la forma scritta; in alternativa un avviso che rinvia al personale, che deve avere la documentazione scritta facilmente reperibile); art. 23 c. 2 (3.000-24.000 €) e c. 3 (1.000-8.000 €, 500-4.000 € se solo formale).
+- **Legge 75/2026** (testo pubblicato dalla Procura generale di Perugia, «vigente al 29/05/2026», GU n. 110 del 14/05/2026): cambia gli importi degli artt. 3, 8, 9 e 13 del D.Lgs 231/2017 e aggiunge l'art. 7-bis; **l'art. 23 non lo modifica**. Quindi gli importi della voce allergeni restano quelli.
+- Non verificato: eventuali modifiche all'art. 19 c. 8 fatte da altre leggi dopo il 2018. Senza Normattiva non posso escluderle. Per questo la correzione della voce («va resa disponibile prima di servire il piatto…») è in un salvataggio a parte: decide la Sentinella se pubblicarla ora o dopo un controllo su Normattiva quando torna a funzionare. Nella scheda nuova non ho scritto importi di multe.
+
+**Altre voci dell'app con importi cambiati dalla legge 75/2026 (solo elenco, niente corretto)**
+1. NAS · Tracciabilità fornitori: l'app dice «da 750 a 4.500 €» (D.Lgs 190/2006 art. 2). La legge 75/2026, art. 8, sostituisce l'art. 2: da 6.000 a 48.000 €, oppure il 3% del fatturato se più alto, fino a 150.000 €; per le violazioni solo formali 15 giorni per mettersi in regola. Da correggere dopo conferma su Normattiva.
+2. NAS · Congelati/abbattimento: cita il Codice penale artt. 56 e 515. La legge 75/2026 cambia il titolo VIII del Codice penale (abroga gli artt. 516 e 517-bis, aggiunge nuovi articoli). Non ho potuto verificare se l'art. 515 sia cambiato: da controllare.
+3. Le altre voci che citano il D.Lgs 231/2017 (allergeni, schede tecniche) usano l'art. 23, che non cambia.

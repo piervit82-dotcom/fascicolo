@@ -982,9 +982,67 @@ input[type=date],input[type=number],input[type=time],select,textarea{font-size:1
 .aug p{font-size:16px;line-height:1.5;color:var(--ink2);margin:0 0 8px}
 .aug .aug-fine{color:var(--ink);font-weight:700;margin-top:12px}
 .aug-chiudi{margin-top:18px;width:100%;min-height:48px;border:0;border-radius:2px;background:var(--verde);color:#fff;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
+
+/* v57 tabella allergeni */
+.al-guida{background:var(--card);border:1px solid var(--line2);padding:12px 14px;margin-bottom:12px}
+.al-guida summary{font-weight:800;font-size:15px;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.al-guida ol{margin:10px 0 8px 20px;font-size:14px;line-height:1.5}.al-guida li{margin-bottom:6px}
+.al-guida p{font-size:13.5px;color:var(--ink2);line-height:1.5;background:#fff4d6;padding:8px 10px;border-left:3px solid #b8860b}
+.al-stato{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:4px 0 12px}
+.al-stato .v{color:#8a5a00}.al-stato .r{color:#8a5a00}.al-stato .d{color:var(--ink2)}
+.al-azioni{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.al-azioni .sm-btn{min-height:44px;padding:0 14px;font-size:14px}
+.al-sola{font-size:13.5px;color:var(--ink2);background:var(--card);padding:10px 12px;margin-bottom:12px}
+.al-cerca,.al-inp{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--line2);border-radius:2px;background:#fff;font-family:inherit;margin-bottom:10px}
+.al-vuota{font-size:14px;color:var(--ink2);padding:18px 12px;background:var(--card);text-align:center}
+.al-piatto{background:var(--card);border:1px solid var(--line2);border-left:4px solid var(--verde);padding:11px 12px;margin-bottom:8px}
+.al-piatto.st-vuoto,.al-piatto.st-ric{border-left-color:#b8860b}
+.al-pt{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.al-pt b{font-size:15.5px;display:block;overflow-wrap:anywhere}.al-pt span{font-size:13px;color:var(--ink2);display:block}
+.al-pt .sm-btn{flex:none;min-height:40px;padding:0 14px}
+.al-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.al-chip{font-size:12.5px;padding:3px 8px;border:1px solid var(--line2);background:#fff;line-height:1.35}
+.al-chip.c{border-color:#1c1c1a;font-weight:700}.al-chip.c b{font-size:13px}
+.al-chip.p{border-style:dashed}.al-chip i{font-style:normal;font-weight:400;color:var(--ink2)}
+.al-chip.nessuno{border-color:var(--verde);color:var(--verde);font-weight:700}
+.al-badge{font-size:12.5px;font-weight:700;padding:3px 8px;background:#fff4d6;color:#7a4b00}
+.al-mod{font-size:12px;color:var(--ink2);margin-top:6px}
+.al-nota{font-size:13.5px;color:#6b4500;background:#fff4d6;padding:9px 11px;margin-top:10px;line-height:1.45}
+.al-fine{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.al-fine .btn{min-height:48px;width:100%}
+.al-scheda h3{font-size:20px;font-weight:900;margin-bottom:10px;overflow-wrap:anywhere}
+.al-lab{display:block;font-size:13px;font-weight:700;margin:6px 0 4px}.al-lab i{font-weight:400;color:var(--ink2);font-style:normal}
+.al-etich{font-size:13px;color:#6b4500;margin:4px 0 10px}
+.al-avviso{font-size:13.5px;background:#fff4d6;padding:9px 11px;margin-bottom:10px}
+.al-nessuno{width:100%;min-height:46px;border:2px solid var(--verde);background:#fff;color:var(--verde);font-weight:800;font-size:15px;font-family:inherit;margin-bottom:10px;cursor:pointer}
+.al-nessuno.on{background:var(--verde);color:#fff}
+.al-riga{border-top:1px solid var(--line2);padding:10px 0}.al-riga.spenta{opacity:.45}
+.al-nome{display:flex;gap:10px;align-items:flex-start;margin-bottom:7px}
+.al-num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.al-nome b{display:block;font-size:14.5px}.al-nome div span{display:block;font-size:12.5px;color:var(--ink2)}
+.al-tre{display:grid;grid-template-columns:.7fr 1fr 1.25fr;gap:5px}
+.al-tre button{min-height:42px;border:1.5px solid var(--line2);background:#fff;font-size:13.5px;font-family:inherit;color:var(--ink);cursor:pointer;padding:0 4px}
+.al-tre button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.al-tre button.c.on{background:#1c1c1a}.al-tre button.p.on{background:#5c4a1a;border-style:dashed;border-color:#5c4a1a}
+.al-sub{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;align-items:center}.al-sub span{font-size:12.5px;font-weight:700;margin-right:2px}
+.al-sub button{min-height:36px;border:1.5px solid var(--line2);background:#fff;font-size:12.5px;font-family:inherit;padding:0 9px;cursor:pointer}
+.al-sub button.on{background:var(--verde);color:#fff;border-color:var(--verde)}
+.al-err{color:#8a2a1e;font-size:14px;font-weight:700;margin-top:10px}
+.al-cat{margin-bottom:10px}.al-cat>b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 4px}
+.al-ck{display:flex;gap:8px;align-items:center;font-size:15px;min-height:40px}.al-ck input{width:22px;height:22px}.al-ck.gia{color:var(--ink2)}.al-ck i{font-size:12px;font-style:normal}
+.al-cliente{position:fixed;inset:0;z-index:300;background:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.alc-testa{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:3px solid var(--verde)}
+.alc-testa>div:first-child{flex:1;min-width:0}.alc-testa b{display:block;font-size:18px;color:var(--verde)}.alc-testa span{font-size:13px;color:var(--ink2)}
+.alc-lingua{display:flex}.alc-lingua button{min-height:42px;min-width:44px;border:1.5px solid var(--verde);background:#fff;color:var(--verde);font-weight:800;font-family:inherit}.alc-lingua button.on{background:var(--verde);color:#fff}
+.alc-chiudi{min-height:44px;padding:0 16px;border:0;background:var(--ink);color:#fff;font-weight:800;font-size:15px;font-family:inherit}
+.alc-corpo{flex:1;overflow:auto;padding:14px 16px calc(20px + env(safe-area-inset-bottom));max-width:820px;width:100%;margin:0 auto}
+.alc-leg{font-size:15px;margin-bottom:10px}.alc-p{padding:12px 0;border-bottom:1px solid #ddd}.alc-p h3{font-size:19px;margin-bottom:4px}.alc-p p{font-size:16.5px;line-height:1.5}
+.alc-piede{font-size:15px;margin-top:14px;color:var(--ink2)}
+.ci-al{margin-top:8px;padding:10px 12px;background:rgba(255,255,255,.06);border:1px solid var(--line2)}
+.ci-al p{font-size:13.5px;margin:4px 0}.ci-al summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.ci-alp{padding:6px 0;border-top:1px solid var(--line2);font-size:13.5px}.ci-alp b{display:block}
+@media(min-width:900px){.al-fine{grid-template-columns:repeat(4,1fr)}}
 </style>
 <script src="qrcode.js"></script>
-<script src="regole.js?v=56"></script>
+<script src="regole.js?v=57"></script>
 </head>
 <body>
 <!-- v37: niente più codice d'accesso, si entra con la Gmail -->
@@ -1035,7 +1093,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v56';
+const APP_VER='v57';
 /* ENTI, PROF_BLOCCHI, REGOLE: stanno in regole.js (file comune con controllo.html) */
 /* --- profilo del locale corrente --- */
 function prof(){
@@ -1891,6 +1949,8 @@ async function loadState(){
   if(stC&&stC.v)S.cassette=stC.v;
   const stL=await dbGet('settings','listini');
   if(stL&&stL.v)S.listini=stL.v;
+  const stA=await dbGet('settings','allergeni');
+  S.allergeni=(stA&&stA.v)||{};
   S.docs=await dbAll('docs');
   await migrateSlots();
   S.logs=await dbAll('logs');
@@ -2701,7 +2761,8 @@ function startControllo(eid){
         <div class="ci-norma">${esc(it.n)}</div>
         ${l.map(docRow).join('')}
         ${eid==='nas'&&(it.id==='temperature'||it.id==='pulizie')?`<button class="link-btn" onclick="document.getElementById('controlloScreen').remove();go('registri')">Apri il registro digitale compilabile</button>`:''}
-        ${eid==='itl'&&it.id==='cassetta-ps'?cassettaRigaControllo():''}</div>`;}).join('')}
+        ${eid==='itl'&&it.id==='cassetta-ps'?cassettaRigaControllo():''}
+        ${eid==='nas'&&it.id==='allergeni'?allergeniRigaControllo():''}</div>`;}).join('')}
     ${eid==='itl'?controlloPersonale():''}
     ${extra.length?`<div class="sec-label">Altri documenti</div>${extra.map(docRow).join('')}`:''}
     <button class="isp-btn" onclick="chiediIspettore(['${eid}'])">Lascia il telefono all’ispettore</button>
@@ -3525,6 +3586,328 @@ function rinnovaScad(sid){
   saveSettings();render();toast('Rinnovata: prossima scadenza '+fmtDate(s.data));
 }
 
+
+/* =========================================================
+   v57 — TABELLA ALLERGENI DEI PIATTI (ordine 13)
+   Ogni locale ha la sua tabella: S.allergeni[locale].
+   I 14 allergeni sono quelli dell'allegato II del Reg. UE
+   1169/2011, nomi presi dal testo ufficiale (EUR-Lex, italiano
+   e inglese). Per ogni piatto: niente, Contiene, Può contenere.
+   Un piatto conta come pronto solo quando chi cucina lo ha
+   salvato guardando tutti i 14: altrimenti resta «Da completare»
+   e in stampa non risulta mai senza allergeni.
+   Niente intelligenza artificiale: li conferma chi cucina.
+   ========================================================= */
+const ALL14=[
+  {k:'glutine',it:'Cereali contenenti glutine',en:'Cereals containing gluten',bi:'Glutine',be:'Gluten',
+    sub:[['grano','grano (compresi farro e khorasan)','wheat (including spelt and khorasan)','grano','wheat'],['segale','segale','rye'],['orzo','orzo','barley'],['avena','avena','oats']]},
+  {k:'crostacei',it:'Crostacei',en:'Crustaceans',bi:'Crostacei',be:'Crustaceans'},
+  {k:'uova',it:'Uova',en:'Eggs',bi:'Uova',be:'Eggs'},
+  {k:'pesce',it:'Pesce',en:'Fish',bi:'Pesce',be:'Fish'},
+  {k:'arachidi',it:'Arachidi',en:'Peanuts',bi:'Arachidi',be:'Peanuts'},
+  {k:'soia',it:'Soia',en:'Soybeans',bi:'Soia',be:'Soy'},
+  {k:'latte',it:'Latte (compreso il lattosio)',en:'Milk (including lactose)',bi:'Latte',be:'Milk'},
+  {k:'guscio',it:'Frutta a guscio',en:'Nuts',bi:'Frutta a guscio',be:'Nuts',
+    sub:[['mandorle','mandorle','almonds'],['nocciole','nocciole','hazelnuts'],['noci','noci','walnuts'],['acagiu','noci di acagiù','cashews'],['pecan','noci di pecan','pecan nuts'],['brasile','noci del Brasile','Brazil nuts'],['pistacchi','pistacchi','pistachio nuts'],['macadamia','noci macadamia (o del Queensland)','macadamia or Queensland nuts']]},
+  {k:'sedano',it:'Sedano',en:'Celery',bi:'Sedano',be:'Celery'},
+  {k:'senape',it:'Senape',en:'Mustard',bi:'Senape',be:'Mustard'},
+  {k:'sesamo',it:'Semi di sesamo',en:'Sesame seeds',bi:'Sesamo',be:'Sesame'},
+  {k:'solfiti',it:'Anidride solforosa e solfiti (oltre 10 mg/kg o 10 mg/l)',en:'Sulphur dioxide and sulphites (over 10 mg/kg or 10 mg/l)',bi:'Solfiti',be:'Sulphites'},
+  {k:'lupini',it:'Lupini',en:'Lupin',bi:'Lupini',be:'Lupin'},
+  {k:'molluschi',it:'Molluschi',en:'Molluscs',bi:'Molluschi',be:'Molluscs'}
+];
+const AL_SEGNO={c:'●',p:'△'};
+function alPuoModificare(){return !VISTA&&S.role!=='op'}
+function alTab(loc){
+  if(!S.allergeni)S.allergeni={};
+  const k=loc==null?S.locale:loc;
+  if(!S.allergeni[k])S.allergeni[k]={piatti:[],resp:''};
+  return S.allergeni[k];
+}
+const saveAllergeni=()=>dbPut('settings',{k:'allergeni',v:S.allergeni});
+function alStato(p){
+  if(p.ric)return 'ric';
+  if(!p.conf)return 'vuoto';
+  return 'ok';
+}
+function alConti(T){
+  const c={tot:T.piatti.length,ok:0,vuoto:0,ric:0};
+  T.piatti.forEach(p=>c[alStato(p)]++);
+  return c;
+}
+function alUltima(T){return T.piatti.reduce((m,p)=>Math.max(m,p.mod||0),0)}
+function alSubTesto(p,a,lng){
+  const s=(p.sub&&p.sub[a.k])||[];
+  if(!a.sub||!s.length)return '';
+  return a.sub.filter(x=>s.includes(x[0])).map(x=>lng==='en'?(x[4]||x[2]):(x[3]||x[1])).join(', ');
+}
+// frase leggibile degli allergeni di un piatto
+function alFrase(p,lng){
+  const en=lng==='en';
+  if(p.nessuno)return en?'None of the 14 allergens':'Nessuno dei 14 allergeni';
+  const voce=a=>{const s=alSubTesto(p,a,lng);return (en?a.be:a.bi)+(s?' ('+s+')':'')};
+  const c=ALL14.filter(a=>p.a&&p.a[a.k]==='c').map(voce),pc=ALL14.filter(a=>p.a&&p.a[a.k]==='p').map(voce);
+  const r=[];
+  if(c.length)r.push((en?'Contains: ':'Contiene: ')+c.join(', '));
+  if(pc.length)r.push((en?'May contain: ':'Può contenere: ')+pc.join(', '));
+  return r.join('. ');
+}
+function alChips(p){
+  if(alStato(p)==='vuoto')return '<span class="al-badge vuoto">Da completare</span>';
+  let h='';
+  if(p.ric)h+='<span class="al-badge ric">Da ricontrollare</span>';
+  if(p.nessuno)return h+'<span class="al-chip nessuno">Nessuno dei 14</span>';
+  ALL14.forEach(a=>{const v=p.a&&p.a[a.k];if(!v)return;const s=alSubTesto(p,a);
+    h+=`<span class="al-chip ${v}"><b>${AL_SEGNO[v]}</b> ${esc(a.bi)}${s?' <i>('+esc(s)+')</i>':''}</span>`;});
+  return h;
+}
+
+function corpoAllergeni(){
+  const T=alTab(),c=alConti(T),mod=alPuoModificare(),ult=alUltima(T);
+  const q=(S.alCerca||'').trim().toLowerCase();
+  const lista=T.piatti.filter(p=>!q||(p.n||'').toLowerCase().includes(q)||(p.en||'').toLowerCase().includes(q));
+  const altri=S.locali.map((n,i)=>({n,i})).filter(x=>x.i!==S.locale&&S.allergeni&&S.allergeni[x.i]&&S.allergeni[x.i].piatti.length);
+  const guida=`<details class="al-guida"${T.piatti.length?'':' open'}><summary>Come si usa, passo per passo</summary>
+    <ol>
+      <li>Aggiungi i piatti che servi: scrivi il nome oppure prendili dal Listino. Il nome in inglese è facoltativo.</li>
+      <li>Apri un piatto e guarda i 14 allergeni uno per uno. Per ognuno scegli: niente, «Contiene» oppure «Può contenere».</li>
+      <li>Per i cereali con glutine e per la frutta a guscio indica anche quali.</li>
+      <li>Se il piatto non ha nessuno dei 14, scegli «Nessuno dei 14»: non lo deduco mai da solo.</li>
+      <li>Salva. Il piatto è pronto solo dopo che lo hai salvato: prima resta «Da completare».</li>
+      <li>Stampa la tabella in italiano o in inglese e tienila dove il personale la trova subito, oppure esponila.</li>
+    </ol>
+    <p>Prima di scegliere leggi sempre le etichette degli ingredienti: anche il pane, le salse, i preparati e i condimenti possono contenere allergeni. Se cambi una ricetta o un fornitore, aggiorna il piatto.</p>
+  </details>`;
+  return `<p style="font-size:13.5px;color:var(--ink2);margin:10px 0 12px">Per ogni piatto segni quali dei 14 allergeni contiene. La tabella va resa disponibile al cliente prima di servire il piatto.</p>
+    ${guida}
+    <div class="al-stato">
+      <div><b>${c.tot}</b> ${c.tot===1?'piatto':'piatti'}</div>
+      ${c.vuoto?`<div class="v"><b>${c.vuoto}</b> da completare</div>`:''}
+      ${c.ric?`<div class="r"><b>${c.ric}</b> da ricontrollare</div>`:''}
+      ${ult?`<div class="d">Aggiornata il ${fmtDate(new Date(ult).toISOString().slice(0,10))}</div>`:''}
+    </div>
+    ${!mod?`<p class="al-sola">Puoi vedere la tabella. Per modificarla serve il titolare.</p>`:`<div class="al-azioni">
+      <button class="sm-btn green" onclick="alNuovo()">Aggiungi un piatto</button>
+      <button class="sm-btn" onclick="alDalListino()">Prendi dal Listino</button>
+      ${altri.length?`<button class="sm-btn" onclick="alCopiaDa()">Copia da un altro locale</button>`:''}
+    </div>`}
+    ${T.piatti.length>5?`<input class="al-cerca" type="search" placeholder="Cerca un piatto" value="${esc(S.alCerca||'')}" oninput="S.alCerca=this.value;alRidisegnaLista()">`:''}
+    <div id="alLista">${alListaHTML(lista,mod)}</div>
+    ${T.piatti.length?`<div class="set-card" style="padding:13px;margin-top:12px">
+      <h4 style="margin-bottom:6px">Chi dà le informazioni ai clienti</h4>
+      <p style="font-size:13px;color:var(--ink2);margin-bottom:8px">Nome o ruolo, per esempio «il responsabile di sala». Compare in fondo alla tabella stampata.</p>
+      <input class="al-inp" type="text" value="${esc(T.resp||'')}" placeholder="Nome o ruolo" ${mod?'':'disabled'} onchange="alTab().resp=this.value.trim();saveAllergeni()">
+    </div>
+    ${c.vuoto||c.ric?`<p class="al-nota">${c.vuoto+c.ric===1?'Un piatto non è ancora pronto':(c.vuoto+c.ric)+' piatti non sono ancora pronti'}: in stampa e per i clienti compaiono con «chiedi al personale», mai come piatti senza allergeni.</p>`:''}
+    <div class="al-fine">
+      <button class="btn primary" onclick="alStampa('it')">Stampa in italiano</button>
+      <button class="btn" onclick="alStampa('en')">Print in English</button>
+      <button class="btn" onclick="alMostra()">Mostra al cliente</button>
+      <button class="btn" onclick="alInvia()">Invia</button>
+    </div>`:''}`;
+}
+function alListaHTML(lista,mod){
+  if(!alTab().piatti.length)return `<div class="al-vuota">Non c’è ancora nessun piatto. ${mod?'Comincia da «Aggiungi un piatto» o da «Prendi dal Listino».':''}</div>`;
+  if(!lista.length)return `<div class="al-vuota">Nessun piatto con questo nome.</div>`;
+  return lista.map(p=>`<div class="al-piatto st-${alStato(p)}">
+    <div class="al-pt"><div><b>${esc(p.n)}</b>${p.en?`<span>${esc(p.en)}</span>`:''}</div>
+      <button class="sm-btn" onclick="alApri('${p.id}')">${mod?(alStato(p)==='ok'?'Modifica':'Completa'):'Vedi'}</button></div>
+    <div class="al-chips">${alChips(p)}</div>
+    ${p.mod?`<div class="al-mod">Ultima modifica il ${fmtDate(new Date(p.mod).toISOString().slice(0,10))}</div>`:''}
+  </div>`).join('');
+}
+function alRidisegnaLista(){
+  const q=(S.alCerca||'').trim().toLowerCase(),T=alTab();
+  const l=T.piatti.filter(p=>!q||(p.n||'').toLowerCase().includes(q)||(p.en||'').toLowerCase().includes(q));
+  const el=document.getElementById('alLista');if(el)el.innerHTML=alListaHTML(l,alPuoModificare());
+}
+function alId(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function alNuovo(){if(!alPuoModificare())return;alApri(null)}
+
+// la scheda di un piatto, con i 14 allergeni uno sotto l'altro
+let AL_BOZZA=null;
+function alApri(id){
+  const T=alTab(),p=id?T.piatti.find(x=>x.id===id):null;
+  AL_BOZZA=p?JSON.parse(JSON.stringify(p)):{id:alId(),n:'',en:'',a:{},sub:{},nessuno:false};
+  if(!AL_BOZZA.a)AL_BOZZA.a={};if(!AL_BOZZA.sub)AL_BOZZA.sub={};
+  AL_BOZZA._nuovo=!p;
+  alDisegnaScheda();
+}
+function alDisegnaScheda(){
+  const b=AL_BOZZA,mod=alPuoModificare(),dis=mod?'':'disabled';
+  const righe=ALL14.map((a,i)=>{const v=b.a[a.k]||'';const s=b.sub[a.k]||[];
+    return `<div class="al-riga${b.nessuno?' spenta':''}">
+      <div class="al-nome"><span class="al-num">${i+1}</span><div><b>${esc(a.it)}</b><span>${esc(a.en)}</span></div></div>
+      <div class="al-tre" role="radiogroup" aria-label="${esc(a.it)}">
+        <button class="${!v?'on':''}" ${dis} ${b.nessuno?'disabled':''} onclick="alScegli('${a.k}','')">No</button>
+        <button class="c ${v==='c'?'on':''}" ${dis} ${b.nessuno?'disabled':''} onclick="alScegli('${a.k}','c')">${AL_SEGNO.c} Contiene</button>
+        <button class="p ${v==='p'?'on':''}" ${dis} ${b.nessuno?'disabled':''} onclick="alScegli('${a.k}','p')">${AL_SEGNO.p} Può contenere</button>
+      </div>
+      ${a.sub&&v?`<div class="al-sub"><span>Quali?</span>${a.sub.map(x=>`<button class="${s.includes(x[0])?'on':''}" ${dis} onclick="alSub('${a.k}','${x[0]}')">${esc(x[1])}</button>`).join('')}</div>`:''}
+    </div>`;}).join('');
+  openModal(`<div class="al-scheda">
+    <h3>${b._nuovo?'Nuovo piatto':esc(b.n)}</h3>
+    ${b.ric?`<p class="al-avviso">Questo piatto è stato copiato da un altro locale: controlla che la ricetta qui sia la stessa, poi salva.</p>`:''}
+    <label class="al-lab">Nome del piatto</label>
+    <input class="al-inp" id="alNome" type="text" value="${esc(b.n)}" ${dis} placeholder="Per esempio: Lasagne alla bolognese" oninput="AL_BOZZA.n=this.value">
+    <label class="al-lab">Nome in inglese <i>(facoltativo)</i></label>
+    <input class="al-inp" type="text" value="${esc(b.en||'')}" ${dis} placeholder="For example: Lasagne bolognese" oninput="AL_BOZZA.en=this.value">
+    <p class="al-etich">Guarda le etichette degli ingredienti prima di scegliere.</p>
+    <button class="al-nessuno ${b.nessuno?'on':''}" ${dis} onclick="alNessuno()">${b.nessuno?'✓ ':''}Nessuno dei 14 allergeni</button>
+    <div class="al-righe">${righe}</div>
+    <div id="alErr" class="al-err"></div>
+    ${mod?`<button class="btn primary" style="width:100%;margin-top:14px" onclick="alSalva()">Salva il piatto</button>
+      ${b._nuovo?'':`<button class="link-btn" style="color:var(--rosso);margin-top:10px" onclick="alTogli('${b.id}')">Togli il piatto dalla tabella</button>`}`:''}
+    <button class="btn" style="width:100%;margin-top:10px" onclick="closeModal()">${mod?'Annulla':'Chiudi'}</button>
+  </div>`);
+}
+function alRidisegnaRighe(){const m=document.querySelector('.al-scheda');const st=m?m.closest('.modal').scrollTop:0;alDisegnaScheda();const m2=document.querySelector('.modal');if(m2)m2.scrollTop=st}
+function alScegli(k,v){if(!alPuoModificare())return;if(v)AL_BOZZA.a[k]=v;else{delete AL_BOZZA.a[k];delete AL_BOZZA.sub[k]}alRidisegnaRighe()}
+function alSub(k,s){const l=AL_BOZZA.sub[k]||(AL_BOZZA.sub[k]=[]);const i=l.indexOf(s);if(i<0)l.push(s);else l.splice(i,1);alRidisegnaRighe()}
+function alNessuno(){if(!alPuoModificare())return;AL_BOZZA.nessuno=!AL_BOZZA.nessuno;if(AL_BOZZA.nessuno){AL_BOZZA.a={};AL_BOZZA.sub={}}alRidisegnaRighe()}
+async function alSalva(){
+  if(!alPuoModificare())return;
+  const b=AL_BOZZA,err=document.getElementById('alErr');
+  const dire=t=>{if(err){err.textContent=t;err.scrollIntoView({block:'center'})}};
+  b.n=(b.n||'').trim();b.en=(b.en||'').trim();
+  if(!b.n)return dire('Scrivi il nome del piatto.');
+  const scelti=Object.keys(b.a);
+  if(!b.nessuno&&!scelti.length)return dire('Scegli almeno un allergene oppure «Nessuno dei 14»: così è chiaro che hai controllato il piatto.');
+  for(const a of ALL14)if(a.sub&&b.a[a.k]&&!(b.sub[a.k]||[]).length)return dire(`Per «${a.bi}» indica quali.`);
+  const T=alTab();
+  const pulito={id:b.id,n:b.n,en:b.en,a:b.nessuno?{}:b.a,sub:b.nessuno?{}:b.sub,nessuno:!!b.nessuno,conf:true,ric:false,mod:Date.now()};
+  const i=T.piatti.findIndex(x=>x.id===b.id);
+  if(i<0)T.piatti.push(pulito);else T.piatti[i]=pulito;
+  T.piatti.sort((x,y)=>x.n.localeCompare(y.n,'it'));
+  await saveAllergeni();closeModal();render();toast('Piatto salvato');
+}
+async function alTogli(id){
+  if(!alPuoModificare())return;
+  if(!confirm('Vuoi togliere questo piatto dalla tabella degli allergeni? Il Listino non cambia.'))return;
+  const T=alTab();T.piatti=T.piatti.filter(p=>p.id!==id);await saveAllergeni();closeModal();render();toast('Piatto tolto dalla tabella');
+}
+// prendere i nomi dal Listino, senza toccarlo
+function alDalListino(){
+  if(!alPuoModificare())return;
+  const L=getListino(),gia=new Set(alTab().piatti.map(p=>p.n.toLowerCase()));
+  openModal(`<div class="al-scheda"><h3>Prendi dal Listino</h3>
+    <p style="font-size:13.5px;color:var(--ink2);margin-bottom:10px">Scegli le voci da aggiungere alla tabella. Il Listino resta com’è. Ogni voce aggiunta resta «Da completare» finché non la compili.</p>
+    ${L.map((c,ci)=>`<div class="al-cat"><b>${esc(c.cat)}</b>${c.voci.map((v,vi)=>{const g=gia.has(v.n.toLowerCase());
+      return `<label class="al-ck${g?' gia':''}"><input type="checkbox" data-n="${esc(v.n)}" ${g?'disabled':''}> ${esc(v.n)}${g?' <i>già in tabella</i>':''}</label>`}).join('')}</div>`).join('')}
+    <button class="btn primary" style="width:100%;margin-top:12px" onclick="alAggiungiScelti()">Aggiungi i piatti scelti</button>
+    <button class="btn" style="width:100%;margin-top:8px" onclick="closeModal()">Annulla</button></div>`);
+}
+async function alAggiungiScelti(){
+  const n=[...document.querySelectorAll('.al-ck input:checked')].map(x=>x.dataset.n);
+  if(!n.length)return toast('Non hai scelto nessuna voce');
+  const T=alTab();n.forEach(nome=>T.piatti.push({id:alId(),n:nome,en:'',a:{},sub:{},nessuno:false,conf:false,ric:false,mod:0}));
+  T.piatti.sort((x,y)=>x.n.localeCompare(y.n,'it'));
+  await saveAllergeni();closeModal();render();toast(n.length===1?'Piatto aggiunto: ora compilalo':n.length+' piatti aggiunti: ora compilali');
+}
+// copiare da un altro locale della stessa attività
+function alCopiaDa(){
+  if(!alPuoModificare())return;
+  const altri=S.locali.map((n,i)=>({n,i})).filter(x=>x.i!==S.locale&&S.allergeni&&S.allergeni[x.i]&&S.allergeni[x.i].piatti.length);
+  openModal(`<div class="al-scheda"><h3>Copia da un altro locale</h3>
+    <p style="font-size:13.5px;color:var(--ink2);margin-bottom:10px">I piatti copiati arrivano come «Da ricontrollare»: le ricette possono cambiare da un locale all’altro. Diventano pronti quando li apri, controlli e salvi. I piatti che hai già qui non vengono toccati.</p>
+    ${altri.map(x=>`<button class="btn" style="width:100%;margin-bottom:8px" onclick="alCopia(${x.i})">${esc(x.n)} · ${S.allergeni[x.i].piatti.length} piatti</button>`).join('')}
+    <button class="btn" style="width:100%" onclick="closeModal()">Annulla</button></div>`);
+}
+async function alCopia(da){
+  const T=alTab(),gia=new Set(T.piatti.map(p=>p.n.toLowerCase()));let n=0;
+  S.allergeni[da].piatti.forEach(p=>{if(gia.has(p.n.toLowerCase()))return;const c=JSON.parse(JSON.stringify(p));c.id=alId();c.ric=true;c.mod=Date.now();T.piatti.push(c);n++;});
+  T.piatti.sort((x,y)=>x.n.localeCompare(y.n,'it'));
+  await saveAllergeni();closeModal();render();toast(n?(n===1?'Un piatto copiato: ricontrollalo':n+' piatti copiati: ricontrollali'):'Erano già tutti qui');
+}
+
+// stampa: A4 orizzontale, intestazione ripetuta su ogni pagina
+function alStampa(lng){
+  const T=alTab(),en=lng==='en',ult=alUltima(T);
+  const so=S.societa[S.locale]||{},logo=S.loghi[S.locale];
+  const data=ult?new Date(ult).toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
+  const titolo=en?'Allergen information':'Tabella degli allergeni';
+  const testa=`<tr class="testa"><th colspan="15"><div class="ti">
+      ${logo?`<img src="${logo}" alt="">`:''}
+      <div><div class="loc">${esc(S.locali[S.locale])}</div>${so.ragione?`<div class="rag">${esc(so.ragione)}</div>`:''}</div>
+      <div class="tt"><b>${titolo}</b><span>${en?'Updated on':'Aggiornata il'} ${data}</span></div></div>
+      <div class="leg"><span><b>●</b> ${en?'Contains':'Contiene'}</span><span><b>△</b> ${en?'May contain':'Può contenere'}</span><span>${en?'Empty: not present':'Vuoto: non presente'}</span></div></th></tr>
+    <tr class="col"><th class="pn">${en?'Dish':'Piatto'}</th>${ALL14.map((a,i)=>`<th class="v"><div><span>${i+1}</span> ${esc(en?a.be:a.bi)}</div></th>`).join('')}</tr>`;
+  const righe=T.piatti.map(p=>{
+    const nome=`<td class="pn"><b>${esc(en&&p.en?p.en:p.n)}</b>${!en&&p.en?`<i>${esc(p.en)}</i>`:''}${en&&p.en?`<i>${esc(p.n)}</i>`:''}</td>`;
+    if(alStato(p)!=='ok')return `<tr>${nome}<td colspan="14" class="chiedi">${en?'Information being updated: please ask our staff.':'Informazioni in aggiornamento: chiedi al personale.'}</td></tr>`;
+    if(p.nessuno)return `<tr>${nome}<td colspan="14" class="nessuno">${en?'None of the 14 allergens':'Nessuno dei 14 allergeni'}</td></tr>`;
+    return `<tr>${nome}${ALL14.map(a=>{const v=p.a[a.k];const s=v?alSubTesto(p,a,lng):'';return `<td class="c">${v?`<b>${AL_SEGNO[v]}</b>${s?`<small>${esc(s)}</small>`:''}`:''}</td>`}).join('')}</tr>`;
+  }).join('');
+  const piede=`${en?'Allergens listed in Annex II of Regulation (EU) No 1169/2011. Wheat also includes spelt and khorasan.':'Allergeni dell’allegato II del Reg. UE 1169/2011. Il grano comprende anche farro e khorasan.'} ${en?'For any question':'Per qualsiasi domanda'}: <b>${esc(T.resp||(en?'our staff':'il personale'))}</b>.`;
+  const html=`<!DOCTYPE html><html lang="${en?'en':'it'}"><head><meta charset="UTF-8"><title>${titolo} · ${esc(S.locali[S.locale])}</title><style>
+    @page{size:A4 landscape;margin:10mm}
+    body{font-family:-apple-system,Helvetica,Arial,sans-serif;color:#16201b;margin:0;padding:12px}
+    table{width:100%;border-collapse:collapse;table-layout:fixed}
+    thead{display:table-header-group} tr{page-break-inside:avoid;break-inside:avoid}
+    .testa th{border:0;padding:0 0 8px;text-align:left}
+    .ti{display:flex;align-items:center;gap:12px;border-bottom:2px solid #1d4634;padding-bottom:8px}
+    .ti img{height:44px;width:44px;object-fit:contain}.loc{font-size:17px;font-weight:800;color:#1d4634}.rag{font-size:11px;color:#444}
+    .tt{margin-left:auto;text-align:right}.tt b{display:block;font-size:16px}.tt span{font-size:11px;color:#444}
+    .leg{display:flex;gap:18px;font-size:11px;font-weight:400;margin-top:6px;color:#333}.leg b{font-size:13px}
+    .col th{border:1px solid #9a9a90;background:#ecebe2;font-size:10px;padding:4px 2px;vertical-align:bottom}
+    th.pn,td.pn{width:24%;text-align:left;padding:5px 6px}
+    th.v div{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;margin:0 auto;font-weight:700}
+    th.v span{color:#777;font-weight:400}
+    td{border:1px solid #b9b9ae;font-size:11px;vertical-align:middle}
+    td.pn b{display:block;font-size:12px}td.pn i{display:block;font-size:10px;color:#555;font-style:normal}
+    td.c{text-align:center;padding:3px 1px}td.c b{font-size:14px;display:block;line-height:1}td.c small{display:block;font-size:8px;line-height:1.15;color:#333;margin-top:2px}
+    td.chiedi{font-style:italic;color:#7a3b00;padding-left:10px}td.nessuno{padding-left:10px;color:#1d4634;font-weight:600}
+    tbody tr:nth-child(even) td{background:#f7f7f2}
+    .piede{margin-top:10px;font-size:10.5px;color:#333}
+    .stampa{margin-top:16px;padding:12px 20px;background:#1d4634;color:#fff;border:none;border-radius:6px;font-size:15px}
+    @media print{.stampa{display:none}body{padding:0}}
+  </style></head><body><table><colgroup><col style="width:25%">${ALL14.map(()=>'<col>').join('')}</colgroup><thead>${testa}</thead><tbody>${righe}</tbody></table>
+  <p class="piede">${piede}</p>
+  <button class="stampa" onclick="window.print()">${en?'Print / Save as PDF':'Stampa / Salva PDF'}</button></body></html>`;
+  const w=window.open('','_blank');
+  if(!w)return toast('Consenti le finestre pop-up per stampare');
+  w.document.write(html);w.document.close();
+}
+// invio come testo (WhatsApp, mail…)
+async function alInvia(){
+  const T=alTab(),ult=alUltima(T);
+  const r=[`Tabella degli allergeni · ${S.locali[S.locale]}`,ult?`Aggiornata il ${new Date(ult).toLocaleDateString('it-IT')}`:'',''];
+  T.piatti.forEach(p=>r.push(`${p.n}${p.en?' ('+p.en+')':''}: ${alStato(p)==='ok'?alFrase(p,'it'):'informazioni in aggiornamento, chiedere al personale'}`));
+  r.push('','● Contiene · △ Può contenere. Allergeni dell’allegato II del Reg. UE 1169/2011.');
+  if(T.resp)r.push('Informazioni: '+T.resp);
+  const t=r.join('\n');
+  try{if(navigator.share){await navigator.share({title:'Tabella degli allergeni',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);toast('Tabella copiata: incollala dove vuoi')}catch(e){location.href='mailto:?subject='+encodeURIComponent('Tabella degli allergeni')+'&body='+encodeURIComponent(t)}
+}
+// a tutto schermo per il cliente, senza il resto dell'app
+function alMostra(lng){
+  lng=lng||'it';const en=lng==='en',T=alTab();
+  const v=document.getElementById('alCliente');if(v)v.remove();
+  const el=document.createElement('div');el.id='alCliente';el.className='al-cliente';
+  el.innerHTML=`<div class="alc-testa">
+      <div><b>${esc(S.locali[S.locale])}</b><span>${en?'Allergen information':'Allergeni dei piatti'}</span></div>
+      <div class="alc-lingua"><button class="${!en?'on':''}" onclick="alMostra('it')">IT</button><button class="${en?'on':''}" onclick="alMostra('en')">EN</button></div>
+      <button class="alc-chiudi" onclick="document.getElementById('alCliente').remove()">${en?'Close':'Chiudi'}</button>
+    </div>
+    <div class="alc-corpo">
+      <p class="alc-leg"><b>●</b> ${en?'Contains':'Contiene'} &nbsp; <b>△</b> ${en?'May contain':'Può contenere'}</p>
+      ${T.piatti.map(p=>`<div class="alc-p"><h3>${esc(en&&p.en?p.en:p.n)}</h3>
+        <p>${alStato(p)!=='ok'?(en?'Information being updated: please ask our staff.':'Informazioni in aggiornamento: chiedi al personale.'):esc(alFrase(p,lng)).replace(/^(Contiene|Contains)/,'<b>●</b> $1').replace(/\. (Può contenere|May contain)/,'.<br><b>△</b> $1').replace(/^(Può contenere|May contain)/,'<b>△</b> $1')}</p></div>`).join('')}
+      <p class="alc-piede">${en?'Wheat also includes spelt and khorasan.':'Il grano comprende anche farro e khorasan.'}<br>${en?'For any question':'Per qualsiasi domanda'}: ${esc(T.resp||(en?'our staff':'il personale'))}.</p>
+    </div>`;
+  document.body.appendChild(el);
+}
+// nella Modalità controllo di NAS e ULSS: sola lettura
+function allergeniRigaControllo(){
+  const T=alTab(),c=alConti(T),ult=alUltima(T);
+  if(!c.tot)return `<div class="ci-al"><b>Tabella allergeni dei piatti</b><p>La tabella in app non è ancora compilata. Se avete un registro o un menu con gli allergeni, mostrate quello.</p></div>`;
+  const nonPronti=c.vuoto+c.ric;
+  return `<div class="ci-al"><b>Tabella allergeni dei piatti</b>
+    <p>${c.tot} ${c.tot===1?'piatto':'piatti'}${ult?' · aggiornata il '+fmtDate(new Date(ult).toISOString().slice(0,10)):''}${nonPronti?` · ${nonPronti} ancora da completare`:''}</p>
+    <details><summary>Vedi la tabella</summary>${T.piatti.map(p=>`<div class="ci-alp"><b>${esc(p.n)}</b><span>${alStato(p)!=='ok'?'Informazioni in aggiornamento':esc(alFrase(p,'it'))}</span></div>`).join('')}</details>
+    <button class="link-btn" onclick="alMostra()">Mostra a tutto schermo</button></div>`;
+}
+
 /* ---------- etichette di conservazione ---------- */
 function vEtichette(){
   const tab=S.etTab||'prodotti';
@@ -3532,7 +3915,9 @@ function vEtichette(){
     <button class="${tab==='prodotti'||tab==='storico'?'on':''}" onclick="S.etTab='prodotti';render()">Etichette</button>
     <button class="${tab==='listino'?'on':''}" onclick="S.etTab='listino';render()">Listino</button>
     <button class="${tab==='cartelli'?'on':''}" onclick="S.etTab='cartelli';render()">Cartelli</button>
+    <button class="${tab==='allergeni'?'on':''}" onclick="S.etTab='allergeni';render()">Allergeni</button>
   </div>`;
+  if(tab==='allergeni')return topbar()+`<div class="wrap"><div class="sec-label" style="margin-top:6px">Da esporre &middot; ${esc(S.locali[S.locale])}</div>${seg}${corpoAllergeni()}</div>`+navBar();
   if(tab==='listino')return topbar()+`<div class="wrap"><div class="sec-label" style="margin-top:6px">Da esporre &middot; ${esc(S.locali[S.locale])}</div>${seg}${corpoListino()}</div>`+navBar();
   if(tab==='cartelli')return topbar()+`<div class="wrap"><div class="sec-label" style="margin-top:6px">Da esporre &middot; ${esc(S.locali[S.locale])}</div>${seg}${corpoCartelli()}</div>`+navBar();
   const segStorico=`<div class="et-seg" style="margin-top:8px">
@@ -4616,6 +5001,14 @@ async function preparaEsempio(){
   const voci={};CASSETTA.A1.forEach(v=>{voci[v.id]={ok:true,scad:v.sc?gg(300):''}});
   S.cassette={0:{tipo:'A1',voci,ultimo:gg(-12)}};
   await dbPutRaw('settings',{k:'cassette',v:S.cassette});
+  const ora=Date.now();
+  S.allergeni={0:{resp:'il responsabile di sala',piatti:[
+    {id:'e1',n:'Lasagne alla bolognese',en:'Lasagne bolognese',a:{glutine:'c',uova:'c',latte:'c',sedano:'c'},sub:{glutine:['grano']},nessuno:false,conf:true,ric:false,mod:ora-5*864e5},
+    {id:'e2',n:'Pizza margherita',en:'Margherita pizza',a:{glutine:'c',latte:'c',soia:'p'},sub:{glutine:['grano']},nessuno:false,conf:true,ric:false,mod:ora-5*864e5},
+    {id:'e3',n:'Insalata di stagione',en:'Seasonal salad',a:{},sub:{},nessuno:true,conf:true,ric:false,mod:ora-5*864e5},
+    {id:'e4',n:'Tiramisù',en:'Tiramisu',a:{glutine:'c',uova:'c',latte:'c',guscio:'p'},sub:{glutine:['grano'],guscio:['mandorle','nocciole']},nessuno:false,conf:true,ric:false,mod:ora-2*864e5},
+    {id:'e5',n:'Risotto ai funghi',en:'',a:{},sub:{},nessuno:false,conf:false,ric:false,mod:0}]}};
+  await dbPutRaw('settings',{k:'allergeni',v:S.allergeni});
   await saveSettings();
 }
 

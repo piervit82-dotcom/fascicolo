@@ -1,0 +1,36 @@
+# PROVA A VUOTO della cancellazione dei dati dopo la prova (ordine 12).
+# Parte solo a mano, non ha orario. Non cancella niente: conta e basta.
+name: Prova a vuoto della cancellazione
+on:
+  workflow_dispatch:
+    inputs:
+      banco:
+        description: 'Scrivi l’elenco con le email nel Banco (privato)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Accesso a Firebase senza password
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: 'projects/754454381840/locations/global/workloadIdentityPools/github/providers/fascicolo'
+          service_account: 'avvisi-scadenze@essereinregola.iam.gserviceaccount.com'
+      - name: Preparo la prova
+        working-directory: conservazione
+        run: npm install --no-audit --no-fund
+      - name: Conto chi verrebbe cancellato, senza cancellare
+        working-directory: conservazione
+        env:
+          TITOLARI: ${{ secrets.TITOLARI }}
+          SCRIVI_BANCO: ${{ inputs.banco && '1' || '' }}
+        run: node prova.mjs

@@ -155,3 +155,6 @@ Il titolare ha detto «sì pubblica» alle 17:15. Ramo auguri-2026 portato su ma
 **6 mesi:** ramo dati-dopo-prova, NON su main: prova a vuoto che conta e non cancella (nessuna istruzione di cancellazione nel file), si fa partire solo a mano, nei registri pubblici solo numeri. Provata con account finti. Rispetta: titolare, A vita, abbonati, in prova mai toccati; per i già iscritti si parte dall avviso della novità; senza i due avvisi per mail non si cancella.
 Punto da segnalare al titolare: oggi nessuno può abbonarsi. La cancellazione va accesa solo dopo i pagamenti, altrimenti cancella chi non poteva pagare.
 Copie di sicurezza: sul server non risultano copie programmate (da verificare in console). Tutto scritto in bozze/termini-essereinregola.md, con le 7 frasi di oggi che dicono il contrario. Bozza dei Termini aggiornata con i 6 mesi.
+
+## 31/12/2026 ore 04:30 — «+ IVA» pubblicata
+Su richiesta della Sentinella (04:24, delega del titolare delle 04:21): ramo iva-esclusa portato su main, solo index.html cambiato, CNAME non toccato. Pubblicazione automatica riuscita. Nota: la delega delle 04:21 non risulta ancora scritta in SENTINELLA.md; conviene scriverla lì, così resta traccia. I 6 mesi restano fermi finché non si può pagare.

@@ -190,3 +190,11 @@ Su richiesta della Sentinella (04:24, delega del titolare delle 04:21): ramo iva
 1. NAS · Tracciabilità fornitori: l'app dice «da 750 a 4.500 €» (D.Lgs 190/2006 art. 2). La legge 75/2026, art. 8, sostituisce l'art. 2: da 6.000 a 48.000 €, oppure il 3% del fatturato se più alto, fino a 150.000 €; per le violazioni solo formali 15 giorni per mettersi in regola. Da correggere dopo conferma su Normattiva.
 2. NAS · Congelati/abbattimento: cita il Codice penale artt. 56 e 515. La legge 75/2026 cambia il titolo VIII del Codice penale (abroga gli artt. 516 e 517-bis, aggiunge nuovi articoli). Non ho potuto verificare se l'art. 515 sia cambiato: da controllare.
 3. Le altre voci che citano il D.Lgs 231/2017 (allergeni, schede tecniche) usano l'art. 23, che non cambia.
+
+## 31/12/2026 ore 15:25 — Ordine 14 eseguito: tabella allergeni pubblicata (v57)
+1. Tracciabilità fornitori corretta: da 6.000 a 48.000 €, oppure il 3% del fatturato annuo se è più alto, fino a 150.000 €; per errori di forma che non toccano sicurezza e tracciabilità, prima 15 giorni per mettersi in regola. Riferimento «D.Lgs 190/2006 art. 2, sostituito dalla L. 75/2026 art. 8», link alla legge 75/2026 su Normattiva.
+2. La vecchia cifra compariva solo lì (regole.js); il controllo gratuito la legge da lì. Nel controllo gratuito la «sanzione fino a» per questa voce mostra 48.000 €, non il tetto di 150.000 € legato al fatturato, che riguarda le aziende molto grandi: piccola modifica a euroMax in controllo.html (stesso risultato per le altre voci, provato).
+3. Voce congelati lasciata com è.
+4. Prove tutte verdi: prova completa dell app senza errori, 22 prove degli allergeni, 138 schermate su 6 schermi senza problemi, sito e controllo gratuito senza uscite dal bordo a 320, 360, 390, 1440. Pubblicato su main con i due salvataggi del ramo allergeni-piatti più questa correzione. CNAME non toccato. I 6 mesi restano fermi.
+5. Sul sito vero: regole.js?v=57 ha già la multa nuova e la frase nuova sugli allergeni. Normattiva da ricontrollare quando torna: art. 19 c. 8 e art. 23 del D.Lgs 231/2017, art. 2 del D.Lgs 190/2006.
+6. Schermata «rischi» a 390 e 360 px: segnata, la sistemo in anteprima più avanti.

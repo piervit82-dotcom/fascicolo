@@ -149,3 +149,9 @@ Domande per il titolare: sono in fondo alla bozza (10).
 
 ## 30/12/2026 ore 17:20 — Auguri pubblicati (v56)
 Il titolare ha detto «sì pubblica» alle 17:15. Ramo auguri-2026 portato su main, CNAME non toccato. Pubblicazione automatica riuscita; il sito risponde con la cache inregola-v56. Gli auguri compaiono dal 31/12/2026 al 06/01/2027.
+
+## 31/12/2026 ore 03:30 — Ordine 12 preparato, niente pubblicato
+**IVA esclusa:** ramo iva-esclusa. Mancava accanto ai prezzi della tabella «Hai più locali?» (c era una sola riga sotto): ora ogni prezzo ha «+ IVA». Il resto era già a posto. L app, l iscrizione, il controllo gratuito e la mail non scrivono prezzi. In attesa del «pubblica».
+**6 mesi:** ramo dati-dopo-prova, NON su main: prova a vuoto che conta e non cancella (nessuna istruzione di cancellazione nel file), si fa partire solo a mano, nei registri pubblici solo numeri. Provata con account finti. Rispetta: titolare, A vita, abbonati, in prova mai toccati; per i già iscritti si parte dall avviso della novità; senza i due avvisi per mail non si cancella.
+Punto da segnalare al titolare: oggi nessuno può abbonarsi. La cancellazione va accesa solo dopo i pagamenti, altrimenti cancella chi non poteva pagare.
+Copie di sicurezza: sul server non risultano copie programmate (da verificare in console). Tutto scritto in bozze/termini-essereinregola.md, con le 7 frasi di oggi che dicono il contrario. Bozza dei Termini aggiornata con i 6 mesi.

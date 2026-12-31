@@ -39,7 +39,9 @@ Non sostituisce il consulente HACCP, il consulente del lavoro, il commercialista
 
 **3. Prova gratuita.**
 30 giorni dall'iscrizione, senza carta. Alla fine non parte nessun addebito e la prova non diventa da sola un abbonamento.
-Com'è oggi nel codice: allo scadere dei 30 giorni l'app non blocca niente, si continua a usarla e i dati restano dove sono. [Se il titolare decide cosa succede dopo la prova, per esempio sola lettura, e un eventuale termine di cancellazione dei dati: va scritto qui e fatto nell'app prima di attivare i pagamenti.]
+Se alla fine della prova non ti abboni, i tuoi dati restano 6 mesi dalla fine della prova: in quei mesi puoi abbonarti e ritrovi tutto com'era, oppure scaricare una copia. Ti avvisiamo per email e dentro l'app 30 giorni e 7 giorni prima. Passati i 6 mesi i dati si cancellano e non si possono recuperare.
+Se eri già iscritto quando questa regola è entrata in vigore, i 6 mesi partono dal giorno in cui ti abbiamo avvisato della novità, mai prima.
+[NOTA PER IL TITOLARE: questo punto esce solo insieme al meccanismo che cancella davvero, e solo con i pagamenti attivi. Oggi nessuna cancellazione parte da sola e l'app non blocca niente dopo i 30 giorni. Resta da decidere cosa si può fare con l'app nei 6 mesi: tutto, solo guardare, niente.]
 
 **4. Prezzo.**
 39 € al mese oppure 390 € all'anno per ogni locale, IVA esclusa. Dal secondo locale dello stesso titolare metà prezzo: 19,50 € al mese oppure 195 € all'anno per ogni locale in più, IVA esclusa. Oltre 10 locali, prezzo su richiesta a info@essereinregola.it.
@@ -61,6 +63,7 @@ Resta la garanzia commerciale già scritta oggi: «Soddisfatti o rimborsati», r
 Restano tuoi. Li usiamo solo per il servizio e l'assistenza.
 Li esporti da Impostazioni: il backup completo (file con tutti i dati) e «Scarica tutti i documenti» (file zip con una cartella per ente).
 La cancellazione dell'account oggi non c'è dentro l'app: si chiede ad assistenza@essereinregola.it e cancelliamo tutto entro 30 giorni (come scritto oggi in condizioni.html).
+Se la prova finisce senza abbonamento, i dati si cancellano dopo 6 mesi, come scritto al punto 3.
 Per i dati di altre persone contenuti nei documenti (per esempio i dipendenti) il titolare del trattamento sei tu e il servizio li tratta per tuo conto: vedi l'accordo sul trattamento dei dati (art. 28 GDPR), [testo dell'avvocato].
 
 **9. Uso corretto.**
@@ -219,3 +222,51 @@ Le versioni dei testi restano consultabili: ogni versione dei Termini va tenuta 
 2. Dal giorno in cui valgono: alla prima apertura dopo l'accesso, la schermata con le tre caselle, con in più «Più tardi». Se sceglie «Più tardi», l'app funziona come sempre e la richiesta resta come riga nella Home.
 3. Le spunte diventano obbligatorie solo prima di attivare un abbonamento a pagamento: senza, non si paga e non si perde niente.
 4. Testi senza allarme: niente «devi», «entro», «blocco». Esempio: «Abbiamo scritto meglio le regole del servizio. Leggile quando hai un minuto».
+
+
+---
+
+## Ordine 12 — Dati dopo la prova: 6 mesi
+
+### Il meccanismo (preparato, NON acceso)
+
+Ramo `dati-dopo-prova` del deposito, non portato su main:
+- `conservazione/prova.mjs`: **prova a vuoto**. Legge e conta, non contiene nessuna istruzione di cancellazione. Nei registri di GitHub (che sono pubblici) stampa solo numeri. L'elenco con le email lo scrive, solo se richiesto, nel documento privato `banco/conservazione`, da far vedere nel Banco.
+- `.github/workflows/conservazione-prova.yml`: si fa partire solo a mano, nessun orario.
+- Provata con 9 account finti, uno per caso: tutti finiti nella casella giusta.
+
+Regole già dentro la prova:
+1. Mai toccati: chi paga (`abbonati/{uid}`, raccolta che nascerà con i pagamenti), chi ha «A vita» (`avita/{email}`), i conti del titolare (email in un segreto di GitHub `TITOLARI`, non nel deposito), chi è ancora nei 30 giorni.
+2. Il conto parte dalla fine della prova. Per chi era già iscritto, dal giorno dell'avviso della novità (`conservazione/{uid}.novitaAvvisata`): finché quell'avviso non è partito, non parte niente.
+3. Non si cancella se non risultano mandati per mail sia l'avviso dei 30 giorni sia quello dei 7 (`conservazione/{uid}.avviso30.mail` e `.avviso7.mail`).
+4. Data di iscrizione illeggibile: non si cancella.
+
+Cosa manca prima di accendere (ognuno è un pezzo da costruire e far approvare):
+1. **I pagamenti.** Oggi nessuno può abbonarsi. Accendere la cancellazione prima vorrebbe dire cancellare chi non aveva modo di pagare. La cancellazione si accende solo dopo i pagamenti.
+2. Gli avvisi per mail: la funzione di posta (ramo `mail-benvenuto`, ferma in attesa della password della casella) va estesa con le mail dei 30 e 7 giorni, e scrive in `conservazione/{uid}` solo quando il server di posta conferma l'invio.
+3. Gli avvisi nell'app: una riga tranquilla in Home con i due pulsanti «Scarica una copia» e «Abbonati».
+4. L'avviso della novità a chi è già iscritto (mail + app), che segna `novitaAvvisata`.
+5. Le regole della banca dati per `conservazione` (scrive solo il server) e per `banco` (legge solo il titolare).
+6. Solo alla fine, la cancellazione vera, in un file separato, con «pubblica» a parte del titolare. Cosa cancella: i dati dell'account (`utenti/{uid}` con tutte le sue raccolte), i file (`utenti/{uid}/` nell'archivio), i link per l'ispettore ancora aperti, il collegamento ai consulenti, la scheda in `iscritti`, l'account di accesso. Prima della prima volta: prova a vuoto e controllo dell'elenco nel Banco.
+
+### Cosa resta per legge
+Per chi non si è mai abbonato non ci sono fatture né dati fiscali: non resta niente. Per chi ha pagato (che comunque non viene mai cancellato da questa regola) le fatture restano 10 anni (art. 2220 Codice civile), presso chi le emette.
+
+### Quanto durano davvero le copie di sicurezza
+- **Sul server del progetto:** dal codice e dalle impostazioni che conosco non risultano copie di sicurezza programmate né il ripristino a un momento passato. Quindi una cancellazione è subito definitiva. Da verificare una volta in console Firebase (Firestore → Ripristino di emergenza), perché da qui non lo vedo.
+- **Sistemi interni di Google:** Google dichiara che i dati cancellati spariscono dai suoi sistemi interni entro un periodo massimo, che va scritto preciso dopo averlo letto sulla pagina ufficiale. Da qui non posso citarlo con certezza.
+- **Sul telefono o computer dell'utente:** la copia locale resta finché la persona non cancella l'app o i dati del browser. La cancellazione dal server non la tocca; al primo accesso l'app la troverebbe senza account.
+
+### Frasi di oggi che dicono il contrario dei 6 mesi
+Da cambiare solo insieme al meccanismo acceso:
+1. `index.html`, risposta «Cosa succede dopo i 30 giorni di prova?»: «Se non vuoi continuare, scarichi i tuoi documenti e smetti.» Non dice che poi si cancellano.
+2. `condizioni.html`, punto 5: «Oggi i pagamenti non sono attivi e il servizio si usa senza pagare, anche dopo i 30 giorni.»
+3. `condizioni.html`, punto 7 (accordo sui dati): «cancellare i dati alla fine del servizio, dopo averti lasciato il modo di scaricarli»: va precisato che la fine del servizio comprende la prova non seguita da abbonamento, dopo 6 mesi.
+4. `privacy.html`, «Per quanto tempo»: «Account, documenti, registri: finché usi il servizio.» Va aggiunto il caso della prova: 6 mesi dalla fine.
+5. `privacy.html`: «La data e l'ora delle aperture restano visibili solo a te, finché esiste l'account.» Resta vero, ma l'account a fine periodo non esiste più.
+6. `app.html`, Impostazioni: «I dati restano salvati online e li ritrovi appena rientri.» (detto all'uscita dall'account): resta vero solo dentro i 6 mesi.
+7. Questa bozza, punto 3: aggiornato qui sopra.
+
+### Prezzi: IVA esclusa
+Ramo `iva-esclusa`, non pubblicato: nella tabella «Hai più locali?» del sito ogni prezzo ha accanto «+ IVA» (prima c'era una sola riga sotto la tabella); la riga sotto dice «Tutti i prezzi sono IVA esclusa» e «19,50 € + IVA… 195 € + IVA». Controllato a 320, 360, 390, 820, 1440 px: niente esce dal bordo.
+Già a posto: prezzi in alto nel sito, domande frequenti, condizioni.html, bozza dei Termini (tutti con «+ IVA» o «IVA esclusa»). L'app, la pagina di iscrizione, il controllo gratuito e la mail di benvenuto non scrivono prezzi. Le multe in euro non sono prezzi e non hanno IVA.

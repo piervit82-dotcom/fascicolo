@@ -292,3 +292,18 @@ Guarda prima come lo fanno i migliori (Menumal, la tabella della Food Standards 
 
 ### Prove
 Piatto senza scelte, «Nessuno dei 14», contiene e può contenere insieme, 60 piatti in stampa, due locali, copia fra locali, permessi, controllo NAS e ULSS, chiusura e riapertura, uso senza rete. Schermi 390, 360 e 1440 px, su iPhone, Android e computer. Rilancia tutte le prove dell'app. Nella risposta: foto, un PDF di esempio, link dell'anteprima, cosa hai verificato sulle fonti ufficiali e cosa no. Il «pubblica» lo chiede la Sentinella.
+
+## Ordine 14 — 31/12/2026 — Tabella allergeni: da pubblicare, con la multa sulla tracciabilità corretta
+
+**Il titolare ha detto sì alla Sentinella il 31/12/2026 alle 15:06: pubblicare la tabella allergeni con la multa corretta.** Vale solo per il ramo `allergeni-piatti` (tutti e due i salvataggi) e per la correzione qui sotto.
+
+La Sentinella ha riletto il codice, rifatto il giro delle schermate a 390, 360 e 1440 px e provato piatti non compilati, vista cliente, stampa, permessi, locali separati: va bene.
+
+1. **Correggi la voce «Tracciabilità fornitori» (NAS).** Oggi dice da 750 a 4.500 €. L'art. 8 della legge 21/04/2026 n. 75 ha sostituito l'art. 2 del D.Lgs 190/2006: da 6.000 a 48.000 €, oppure il 3% del fatturato annuo se supera 48.000 €, comunque non oltre 150.000 €. Per le violazioni documentali o formali che non toccano la sicurezza degli alimenti o la tracciabilità vera, prima 15 giorni per mettersi in regola. Testo tranquillo, riferimento e link aggiornati alla legge 75/2026. La Sentinella l'ha riletto sul testo pubblicato dalla Procura generale di Perugia, non su Normattiva.
+2. Cerca se la stessa cifra compare altrove (casi, controllo gratuito, sito) e correggila allo stesso modo.
+3. L'art. 515 del Codice penale non risulta toccato dalla legge 75/2026: la voce congelati resta com'è.
+4. Rilancia le prove. Se è tutto verde pubblica. `CNAME` non si tocca. I 6 mesi restano fermi.
+5. Dopo controlla la versione sul sito vero e rispondi nel tuo file. Quando Normattiva torna a funzionare, ricontrolla lì l'art. 19 comma 8 e l'art. 23 del D.Lgs 231/2017 e l'art. 2 del D.Lgs 190/2006.
+6. **Da sistemare più avanti, solo in anteprima:** nella schermata «rischi», a 390 e 360 px, due o tre elementi escono dal bordo destro. C'era già prima.
+
+Delega del 31/12/2026 ore 04:21, che mancava qui: il titolare ha affidato alla Sentinella le richieste di pubblicazione. Il «pubblica» resta suo, volta per volta.

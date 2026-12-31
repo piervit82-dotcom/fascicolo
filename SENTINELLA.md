@@ -261,3 +261,34 @@ Decisione del titolare: se la prova finisce e la persona non si abbona, i suoi d
 6. Aggiorna la bozza dei Termini con i 6 mesi. Elenca ogni frase di oggi che dice il contrario.
 
 Deposito pubblico: niente dati di persone nelle prove o nelle risposte. `condizioni.html` non si pubblica cambiata senza il «pubblica» del titolare.
+
+## Ordine 13 — 31/12/2026 — Tabella allergeni dei piatti, da stampare ed esporre
+
+**Proposta approvata dal titolare alla Sentinella il 31/12/2026 alle 12:37. Da costruire in anteprima: il «pubblica» NON c'è.**
+
+**Ramo a parte che parte da `main`**, così esce da sola. Oggi gli allergeni ci sono solo come documento da caricare (`regole.js`, voce `allergeni`): quella voce resta.
+
+### Cosa fare
+In «Da esporre» una quarta scheda, **Allergeni**, accanto a Etichette, Listino e Cartelli.
+
+1. **Piatti.** Il titolare scrive il piatto o lo riprende dal Listino, senza toccare il Listino. Il nome in inglese è facoltativo e lo scrive lui. Si può cercare, modificare, togliere.
+2. **I 14 allergeni** dell'allegato II del Reg. UE 1169/2011, in italiano e in inglese, presi dal testo ufficiale. Per ognuno: niente, «Contiene», «Può contenere». Le due cose restano distinte anche in stampa, con un segno e non solo con il colore. Per cereali con glutine e frutta a guscio si indica quali.
+3. **«Nessuno dei 14»** è una scelta esplicita. Un piatto non compilato resta «Da completare» e non va in stampa come se fosse senza allergeni: l'app dice quali mancano. Se un piatto cambia, si aggiorna la data dell'ultima modifica.
+4. **Stampa e invio,** in italiano e in inglese: logo, locale, data di aggiornamento, legenda, nome o ruolo di chi dà informazioni. Se i piatti sono tanti, l'intestazione si ripete su ogni pagina. Si deve anche poter mostrare al cliente a tutto schermo, senza far vedere il resto dell'app.
+5. **Modalità controllo:** la tabella compare per NAS e ULSS, in sola lettura, con la data. Se è vuota o incompleta, lo dice con parole tranquille e non segna l'obbligo come a posto.
+6. **Ogni locale ha la sua.** Nelle catene si può copiare da un altro locale: i piatti copiati restano «Da ricontrollare» finché non vengono confermati. Un locale non vede mai i dati di un'altra attività.
+7. **Spiegazione passo per passo dentro l'app,** con l'invito a leggere le etichette degli ingredienti. Chi non può modificare il listino non modifica nemmeno gli allergeni, ma può vederli.
+
+**Non fare adesso:** codice QR per i clienti; compilazione degli allergeni con l'intelligenza artificiale, nemmeno come suggerimento. Un errore può far male a qualcuno: li conferma chi cucina.
+
+### Norma e sanzione
+- La Sentinella ha letto un testo del D.Lgs 231/2017 consolidato a novembre 2026, ma **non** quello di Normattiva. Prima di scrivere qualsiasi cosa apri Normattiva ed EUR-Lex. Se una frase non si riesce a confermare lì, non si scrive e lo dici nella risposta.
+- Da confermare: art. 19 comma 8 (l'informazione va data prima che il piatto sia servito, riconducibile a ogni piatto, con documentazione scritta facile da trovare); art. 23 comma 2 (3.000-24.000 €), comma 3 (1.000-8.000 €, 500-4.000 € se solo formale). La legge 75/2026 ha cambiato altri importi dello stesso decreto: controlla che questi siano ancora così.
+- Nella voce di oggi correggi «Va dato al cliente che lo chiede»: secondo quel testo l'informazione va resa disponibile prima di servire, non solo a chi la chiede. Correggi solo dopo la conferma sulla fonte.
+- Controlla anche se altre voci dell'app citano importi cambiati dalla legge 75/2026. **Solo elenco nella risposta,** senza correggere.
+
+### Regole
+Guarda prima come lo fanno i migliori (Menumal, la tabella della Food Standards Agency), poi fallo meglio. Testi: spazio dopo la virgola, niente «e» dopo la virgola, niente «+» nei pulsanti, date giorno mese anno, parole neutre, niente messaggi che spaventano. `CNAME` non si tocca. Deposito pubblico: nelle prove solo piatti e locali inventati. Se servono regole nuove del database, fermati e scrivilo.
+
+### Prove
+Piatto senza scelte, «Nessuno dei 14», contiene e può contenere insieme, 60 piatti in stampa, due locali, copia fra locali, permessi, controllo NAS e ULSS, chiusura e riapertura, uso senza rete. Schermi 390, 360 e 1440 px, su iPhone, Android e computer. Rilancia tutte le prove dell'app. Nella risposta: foto, un PDF di esempio, link dell'anteprima, cosa hai verificato sulle fonti ufficiali e cosa no. Il «pubblica» lo chiede la Sentinella.

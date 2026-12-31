@@ -188,6 +188,8 @@ function daVerificare(key){
 /* la cifra piu' alta in euro scritta nella sanzione */
 function euroMax(z){
   if(!z)return 0;let m=0;
+  // il tetto legato al fatturato (per esempio «il 3% del fatturato… fino a 150.000 €») riguarda le aziende molto grandi: non è la cifra da mostrare a un bar
+  z=String(z).replace(/\d+%\s*del fatturato[^€]*?fino a [\d.]+\s*€/g,'');
   String(z).replace(/(\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?\s*(?:€|euro)/g,(t,n)=>{const v=parseInt(n.replace(/\./g,''),10);if(v>m)m=v;return t;});
   return m;
 }

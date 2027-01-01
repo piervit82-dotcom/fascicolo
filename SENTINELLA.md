@@ -307,3 +307,35 @@ La Sentinella ha riletto il codice, rifatto il giro delle schermate a 390, 360 e
 6. **Da sistemare più avanti, solo in anteprima:** nella schermata «rischi», a 390 e 360 px, due o tre elementi escono dal bordo destro. C'era già prima.
 
 Delega del 31/12/2026 ore 04:21, che mancava qui: il titolare ha affidato alla Sentinella le richieste di pubblicazione. Il «pubblica» resta suo, volta per volta.
+
+## Ordine 15 — 01/01/2027 — Controllo di sicurezza, solo lettura
+
+**Per: chat EssereInRegola. Ordine del titolare alla Sentinella del 01/01/2027, ore 03:32. Niente si modifica, niente si pubblica.**
+
+### Testo dell'ordine
+
+Fai un controllo di sicurezza completo della tua app, a mano, senza plugin.
+Solo lettura: non modificare, non correggere e non pubblicare niente.
+Non fare prove sui dati veri dei clienti e non aprirli.
+
+Controlla:
+1. Se chi usa l'app può vedere o modificare i dati di un'altra persona, di un altro cliente o di un altro locale.
+2. Chi può entrare nel Banco, l'area riservata al titolare, e se qualcuno può darsi da solo l'accesso «a vita» o allungarsi la prova.
+3. Le regole di accesso al database e ai file caricati.
+4. Se ci sono password o chiavi segrete visibili nel codice, anche nelle versioni vecchie del deposito.
+5. Se il deposito è pubblico o privato.
+6. Accesso, registrazione e recupero password.
+7. Pagamenti: se qualcuno può risultare pagante senza aver pagato.
+8. Assistente AI: se qualcuno può usarlo senza limiti e far salire i costi, o fargli mostrare dati di altri.
+
+Se un punto non riguarda la tua app, scrivi «non riguarda questa app».
+Alla fine ricontrolla ogni problema provando a dimostrare che è sbagliato. Tieni solo quelli confermati e metti gli altri a parte come «da verificare».
+
+Scrivi il risultato solo in chat, mai nei file del deposito.
+Se trovi password o chiavi, di' dove sono ma non scriverle.
+Dammi un elenco in italiano semplice, dal problema più grave al meno grave: cosa può succedere, come si sistema, quanto è urgente.
+Di' anche cosa non hai potuto controllare.
+Poi aspetta il mio ok prima di toccare qualsiasi cosa.
+
+### Nota della Sentinella
+Per questo ordine **non** si scrive nel file delle risposte, nemmeno un riassunto: il risultato sta solo nella chat dell'app. La Sentinella lo legge lì.

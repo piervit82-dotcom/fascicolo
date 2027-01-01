@@ -361,3 +361,12 @@ Per questo ordine **non** si scrive nel file delle risposte, nemmeno un riassunt
 - I documenti già caricati devono continuare ad aprirsi su iPhone, Android e computer.
 - Se serve cambiare le regole o le impostazioni in console, prepara il testo e fermati.
 - I testi nuovi passano con humanizer.
+
+## Ordine 17 — 01/01/2027 — Controllo mensile
+
+**Dal controllo mensile mandato dal titolare il 01/01/2027, ore 12:31. Il «pubblica» NON c'è.** Prima si finisce la sicurezza, poi questo.
+
+### Copyright, regola comune
+Da «© 2026» a **«© 2026–2027»** in app, sito, pagine legali, mail e demo, dove compare. Si fa insieme alla prossima uscita della tua app, non da sola. Nei testi legali cambia solo l'anno. Aggiorna anche le prove che cercano la scritta vecchia.
+
+Nessun altro intervento: avanti con i lavori già in programma. `CNAME` non si tocca.

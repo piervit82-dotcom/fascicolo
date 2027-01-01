@@ -201,3 +201,34 @@ Su richiesta della Sentinella (04:24, delega del titolare delle 04:21): ramo iva
 
 ## 01/01/2027 ore 10:50 — Novità di gennaio in anteprima, NON pubblicate
 Attività pianificata del 01/01: ramo novita-gennaio (v58), riquadro «Novità di gennaio» in Home con le 4 righe approvate il 24/12 e «Tutti i dettagli»; sparisce con «Ho visto» e dal 01/02/2027. Provato su 390, 360, 1440 px, prova completa senza errori. norme.json non toccato: il bollettino della sentinella delle norme di oggi è nella sua chat e da qui non si legge; i punti aperti (dehors, rinvio SIISL) non li ho confermati su fonti ufficiali. In attesa del «pubblica» del titolare.
+
+## 01/01/2027 ore 13:45 — Ordini 17 e 18 in anteprima, NON pubblicati
+Ordine 16: risposto nella mia chat, come chiesto.
+
+**Ramo bollettino-gennaio** (parte da novita-gennaio, stessa uscita v58). Prova completa dell'app senza errori, 138 schermate su 6 schermi senza problemi, 45 prove delle parti nuove a 390, 360 e 1440 px. CNAME non toccato, 6 mesi fermi.
+
+**Ordine 17.** «© 2026–2027» in index.html, 404.html, condizioni.html, privacy.html. Nell'app, nelle mail del deposito e nelle prove la scritta non c'era. Esce con la prossima uscita, non da sola.
+
+**Ordine 18, cosa ho fatto**
+- **C, contenitore del cliente.** Voce nuova «Asporto: contenitore portato dal cliente (dal 12/02/2027)» fra gli obblighi generali. Compare solo a chi fa asporto; se la domanda non ha risposta compare come «da verificare». Nessuna domanda nuova: c'è già «Fai asporto o consegna a domicilio?». Cartello «Porta il tuo contenitore» in «Da esporre», con una riga da compilare a mano per i contenitori accettati. Sanzioni: «al 1/01/2027 l'importo non è ancora noto».
+- **gen:imballaggi-compostabili** non dice più che l'asporto non è toccato. Ora dice che il divieto del 2030 riguarda la sala e che per l'asporto c'è l'obbligo del 12/02/2027.
+- **A1, dehors.** La nota dell'ente è riscritta come chiesto. Le parole «titoli rilasciati» le ho cambiate in «le semplificazioni nate col Covid restano valide fino al 30/06/2027», perché l'art. 9-ter proroga un regime, non dei titoli.
+- **A2, SIISL.** Ho tolto la frase sugli emendamenti. La nota dice solo «L'obbligo è in vigore dal 1/12/2026». La frase sulla legge 242/2026 non l'ho scritta: vedi sotto.
+- **B, interpello 6/2026.** Aggiunto alla voce itl:siisl.
+- **D, SIAE.** Nella voce ci sono l'accordo nuovo, che sostituisce quello del 23/11/2023, le tre fasce di volume d'affari e la riga su SCF e Nuovo IMAIE. Nessun importo.
+- **norme.json:** 4 bollettini del 01/01/2027 (contenitore, dehors, SIISL con agenzia, SIAE), ognuno solo a chi riguarda. Escono solo col «pubblica».
+- **Numero delle voci:** prima 73, giusto. Con la voce nuova sono 74. Nel deposito il numero non è scritto da nessuna parte, quindi non c'era niente da correggere.
+
+**Fonti lette**
+- C: EUR-Lex, testo italiano del Reg. UE 2025/40: art. 32 (entro il 12/02/2027, prezzi non superiori e condizioni non meno favorevoli, pannelli ben visibili, nessuna esenzione microimprese); art. 28 parr. 1 e 4 (contenitori accettati, igiene, responsabilità del cliente, rifiuto del contenitore non adatto, nessuna responsabilità per i problemi che ne nascono); art. 33 (12/02/2028, microimprese esenti); art. 12 par. 1 (12/08/2028 o 24 mesi dopo gli atti di esecuzione, se più tardi); art. 25 con all. V punto 3 (dal 1/01/2030); art. 68 (sanzioni entro il 12/02/2027).
+- A1: sommari della Gazzetta Ufficiale, serie generale, dal n. 297 del 22/12 al n. 303 del 31/12/2026: nessun decreto sui dehors. Il giorno del «pubblica» va ricontrollata la Gazzetta di gennaio.
+- B: sito del Ministero del Lavoro (interpello n. 6/2026) e testo dell'interpello in PDF.
+- D: accordo, decorrenza e fasce trovati su più sedi Confcommercio che citano la circolare FIPE 131 del 9/12/2026, la stessa cosa per SCF e Nuovo IMAIE. Il prospetto della circolare non l'ho trovato.
+
+**Cosa resta fuori**
+- A2: non ho potuto leggere il testo della legge 242/2026: la pagina della Camera non si apre. Per questo non scrivo che il rinvio non è passato. Scrivo solo che l'obbligo è in vigore, cosa già confermata dal DM 134/2026 e dal messaggio INPS 3661.
+- D: importi per serata, soglia dei 7.500 €, maggiorazioni, sconti, superficie di somministrazione, fascia più alta applicata d'ufficio. Senza il prospetto SIAE non li scrivo.
+- E, EUDR: niente nell'app. Proposta di due righe da aggiungere alla tracciabilità, da verificare sul Reg. UE 2023/1115 prima di pubblicarle: «Se compri caffè, cacao o altri prodotti della deforestazione da un fornitore italiano, tieni per cinque anni i suoi dati e il numero di riferimento della sua dichiarazione (art. 5 par. 3 Reg. UE 2023/1115). Vale dal 30/06/2027 per le micro e piccole imprese.» Né articolo né date li ho letti su EUR-Lex.
+- F e G: non toccati.
+
+**Da sapere per il «pubblica»:** novita-gennaio e bollettino-gennaio escono insieme come v58. La sicurezza, che è ferma nella mia chat, uscirà dopo come v59.

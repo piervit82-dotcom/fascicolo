@@ -1040,9 +1040,16 @@ input[type=date],input[type=number],input[type=time],select,textarea{font-size:1
 .ci-al p{font-size:13.5px;margin:4px 0}.ci-al summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
 .ci-alp{padding:6px 0;border-top:1px solid var(--line2);font-size:13.5px}.ci-alp b{display:block}
 @media(min-width:900px){.al-fine{grid-template-columns:repeat(4,1fr)}}
+
+/* novità del mese in Home */
+.nov-box{background:var(--card);border:1px solid var(--line2);border-left:4px solid var(--verde);padding:13px 14px;margin:12px 0}
+.nov-tit{font-size:15px;font-weight:800;color:var(--verde);margin-bottom:6px}
+.nov-box ul{margin:0 0 8px 18px;font-size:14px;line-height:1.5}.nov-box li{margin-bottom:4px}
+.nov-az{display:flex;justify-content:space-between;align-items:center;gap:10px}.nov-az .link-btn{min-height:40px}.nov-az .sm-btn{min-height:40px;padding:0 16px}
+.nov-det h3{font-size:20px;font-weight:900;margin-bottom:10px}.nov-d{padding:10px 0;border-top:1px solid var(--line2)}.nov-d b{display:block;font-size:15px;margin-bottom:4px}.nov-d p{font-size:14px;line-height:1.5;color:var(--ink2)}
 </style>
 <script src="qrcode.js"></script>
-<script src="regole.js?v=57"></script>
+<script src="regole.js?v=58"></script>
 </head>
 <body>
 <!-- v37: niente più codice d'accesso, si entra con la Gmail -->
@@ -1093,7 +1100,7 @@ const ICO={
  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9A6 6 0 006 9c0 5-2.2 6.5-2.2 6.5h16.4S18 14 18 9z"/><path d="M13.7 19.5a2 2 0 01-3.4 0"/></svg>',
  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>'
 };
-const APP_VER='v57';
+const APP_VER='v58';
 /* ENTI, PROF_BLOCCHI, REGOLE: stanno in regole.js (file comune con controllo.html) */
 /* --- profilo del locale corrente --- */
 function prof(){
@@ -1934,7 +1941,7 @@ let S={locali:['Il mio locale'],locale:0,pin:'',screen:'home',ente:null,query:''
   loghi:[null],scadenze:[],discOk:false,lockMin:5,role:null,lastActive:Date.now(),prodotti:[],etStorico:[],etTab:'prodotti',lastBackup:null,bkDismissed:0,storMese:'',benvenutoFatto:false,listini:null,profili:[],boll:[],bollLetti:[],bollData:'',bollAgg:'2026-12-01'};
 async function loadState(){
   const st=await dbGet('settings','app');
-  if(st){S.locali=st.locali||S.locali;S.pin=st.pin||'';S.punti=st.punti||[];S.aree=st.aree||[];if(st.societa)S.societa=st.societa;if(st.loghi)S.loghi=st.loghi;if(st.scadenze)S.scadenze=st.scadenze;S.discOk=!!st.discOk;S.lockMin=(st.lockMin!==undefined?st.lockMin:5);S.prodotti=st.prodotti||[];S.etStorico=st.etStorico||[];S.operatori=st.operatori||[];S.personale=st.personale||[];S.lastBackup=st.lastBackup||null;S.benvenutoFatto=!!st.benvenutoFatto;S.auguri2026=st.auguri2026||null;S.profili=st.profili||[];S.boll=st.boll||[];S.bollLetti=st.bollLetti||[];S.bollData=st.bollData||'';S.bollAgg=st.bollAgg||'';S.notifOn=!!st.notifOn;S.notifOra=(st.notifOra!==undefined?st.notifOra:9);
+  if(st){S.locali=st.locali||S.locali;S.pin=st.pin||'';S.punti=st.punti||[];S.aree=st.aree||[];if(st.societa)S.societa=st.societa;if(st.loghi)S.loghi=st.loghi;if(st.scadenze)S.scadenze=st.scadenze;S.discOk=!!st.discOk;S.lockMin=(st.lockMin!==undefined?st.lockMin:5);S.prodotti=st.prodotti||[];S.etStorico=st.etStorico||[];S.operatori=st.operatori||[];S.personale=st.personale||[];S.lastBackup=st.lastBackup||null;S.benvenutoFatto=!!st.benvenutoFatto;S.auguri2026=st.auguri2026||null;S.novitaViste=st.novitaViste||null;S.profili=st.profili||[];S.boll=st.boll||[];S.bollLetti=st.bollLetti||[];S.bollData=st.bollData||'';S.bollAgg=st.bollAgg||'';S.notifOn=!!st.notifOn;S.notifOra=(st.notifOra!==undefined?st.notifOra:9);
     // migrazione: vecchio codice operatore unico -> un operatore generico sul primo locale
     if(st.opPin&&!S.operatori.length)S.operatori=[{id:uid(),nome:'Operatore',cognome:'',sigla:'OP',pin:st.opPin,locale:0}];}
   mergeBoll();
@@ -1973,7 +1980,7 @@ async function migrateSlots(){
   }
   if(changed)S.docs=await dbAll('docs');
 }
-const saveSettings=()=>dbPut('settings',{k:'app',locali:S.locali,pin:S.pin,punti:S.punti,aree:S.aree,societa:S.societa,loghi:S.loghi,scadenze:S.scadenze,discOk:S.discOk,operatori:S.operatori,personale:S.personale||[],lockMin:S.lockMin,prodotti:S.prodotti,etStorico:S.etStorico,lastBackup:S.lastBackup,benvenutoFatto:S.benvenutoFatto,profili:S.profili,boll:S.boll,bollLetti:S.bollLetti,bollData:S.bollData,bollAgg:S.bollAgg,notifOn:S.notifOn,notifOra:S.notifOra,auguri2026:S.auguri2026||null});
+const saveSettings=()=>dbPut('settings',{k:'app',locali:S.locali,pin:S.pin,punti:S.punti,aree:S.aree,societa:S.societa,loghi:S.loghi,scadenze:S.scadenze,discOk:S.discOk,operatori:S.operatori,personale:S.personale||[],lockMin:S.lockMin,prodotti:S.prodotti,etStorico:S.etStorico,lastBackup:S.lastBackup,benvenutoFatto:S.benvenutoFatto,profili:S.profili,boll:S.boll,bollLetti:S.bollLetti,bollData:S.bollData,bollAgg:S.bollAgg,notifOn:S.notifOn,notifOra:S.notifOra,auguri2026:S.auguri2026||null,novitaViste:S.novitaViste||null});
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -2324,6 +2331,7 @@ function vHome(){
       <span class="h-ctrl-ico">${ICO.scudo}</span>
       <span class="h-ctrl-txt"><b>È arrivato un controllo</b><span>Mostra i documenti o manda il link all’ispettore</span></span>
       <span class="fre">&#8250;</span></button>`;
+  html+=novitaMese();
   html+=daGuardare();
   html+=`<div class="titolo">Chi ti può controllare</div>`+listaEnti(perEnte);
   return topbar()+`<div class="wrap">
@@ -3907,6 +3915,37 @@ function allergeniRigaControllo(){
     <details><summary>Vedi la tabella</summary>${T.piatti.map(p=>`<div class="ci-alp"><b>${esc(p.n)}</b><span>${alStato(p)!=='ok'?'Informazioni in aggiornamento':esc(alFrase(p,'it'))}</span></div>`).join('')}</details>
     <button class="link-btn" onclick="alMostra()">Mostra a tutto schermo</button></div>`;
 }
+
+
+/* =========================================================
+   Novità dell'app del mese: riquadro corto in Home, stile Apple,
+   con il link ai dettagli. Si vede solo nel mese indicato e sparisce
+   con «Ho visto» (il segno sta nelle impostazioni dell'account).
+   ========================================================= */
+const NOVITA_APP={id:'2027-01',fino:'2027-01-31',titolo:'Novità di gennaio',
+  righe:[
+    ['Ogni documento ora dice quanto rischi se manca: la multa, con la legge da leggere.','Apri una voce qualsiasi della lista: sotto il nome trovi la multa prevista se il documento manca, la legge che la stabilisce e il pulsante per leggerne il testo. Quando una multa non c’è, lo scrivo chiaramente.'],
+    ['C’è il corso del datore di lavoro, con la scadenza del 24 maggio 2027.','Lo trovi fra i documenti dell’Ispettorato del Lavoro. È il corso di 16 ore, 24 se fai anche da RSPP, previsto dall’Accordo Stato-Regioni del 17/04/2025: chi era già datore di lavoro al 24/05/2025 ha tempo fino al 24/05/2027.'],
+    ['Se lavori da solo, le voci che potrebbero non riguardarti sono segnate «Da confermare».','Quando dalle risposte sul locale non capisco se un obbligo ti riguarda, per esempio perché lavori senza dipendenti, non lo tolgo e non ti allarmo: lo segno «Da confermare» e ti spiego il perché. Rispondi nel profilo del locale e la voce si sistema da sola.'],
+    ['Temperatura fuori dai limiti: un riquadro calmo ti chiede solo cosa hai fatto.','Se registri una temperatura fuori dai limiti che hai fissato, l’app non si allarma: ti chiede cosa hai fatto, per esempio «spostato i prodotti» o «chiamato il tecnico», e lo scrive nel registro accanto alla temperatura.']
+  ]};
+function novitaAttive(){
+  if(VISTA||!NOVITA_APP)return false;
+  const oggi=oggiRoma();
+  return oggi<=NOVITA_APP.fino&&S.novitaViste!==NOVITA_APP.id;
+}
+function novitaMese(){
+  if(!novitaAttive())return '';
+  return `<div class="nov-box"><div class="nov-tit">${esc(NOVITA_APP.titolo)}</div>
+    <ul>${NOVITA_APP.righe.map(x=>`<li>${esc(x[0])}</li>`).join('')}</ul>
+    <div class="nov-az"><button class="link-btn" onclick="novitaDettagli()">Tutti i dettagli</button><button class="sm-btn" onclick="novitaViste()">Ho visto</button></div></div>`;
+}
+function novitaDettagli(){
+  openModal(`<div class="nov-det"><h3>${esc(NOVITA_APP.titolo)}</h3>
+    ${NOVITA_APP.righe.map(x=>`<div class="nov-d"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')}
+    <button class="btn primary" style="width:100%;margin-top:12px" onclick="closeModal()">Chiudi</button></div>`);
+}
+async function novitaViste(){S.novitaViste=NOVITA_APP.id;await saveSettings();render()}
 
 /* ---------- etichette di conservazione ---------- */
 function vEtichette(){

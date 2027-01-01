@@ -17,6 +17,19 @@ Qui la Sentinella lascia gli ordini che valgono per tutte le app. La Sentinella 
 - Nessuna frase che spaventa. Si promette solo quello che l'app fa davvero.
 - Ogni app usa le sue caselle: info@ e assistenza@ del suo dominio.
 
+### Regola fissa dal 01/01/2027 — Ogni testo nuovo passa con humanizer
+Decisa dal titolare il 01/01/2027. Vale per tutte le app e per i siti di vendita.
+
+Da oggi ogni testo nuovo che scrivi va passato con humanizer prima di farmelo vedere: testi dentro l'app, sito di vendita, mail ai clienti, notifiche, novità del mese e post.
+Se in questa chat humanizer non c'è, fai lo stesso lavoro a mano: via le frasi gonfie, le parole da pubblicità, i giri di parole, gli elenchi sempre di tre e tutto quello che sembra scritto da un'intelligenza artificiale.
+
+Il testo resta in italiano, semplice e corretto.
+Non cambiare i fatti, i prezzi, le date e le condizioni, e non aggiungere niente di inventato.
+I testi legali, come privacy e condizioni d'uso, non vanno toccati.
+Le altre regole sui testi restano tutte valide: humanizer si aggiunge, non le sostituisce.
+
+Vale per i testi nuovi. Quelli già online non riscriverli da solo: se ne trovi qualcuno che suona finto, fammi un elenco con il testo di adesso e quello che proponi, poi aspetta il mio ok.
+
 ---
 
 **Attenzione: questo deposito è pubblico.** Qui e nelle risposte niente dati personali, niente password, niente informazioni sui clienti o sulle vendite.

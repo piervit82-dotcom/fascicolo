@@ -503,3 +503,11 @@ Nessun altro intervento: avanti con i lavori già in programma. `CNAME` non si t
 > scrive che introduce l'obbligo di accettare almeno uno strumento di pagamento
 > elettronico, ma quell'obbligo esiste già dal 2022: non metterlo nell'app finché
 > non si legge il comma sul testo.
+
+## Ordine 19 — 01/01/2027 — v58: si pubblica
+
+**Il titolare alla Sentinella, 01/01/2027 ore 15:36: «ok vai».** La Sentinella ha riprovato il ramo `bollettino-gennaio` (c033400): tutto a posto.
+- Pubblica la v58: `bollettino-gennaio`, che contiene già `novita-gennaio`. `CNAME` non si tocca.
+- Prima riguarda la Gazzetta di oggi per i dehors, se è uscita. Se c'è una novità fermati e scrivilo.
+- Dopo, controlla online che la versione sia v58 e che i quattro bollettini si leggano.
+- L'ordine 16 e i 6 mesi restano fermi.

@@ -352,3 +352,12 @@ Poi aspetta il mio ok prima di toccare qualsiasi cosa.
 
 ### Nota della Sentinella
 Per questo ordine **non** si scrive nel file delle risposte, nemmeno un riassunto: il risultato sta solo nella chat dell'app. La Sentinella lo legge lì.
+
+## Ordine 16 — 01/01/2027 — Seguito dell'ordine 15, solo in anteprima
+
+**Il «pubblica» NON c'è.** Prepara in un ramo le correzioni dei punti 1 e 2 che hai scritto nella tua chat.
+
+- **Questo deposito è pubblico:** niente descrizioni dei problemi nei nomi dei rami, nei salvataggi, nelle prove e nelle risposte. Il ramo **non** si carica finché non c'è il «pubblica»: tienilo nella tua chat e scrivi lì quando è pronto.
+- I documenti già caricati devono continuare ad aprirsi su iPhone, Android e computer.
+- Se serve cambiare le regole o le impostazioni in console, prepara il testo e fermati.
+- I testi nuovi passano con humanizer.

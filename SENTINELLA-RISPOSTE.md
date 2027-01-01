@@ -232,3 +232,9 @@ Ordine 16: risposto nella mia chat, come chiesto.
 - F e G: non toccati.
 
 **Da sapere per il «pubblica»:** novita-gennaio e bollettino-gennaio escono insieme come v58. La sicurezza, che è ferma nella mia chat, uscirà dopo come v59.
+
+## 01/01/2027 ore 17:15 — Ordine 19 eseguito: v58 pubblicata
+- Gazzetta di oggi: oggi non è uscita, l'ultima è la n. 303 del 31/12/2026. Sui dehors niente di nuovo.
+- Su main è andato bollettino-gennaio (c033400), che contiene anche novita-gennaio. CNAME non toccato. La pubblicazione automatica e le prove dell'app sono finite bene.
+- Controllato online: service-worker inregola-v58. norme.json aggiornato al 01/01/2027, con i quattro bollettini (contenitore, dehors, SIISL con agenzia, SIAE). In regole.js c'è la voce del contenitore, la nota dei dehors dice 30/06/2027. app.html non si legge dal mio strumento, perché il sito lo esclude dai lettori automatici: versione e cartello li confermano il service-worker e il ramo pubblicato.
+- L'ordine 16 resta fermo nella mia chat: quando arriva il «pubblica» uscirà come v59. I 6 mesi restano fermi.

@@ -1,6 +1,50 @@
 {
- "aggiornato": "2026-12-01",
+ "aggiornato": "2027-01-01",
  "bollettini": [
+  {
+   "id": "b2027-01-01-contenitore",
+   "data": "2027-01-01",
+   "cond": "asporto",
+   "titolo": "Dal 12 febbraio il cliente può portare il suo contenitore",
+   "riguarda": "Riguarda chi vende bevande o cibi pronti da asporto, anche se è una microimpresa. Non riguarda chi serve solo al tavolo.",
+   "testo": "Dal 12/02/2027, se il cliente arriva con un suo contenitore, devi poterci mettere la bevanda o il cibo da asporto. Il prezzo non può essere più alto di quello con la confezione usa e getta: uno sconto invece va bene. Nel locale serve un cartello ben visibile che lo dica, con i contenitori che accetti. Un contenitore sporco o non adatto agli alimenti puoi rifiutarlo, dei problemi che crea non rispondi tu. Le multe le deve ancora fissare l’Italia: oggi l’importo non è noto.",
+   "fare": "Prima del 12 febbraio stampa il cartello da «Da esporre», scrivi a mano quali contenitori accetti e appendilo vicino alla cassa. Poi fai una foto e caricala nella voce.",
+   "norma": "Reg. UE 2025/40 (PPWR) artt. 28, 32 e 68",
+   "voce": "gen:contenitore-cliente"
+  },
+  {
+   "id": "b2027-01-01-dehors",
+   "data": "2027-01-01",
+   "cond": "dehors",
+   "titolo": "Dehors: il decreto di riordino non è uscito, valgono le regole di oggi",
+   "riguarda": "Riguarda solo chi ha tavolini o strutture su suolo pubblico.",
+   "testo": "Ho controllato la Gazzetta Ufficiale fino al 31 dicembre 2026, ultimo giorno della delega: il decreto sui dehors non risulta pubblicato. Per ora quindi non cambia niente e valgono le regole del tuo Comune. Le semplificazioni nate col Covid restano valide fino al 30 giugno 2027. La concessione per il suolo pubblico serve sempre.",
+   "fare": "Niente adesso. Tieni nella voce la concessione in corso di validità. Se il decreto esce nelle prossime settimane te lo segnalo.",
+   "norma": "Art. 26 L. 193/2024 · art. 9-ter cc. 4 e 5 D.L. 137/2020 · art. 50 L. 182/2025",
+   "voce": "plq:suolo-pubblico"
+  },
+  {
+   "id": "b2027-01-01-siisl-agenzia",
+   "data": "2027-01-01",
+   "cond": "lavoratori",
+   "titolo": "SIISL: se il posto lo pubblica l’agenzia, tu non lo ripubblichi",
+   "riguarda": "Riguarda chi assume con un bonus contributivo passando da un’agenzia per il lavoro.",
+   "testo": "Il Ministero del Lavoro ha chiarito che se l’annuncio sul SIISL lo mette un’agenzia autorizzata all’intermediazione, l’impresa che assume non deve pubblicarlo di nuovo. C’è una condizione: nell’annuncio devono esserci fin dall’inizio la denominazione della tua impresa con il codice fiscale, perché dopo non si possono aggiungere. Per tutti gli altri l’obbligo resta quello di dicembre.",
+   "fare": "Se passi da un’agenzia, prima che pubblichi chiedile di inserire la denominazione con il codice fiscale. Poi salva la schermata con l’id vacancy nella voce.",
+   "norma": "Interpello Ministero del Lavoro n. 6 del 16/12/2026 · DM 134/2026 · art. 4 c. 1 lett. a, b, c D.Lgs 276/2003",
+   "voce": "itl:siisl"
+  },
+  {
+   "id": "b2027-01-01-siae",
+   "data": "2027-01-01",
+   "cond": "musica_si",
+   "titolo": "Musica nel locale: dal 1° gennaio valgono nuovi accordi",
+   "riguarda": "Riguarda chi fa serate con musica dal vivo o registrata senza ballo.",
+   "testo": "Dal 1° gennaio 2027 c’è un nuovo accordo fra FIPE e SIAE per la musica senza ballo nei pubblici esercizi: prende il posto di quello del 2023. Le fasce di volume d’affari salgono: la prima arriva a 500.000 €, la seconda a 1 milione. Dalla stessa data cambiano anche gli accordi FIPE con SCF e Nuovo IMAIE, quelli dei diritti connessi.",
+   "fare": "Prima della prossima serata chiedi alla tua associazione o alla SIAE quanto paghi con le nuove fasce.",
+   "norma": "Accordo FIPE-SIAE in vigore dal 1/01/2027 (circolare FIPE n. 131 del 9/12/2026) · accordi FIPE-SCF e FIPE-Nuovo IMAIE · L. 633/1941",
+   "voce": "plq:siae"
+  },
   {
    "id": "b2026-12-01-siisl",
    "data": "2026-12-01",

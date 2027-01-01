@@ -3195,11 +3195,12 @@ const CARTELLI=[
   {id:'alcolminori',nome:'Non serviamo alcolici ai minori',desc:'Divieto vendita under 18 e dalle 3 alle 6 (anche in inglese)'},
   {id:'tulps',nome:'Estratto Legge di Pubblica Sicurezza',desc:'Art. 180 R.D. 635/1940 \u00B7 obbligo di esposizione'},
   {id:'ambientale',nome:'Etichettatura ambientale',desc:'Smaltimento imballaggi \u00B7 verifica le regole del tuo Comune'},
-  {id:'guida',nome:'Chi guida stasera?',desc:'Tasso alcolemico e limiti di legge per la guida'}
+  {id:'guida',nome:'Chi guida stasera?',desc:'Tasso alcolemico e limiti di legge per la guida'},
+  {id:'contenitore',nome:'Porta il tuo contenitore',desc:'Per chi fa asporto \u00B7 obbligatorio dal 12/02/2027 (Reg. UE 2025/40 art. 32)',solo:'asporto'}
 ];
 function corpoCartelli(){
   return `<p style="font-size:13.5px;color:var(--ink2);margin:10px 0 14px">Cartelli obbligatori da stampare ed esporre nel locale, gi\u00E0 col tuo logo. Tocca un cartello per stamparlo.</p>
-    ${CARTELLI.map(c=>`<div class="set-card" style="display:flex;align-items:center;gap:12px;padding:14px">
+    ${CARTELLI.filter(c=>c.solo!=='asporto'||N(prof().asporto)!==false).map(c=>`<div class="set-card" style="display:flex;align-items:center;gap:12px;padding:14px">
       <div style="flex:1"><h4 style="margin-bottom:3px">${esc(c.nome)}</h4><p style="margin:0;font-size:12.5px;color:var(--ink2)">${esc(c.desc)}</p></div>
       <button class="sm-btn green" onclick="stampaCartello('${c.id}')">Stampa</button>
     </div>`).join('')}
@@ -3208,7 +3209,7 @@ function corpoCartelli(){
 
 // genera la finestra di stampa del cartello scelto
 function stampaCartello(id){
-  const m={fumo:cartFumo,alcolminori:cartAlcol,tulps:cartTulps,ambientale:cartAmbientale,guida:cartGuida};
+  const m={fumo:cartFumo,alcolminori:cartAlcol,tulps:cartTulps,ambientale:cartAmbientale,guida:cartGuida,contenitore:cartContenitore};
   const fn=m[id];if(!fn)return;
   const w=window.open('','_blank');
   w.document.write(fn());w.document.close();
@@ -3276,6 +3277,17 @@ var b=_cartHead()+'<div style="border:1.5px solid #bbb;padding:18px 22px">'+
 '<div style="text-align:center;font-weight:bold;font-size:13.5px;margin-top:12px">Art. 186</div>'+
 '<p style="font-size:12px;line-height:1.4;text-align:center;margin:3px 0">Con la chiusura dei pubblici esercizi all\'ora stabilita deve cessare ogni servizio o somministrazione agli avventori ed effettuarsi lo sgombero del locale.</p>'+
 '</div>';
+return _cartWrap(b);}
+function cartContenitore(){
+var sim='<svg width="170" height="170" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M58 52 h84 l-10 118 c-1 8 -6 12 -14 12 h-36 c-8 0 -13 -4 -14 -12 z" fill="none" stroke="#1d4634" stroke-width="10" stroke-linejoin="round"/><rect x="50" y="34" width="100" height="20" rx="6" fill="#1d4634"/><path d="M76 108 l16 18 l32 -38" fill="none" stroke="#e08a2e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var b='<div style="text-align:center">'+_cartHead()+'<div style="margin:8px 0">'+sim+'</div>'+
+'<h1 style="font-family:Arial;color:#1d4634;font-size:54px;font-weight:900;margin:10px 0 6px;line-height:1;text-transform:uppercase">Porta il tuo<br>contenitore</h1>'+
+'<div style="font-size:21px;font-weight:bold;line-height:1.35;margin-top:14px">Bevande e cibi da asporto li mettiamo<br>anche nel contenitore che porti tu,<br>a un prezzo non pi\u00F9 alto della confezione usa e getta.</div>'+
+'<div style="font-size:17px;color:#555;font-style:italic;margin-top:12px">Bring your own container: same price or less than single-use packaging.</div>'+
+'<div style="font-size:15px;margin-top:26px;text-align:left">Contenitori che accettiamo:<span style="border-bottom:1px solid #888;display:inline-block;width:62%;margin-left:6px"></span></div>'+
+'<div style="border-bottom:1px solid #888;height:26px;margin-top:4px"></div>'+
+'<div style="font-size:14px;line-height:1.55;margin-top:20px;text-align:left">Il contenitore deve essere pulito e adatto agli alimenti. Della sua pulizia e della sua igiene risponde chi lo porta.<br>Possiamo rifiutare un contenitore sporco o non adatto: dei problemi di igiene dovuti al contenitore del cliente il locale non risponde.</div>'+
+'<div style="font-size:12px;color:#666;font-style:italic;margin-top:24px">Rif. Regolamento (UE) 2025/40, artt. 28 e 32</div></div>';
 return _cartWrap(b);}
 function cartAmbientale(){
 var b=_cartHead()+'<h1 style="text-align:center;font-size:24px;letter-spacing:1px;margin:6px 0 2px">ETICHETTATURA AMBIENTALE</h1>'+

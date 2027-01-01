@@ -370,3 +370,136 @@ Per questo ordine **non** si scrive nel file delle risposte, nemmeno un riassunt
 Da «© 2026» a **«© 2026–2027»** in app, sito, pagine legali, mail e demo, dove compare. Si fa insieme alla prossima uscita della tua app, non da sola. Nei testi legali cambia solo l'anno. Aggiorna anche le prove che cercano la scritta vecchia.
 
 Nessun altro intervento: avanti con i lavori già in programma. `CNAME` non si tocca.
+
+## Ordine 18 — 01/01/2027 — Bollettino normativo di gennaio, solo in anteprima
+
+**Mandato dal titolare il 01/01/2027, ore 12:31. Il «pubblica» NON c'è.** Si fa dopo l'ordine 16. Testi nuovi con humanizer: cifre, date e articoli non si toccano.
+
+### Cosa ha già controllato la Sentinella
+- **C, contenitore del cliente:** confermati articolo e data. EUR-Lex: art. 32 entro il 12/02/2027, art. 33 entro il 12/02/2028. L'esenzione delle microimprese riguarda l'art. 33, non il 32. Da leggere ancora per intero: prezzo, cartelli, responsabilità, artt. 12 e 25. È la voce più utile di tutte: falla per prima.
+- **B, interpello 6/2026:** confermato, c'è sul sito del Ministero del Lavoro con data 16/12/2026. Il contenuto concorda su più fonti: nome e codice fiscale del datore nell'annuncio fin dall'inizio, non si cambiano dopo.
+- **D, SIAE:** confermati accordo, decorrenza e fasce di fatturato. **Non** confermati importi, maggiorazioni e sconti: si scrivono solo leggendo il prospetto della circolare FIPE 131/2026. Se non si trova, la voce resta senza cifre. Manca nel bollettino: dal 01/01/2027 cambiano anche gli accordi FIPE con **SCF** e **Nuovo IMAIE** per i diritti connessi. Aggiungi una riga.
+- **A1, dehors:** confermati 30/06/2027 e delega al 31/12/2026. Il 9 dicembre lo schema era ancora in Senato. La pubblicazione in Gazzetta **non** è stata verificata: guardala il giorno in cui si pubblica. Se il decreto è uscito, la frase proposta non vale più.
+- **A2, rinvio SIISL nella legge 242/2026:** non controllato, da leggere sul testo.
+
+### Come procedere
+1. Ordine: A, C, B, D. La E solo come proposta di due righe dentro la tracciabilità, niente voce nuova. F e G: non toccare.
+2. Con la C rivedi anche `gen:imballaggi-compostabili`, così non dice più che l'asporto non è toccato.
+3. La voce nuova deve comparire solo a chi fa asporto: se serve una domanda nuova sul locale, proponila. Prepara anche il cartello da stampare in «Da esporre», con i testi presi dal regolamento.
+4. Aggiorna `norme.json` con i bollettini di gennaio, corti e tranquilli. Restano spenti fino al «pubblica».
+5. Il bollettino parla di 73 voci: conta quelle vere e correggi il numero dove compare.
+6. Ogni punto non confermato su una fonte ufficiale non si scrive. Nella risposta: fonte letta per ciascuno, e cosa resta fuori.
+
+### Testo del bollettino
+
+> SENTINELLA — ordini per la chat di EssereInRegola
+> Bollettino normativo del 1 gennaio 2027 (app a 73 voci, 6 enti)
+>
+> PRIMA DI TOCCARE L'APP: niente va pubblicato senza il mio ok.
+> Tre dati vanno riverificati sulla fonte ufficiale prima di scriverli, sono segnati con VERIFICA.
+>
+> A) CORREGGERE DUE FRASI GIA' VECCHIE
+>
+> 1. Nota dell'ente «Questura e Polizia Locale» — dehors.
+> Oggi dice: «Non è ancora in vigore: entrata prevista il 1/01/2027».
+> Sostituire con: «Il decreto di riordino dei dehors non risulta pubblicato entro
+> il 31/12/2026, termine della delega: oggi valgono ancora le regole del tuo
+> Comune. I titoli rilasciati con le deroghe Covid (art. 9-ter cc. 4 e 5
+> D.L. 137/2020) restano validi fino al 30/06/2027 (art. 26 c. 4 L. 193/2024,
+> come modificato dall'art. 50 L. 182/2025). Il titolo per l'occupazione di suolo
+> pubblico resta sempre obbligatorio.»
+> VERIFICA: un decreto approvato il 30 o 31 dicembre può uscire in Gazzetta nei
+> primi giorni di gennaio. Controllare la Gazzetta Ufficiale prima di pubblicare.
+> Nota: gira in rete la notizia sbagliata che il regime transitorio sia finito il
+> 31/12/2026. Il testo dell'art. 50 L. 182/2025 dice 30/06/2027.
+>
+> 2. Nota dell'ente «Ispettorato del Lavoro» — SIISL.
+> Oggi dice che gli emendamenti di rinvio al 1/06/2027 non sono approvati al
+> 1/12/2026.
+> Sostituire con: «Il rinvio al 1/06/2027, chiesto con emendamenti alla manovra,
+> non è stato approvato: la legge di bilancio 2027 (L. 30/12/2026 n. 242) non lo
+> prevede e l'obbligo resta in vigore dal 1/12/2026.»
+>
+> B) AGGIUNGERE ALLA VOCE itl:siisl
+> «Interpello Ministero del Lavoro n. 6/2026 del 16/12/2026: se la posizione la
+> pubblica un'agenzia per il lavoro autorizzata all'intermediazione (art. 4 c. 1
+> lett. a, b, c D.Lgs 276/2003), l'impresa che assume non deve ripubblicarla.
+> Vale a una condizione: denominazione e codice fiscale del datore di lavoro
+> devono essere nell'annuncio fin dall'origine, non aggiunti dopo.»
+> VERIFICA: letto su fonte di settore, confrontare col testo dell'interpello sul
+> sito del Ministero del Lavoro.
+>
+> C) OBBLIGO NUOVO DAL 12 FEBBRAIO 2027 — CONTENITORE PORTATO DAL CLIENTE
+> Reg. UE 2025/40 (PPWR) art. 32. Nell'app non c'è: proposta una voce nuova
+> dedicata, perché è cosa diversa dal divieto del 2030.
+> Riguarda: bar, caffetterie, pizzerie al taglio, rosticcerie, gelaterie e
+> ristoranti con asporto. Su questo articolo nessuna esenzione per le microimprese.
+> Non riguarda chi non fa nessuna vendita da asporto.
+> Obblighi: permettere al cliente di farsi riempire il proprio contenitore, allo
+> stesso prezzo del monouso e senza supplementi (lo sconto è permesso); cartelli
+> ben visibili nel punto vendita; comunicare quali contenitori si accettano, le
+> regole d'igiene e che la responsabilità igienica del contenitore è del cliente.
+> Un contenitore sporco o non adatto si può rifiutare, e dei problemi che nascono
+> dal contenitore del cliente non risponde il locale.
+> Sanzioni: le fissa l'Italia entro il 12/02/2027, decreto non ancora pubblicato:
+> scrivere che l'importo oggi non è noto.
+> Da rivedere in parallelo: gen:imballaggi-compostabili, che oggi dice «il divieto
+> scatta dal 1/01/2030 e non riguarda l'asporto». Vero sul divieto, ma fuorviante,
+> perché sull'asporto un obbligo arriva prima.
+> Date successive da citare: 12/02/2028 imballaggi riutilizzabili per l'asporto
+> (art. 33), 12/08/2028 etichettatura armonizzata (art. 12), 1/01/2030 divieto
+> monouso in plastica per il consumo sul posto (art. 25 e All. V).
+> VERIFICA: numero dell'articolo e data confermati da due fonti di settore
+> concordi, ma non ho potuto leggere EUR-Lex. Confermare sul testo consolidato
+> del regolamento prima di pubblicare.
+>
+> D) AGGIORNARE LA VOCE plq:siae
+> Dal 1/01/2027 è in vigore il nuovo accordo FIPE-SIAE per i pubblici esercizi con
+> musica dal vivo o registrata senza ballo, che sostituisce quello del 23/11/2023
+> (prospetto allegato alla circolare FIPE n. 131 del 9/12/2026).
+> Tre fasce di fatturato: fino a 500.000 euro, da 500.001 a 1 milione, oltre
+> 1 milione. Soglia di incasso per serata oltre la quale si passa al calcolo a
+> percentuale: da 5.000 a 7.500 euro. Compenso fisso per serata da 62 a 105 euro
+> secondo superficie e fatturato. Maggiorazione del 50% per San Valentino, Festa
+> della Donna, Carnevale, 14 e 15 agosto, Halloween, e per le aree esterne non
+> delimitate. Sconto del 30% con sola musica meccanica, senza dj né animatori.
+> Sconti da 5% a 30% in base al numero di serate al mese. Capodanno e serate sopra
+> 7.500 euro: compenso a percentuale sul 50% degli incassi di cibo e bevande.
+> Da dire nella voce: vanno dichiarati bene la superficie di somministrazione
+> (esclusi cucina, magazzini, uffici e bagni) e il volume d'affari dell'anno prima,
+> perché senza quei dati la SIAE applica d'ufficio la fascia più alta.
+> VERIFICA: cifre lette in una ripresa della circolare, non sul prospetto SIAE.
+> Confermare sull'allegato alla circolare FIPE 131/2026.
+>
+> E) EUDR — DA VALUTARE, BASSA PRIORITA'
+> Reg. UE 2023/1115: si applica dal 30/12/2026 a medie e grandi imprese e dal
+> 30/06/2027 a chi al 31/12/2024 era micro o piccola impresa.
+> Bar e ristoranti quasi sempre sono operatori a valle o commercianti: niente
+> dovuta diligenza, niente dichiarazione DDS. Devono solo raccogliere e conservare
+> cinque anni le informazioni sul fornitore (art. 5 par. 3) e farsi dare il numero
+> DDS dal primo fornitore a monte.
+> Non riguarda chi compra caffè e cacao già immessi sul mercato europeo da un
+> importatore italiano e non importa nulla direttamente. Fuori dall'elenco anche
+> cappuccino e caffè latte (SA 2202 99), pasticceria con cacao (SA 1905 90),
+> margarina e salsicce (SA 1601).
+> Proposta: due righe dentro nas:tracciabilita, oppure una voce nuova.
+>
+> F) SCADENZE CONFERMATE, NESSUNA PROROGA: LASCIARE COME SONO
+> - itl:formazione-datore, corso 16 ore entro il 24/05/2027: nessuna proroga né
+>   nella legge di bilancio né nel Milleproroghe 2027.
+> - vvf:manutentore-qualificato, copertura fino al 31/03/2027 per chi ha presentato
+>   istanza entro il 25/09/2026: confermata.
+> - gen:polizza-cat: il Milleproroghe 2027 (CdM del 22/12/2026) rinvia al
+>   31/12/2027 solo per pesca e acquacoltura. Per bar e ristoranti nessun rinvio,
+>   il termine del 31/03/2026 è passato. Al 31/12/2026 il Milleproroghe non
+>   risultava ancora in Gazzetta: ricontrollare il testo definitivo.
+>
+> G) CONTROLLATO, NIENTE DA CAMBIARE
+> Agenzia delle Entrate (i corrispettivi via software dal 2027 sono un'opzione in
+> più, non un obbligo: gdf:registratore e gdf:pos-rt restano come sono), RENTRI
+> (prossima data 30/04/2027, contributo annuale, solo per gli iscritti),
+> Vigili del Fuoco, Ministero della Salute e ULSS.
+> Legge di bilancio 2027: niente di specifico per la somministrazione. Una fonte
+> scrive che introduce l'obbligo di accettare almeno uno strumento di pagamento
+> elettronico, ma quell'obbligo esiste già dal 2022: non metterlo nell'app finché
+> non si legge il comma sul testo.

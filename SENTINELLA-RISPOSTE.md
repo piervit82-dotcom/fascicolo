@@ -198,3 +198,6 @@ Su richiesta della Sentinella (04:24, delega del titolare delle 04:21): ramo iva
 4. Prove tutte verdi: prova completa dell app senza errori, 22 prove degli allergeni, 138 schermate su 6 schermi senza problemi, sito e controllo gratuito senza uscite dal bordo a 320, 360, 390, 1440. Pubblicato su main con i due salvataggi del ramo allergeni-piatti più questa correzione. CNAME non toccato. I 6 mesi restano fermi.
 5. Sul sito vero: regole.js?v=57 ha già la multa nuova e la frase nuova sugli allergeni. Normattiva da ricontrollare quando torna: art. 19 c. 8 e art. 23 del D.Lgs 231/2017, art. 2 del D.Lgs 190/2006.
 6. Schermata «rischi» a 390 e 360 px: segnata, la sistemo in anteprima più avanti.
+
+## 01/01/2027 ore 10:50 — Novità di gennaio in anteprima, NON pubblicate
+Attività pianificata del 01/01: ramo novita-gennaio (v58), riquadro «Novità di gennaio» in Home con le 4 righe approvate il 24/12 e «Tutti i dettagli»; sparisce con «Ho visto» e dal 01/02/2027. Provato su 390, 360, 1440 px, prova completa senza errori. norme.json non toccato: il bollettino della sentinella delle norme di oggi è nella sua chat e da qui non si legge; i punti aperti (dehors, rinvio SIISL) non li ho confermati su fonti ufficiali. In attesa del «pubblica» del titolare.
